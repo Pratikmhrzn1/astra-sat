@@ -15,14 +15,3 @@ export async function openTopicAssessment(payload: {
   const { data } = await apiTransport.post('/student/exams/topic', payload);
   return data;
 }
-
-export interface WeakAreaExtract {
-  subSkill: string;
-  setId: string;
-  generatedContentId: string;
-}
-
-export async function fetchAvailableCompetencyPassages(): Promise<WeakAreaExtract[]> {
-  const { data } = await apiTransport.get<WeakAreaExtract[]>('/student/skill-passages/available');
-  return data;
-}

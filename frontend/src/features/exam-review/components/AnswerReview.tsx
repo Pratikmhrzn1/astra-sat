@@ -1,3 +1,4 @@
+import { Rich } from '@/shared/ui/Rich';
 import type { ItemWithAnswer } from '@/entities/exam';
 import { classes } from '@/shared/lib/utils';
 
@@ -63,7 +64,7 @@ export function AnswerAppraisal({ r }: { r: ItemWithAnswer }) {
                     isYour ? classes('text-white', isCorrect ? 'bg-green-dark' : 'bg-danger') : 'bg-transparent text-stone border border-border-strong',
                   )}
                 >{key.toUpperCase()}</span>
-                <span className="text-sm flex-1">{text}</span>
+                <span className="text-sm flex-1"><Rich text={text} /></span>
                 <span className="flex gap-2 shrink-0">
                   {isYour && <span className={classes('text-[11.5px] font-bold', isCorrect ? 'text-green-dark' : 'text-danger')}>Your answer</span>}
                   {isCorrect && <span className="text-[11.5px] font-bold text-green-dark">Correct</span>}

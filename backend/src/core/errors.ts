@@ -13,6 +13,7 @@
 export type FailureKind =
   | 'bad_request'
   | 'unauthorized'
+  | 'payment_required'
   | 'forbidden'
   | 'not_found'
   | 'conflict'
@@ -85,3 +86,7 @@ export const internalFailure = (message: string, meta?: Record<string, unknown>)
 export function isServiceError(err: unknown): err is ServiceError {
   return err instanceof ServiceError;
 }
+
+/** The institution's wallet is out of balance: nothing new is started until it is topped up. */
+export const balanceInsufficient = (message = 'Balance not sufficient. Please tell your institution.') =>
+  new ServiceError('payment_required', message).withCode('BALANCE_INSUFFICIENT');

@@ -1,14 +1,13 @@
-/** The six kinds of feedback the confirm step can produce. */
+/** The five kinds of feedback the confirm step can produce. */
 export type FeedbackKind =
   | 'reasoning_checkpoint'
   | 'grammar_diagnosis'
   | 'trap_explainer'
   | 'command_of_evidence'
-  | 'transitions_coach'
-  | 'vocab_drill';
+  | 'transitions_coach';
 
 /** Which configured model a call should use. Each is independently optional. */
-export type ModelRole = 'feedback' | 'narrative' | 'classify';
+export type ModelRole = 'feedback' | 'narrative' | 'chat';
 
 /** Everything a prompt builder may draw on. Assembled once per confirm. */
 export interface FeedbackInput {

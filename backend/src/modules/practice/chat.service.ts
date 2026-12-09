@@ -85,10 +85,11 @@ export async function dispatchMessage(studentId: string, input: ChatPayload): Pr
       .orderBy(chatMessagesTable.createdAt),
   ]);
 
-  const { content: assistantMessage } = await requestChatReply(systemPrompt, [
-    ...capHistory(storedMessages),
-    { role: 'user', content: userMessage },
-  ]);
+  const { content: assistantMessage } = await requestChatReply(
+    systemPrompt,
+    [...capHistory(storedMessages), { role: 'user', content: userMessage }],
+    { userId: studentId, feature: 'chat' },
+  );
 
   await database.insert(chatMessagesTable).values([
     { sessionId: session.id, role: 'user', content: userMessage, tokenCount: estimateTokens(userMessage) },

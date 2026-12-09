@@ -35,11 +35,6 @@ type GradedAnswer = { answerId: string; questionId: string; isCorrect: boolean |
  * Called from `commitAssessment`, which is the grading authority: the practice confirm
  * step also writes `isCorrect`, but submit regrades everything, so recording here
  * cannot disagree with the score the student was shown.
- *
- * **Live exams do not call this at submit.** Their results are hidden until the
- * teacher releases them, and a bank that filled up the moment a student clicked
- * submit would tell them which questions they had missed before the teacher had
- * released anything. `registerMisstepsOnRelease` handles those instead.
  */
 export async function registerMisstepsForAssessment(examId: string, studentId: string): Promise<void> {
   const graded: GradedAnswer[] = await database
@@ -91,23 +86,6 @@ export async function registerMisstepsForAssessment(examId: string, studentId: s
           isNull(misstepsTable.resolvedAt),
         ),
       );
-  }
-}
-
-/**
- * Files a live-exam participant's mistakes, at the moment the teacher releases
- * their results rather than when they submitted.
- *
- * Both sections in one call, and safe to skip: the caller only invokes it for a
- * participant who was not already released, so a second release cannot bump
- * every `missCount` a second time.
- */
-export async function registerMisstepsOnRelease(
-  studentId: string,
-  examIds: (string | null)[],
-): Promise<void> {
-  for (const examId of examIds) {
-    if (examId) await registerMisstepsForAssessment(examId, studentId);
   }
 }
 
@@ -229,22 +207,4 @@ export async function openMisstepPractice(studentId: string, input: MisstepPract
   });
 
   return { exam, questionCount: rows.length };
-}
-
-/**
- * Whether this exam is a live-exam sitting.
- *
- * Live exams share the `mock_english` / `mock_math` types with mock modules and
- * are told apart by which table references them — the same reason mock membership
- * is looked up rather than inferred from `exam.type`.
- */
-export async function isLiveAssessmentSitting(examId: string): Promise<boolean> {
-  const [row] = await database.execute<{ exists: boolean }>(sql`
-    SELECT EXISTS (
-      SELECT 1 FROM live_exam_participants
-      WHERE english_exam_id = ${examId} OR math_exam_id = ${examId}
-    ) AS exists
-  `).then((result) => result.rows as { exists: boolean }[]);
-
-  return row?.exists ?? false;
 }

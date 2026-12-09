@@ -1,10 +1,10 @@
 import { Router } from 'express';
 import { wrapAsync } from '../../core/http/async-handler';
 import { sessionUserId, requireSession, requireAccountRole } from '../../core/http/middleware/auth';
+import { requireBalance } from '../billing';
 import { validatedBody, checkBody } from '../../core/http/middleware/validate';
 import * as chat from './chat.service';
 import * as practice from './practice.service';
-import * as skillPassages from './skill-passage.service';
 import * as topic from './topic.service';
 import {
   chatRules,
@@ -15,18 +15,16 @@ import {
   type TopicAssessmentPayload,
 } from './practice.schemas';
 
-/** Practice support around an exam: per-question confirm, topic exams, skill passages and the tutor chat. */
+/** Practice support around an exam: per-question confirm, topic exams and the tutor chat. */
 
 export const drillsStudentRoutes = Router();
 
 drillsStudentRoutes.use(requireSession, requireAccountRole(['student']));
 
-/**
- * Practice confirm. Responds as soon as feedback is ready, then checks whether
- * this miss crosses a remediation threshold — the student never waits on that.
- */
+/** Practice confirm: grades the answer and returns the AI feedback. Needs wallet balance. */
 drillsStudentRoutes.post(
   '/exams/:examId/questions/:questionId/confirm',
+  requireBalance,
   checkBody(confirmAnswerRules),
   wrapAsync(async (req, res) => {
     const studentId = sessionUserId(req);
@@ -37,22 +35,7 @@ drillsStudentRoutes.post(
       validatedBody<ConfirmAnswerPayload>(req),
     );
 
-    res.json({
-      isCorrect: result.isCorrect,
-      feedbacks: result.feedbacks,
-      vocabTrackingId: result.vocabTrackingId,
-    });
-
-    if (result.skillTrigger) {
-      void skillPassages
-        .maybeTriggerCompetencyPassage(
-          studentId,
-          result.skillTrigger.subSkill,
-          result.skillTrigger.questionText,
-          result.skillTrigger.questionId,
-        )
-        .catch((err) => console.error('[skill-passage] Trigger check failed:', err));
-    }
+    res.json(result);
   }),
 );
 
@@ -61,6 +44,7 @@ drillsStudentRoutes.post(
 /** An exam drawn across every published set for one domain or skill. */
 drillsStudentRoutes.post(
   '/exams/topic',
+  requireBalance,
   checkBody(topicAssessmentRules),
   wrapAsync(async (req, res) => {
     const result = await topic.openTopicAssessment(sessionUserId(req), validatedBody<TopicAssessmentPayload>(req));
@@ -68,19 +52,11 @@ drillsStudentRoutes.post(
   }),
 );
 
-// ── Skill passages ───────────────────────────────────────────────────────────
-
-drillsStudentRoutes.get(
-  '/skill-passages/available',
-  wrapAsync(async (req, res) => {
-    res.json(await skillPassages.loadAvailableSkillPassages(sessionUserId(req)));
-  }),
-);
-
 // ── Tutor chat ───────────────────────────────────────────────────────────────
 
 drillsStudentRoutes.post(
   '/chat',
+  requireBalance,
   checkBody(chatRules),
   wrapAsync(async (req, res) => {
     res.json(await chat.dispatchMessage(sessionUserId(req), validatedBody<ChatPayload>(req)));

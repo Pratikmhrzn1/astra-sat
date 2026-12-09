@@ -1,4 +1,4 @@
-import { pgTable, uuid, text, boolean, integer, timestamp, jsonb, numeric } from 'drizzle-orm/pg-core';
+import { pgTable, uuid, text, boolean, integer, timestamp, jsonb, numeric, index } from 'drizzle-orm/pg-core';
 import { questionSetsTable, questionsTable } from './content';
 import { answerChoices, assessmentStatusChoices, assessmentTypeChoices, mockStatusChoices, narrativeStatusChoices } from './enums';
 import { accountsTable } from './identity';
@@ -33,7 +33,7 @@ export const assessmentsTable = pgTable('exams', {
   startedAt: timestamp('started_at').notNull().defaultNow(),
   completedAt: timestamp('completed_at'),
   createdAt: timestamp('created_at').notNull().defaultNow(),
-});
+}, (t) => ({ studentIdx: index('exams_student_idx').on(t.studentId, t.startedAt) }));
 
 export const assessmentAnswersTable = pgTable('exam_answers', {
   id: uuid('id').primaryKey().defaultRandom(),
@@ -45,7 +45,7 @@ export const assessmentAnswersTable = pgTable('exam_answers', {
   selectedAnswerText: text('selected_answer_text'),
   isCorrect: boolean('is_correct'),
   answeredAt: timestamp('answered_at'),
-});
+}, (t) => ({ examIdx: index('exam_answers_exam_idx').on(t.examId) }));
 
 export const mockRunsTable = pgTable('mock_tests', {
   id: uuid('id').primaryKey().defaultRandom(),

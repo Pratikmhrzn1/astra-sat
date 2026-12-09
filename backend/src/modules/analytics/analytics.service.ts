@@ -13,10 +13,7 @@ import { fetchLearnerProfile } from './profile.service';
  *
  * Two rules run through all of it:
  *
- *  - **Only what the student has actually seen.** Completed exams only, and a
- *    live-exam attempt only once the teacher has released it. An analytic that
- *    reveals a live result before release would leak the thing the whole release
- *    mechanism exists to control.
+ *  - **Only what the student has actually seen.** Completed exams only.
  *  - **No number without enough behind it.** A domain with a handful of attempts
  *    produces a percentage that swings twenty points on one question, so the
  *    caller is told the attempt count and decides.
@@ -43,16 +40,9 @@ const MIN_MOCKS_FOR_CONFIDENCE = 2;
  * Exams that may feed an analytic.
  *
  * Inlined into each query rather than materialised, so Postgres can use it as a
- * join predicate. The NOT EXISTS is what holds back an unreleased live exam.
+ * join predicate.
  */
-const VISIBLE_EXAM = sql`
-  e.status = 'completed'
-  AND NOT EXISTS (
-    SELECT 1 FROM live_exam_participants lep
-     WHERE (lep.english_exam_id = e.id OR lep.math_exam_id = e.id)
-       AND lep.result_released = false
-  )
-`;
+const VISIBLE_EXAM = sql`e.status = 'completed'`;
 
 export interface CompetencyAccuracyRow {
   domainCode: string;

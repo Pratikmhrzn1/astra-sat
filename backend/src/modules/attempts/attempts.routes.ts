@@ -6,8 +6,7 @@ import { dependencyDown } from '../../core/errors';
 import { narrative } from '../practice';
 import * as exams from './attempts.service';
 import * as mock from './mock.service';
-import * as scoringBackfill from './scoring-backfill.service';
-import { logTrail } from '../audit';
+import { requireBalance } from '../billing';
 import {
   nextModuleRules,
   storeAnswersRules,
@@ -51,6 +50,7 @@ sittingsStudentRoutes.get(
 
 sittingsStudentRoutes.post(
   '/exams',
+  requireBalance,
   checkBody(openAssessmentRules),
   wrapAsync(async (req, res) => {
     const result = await exams.openAssessment(sessionUserId(req), validatedBody<StartAssessmentPayload>(req));
@@ -127,6 +127,7 @@ sittingsStudentRoutes.get(
 
 sittingsStudentRoutes.post(
   '/exams/:examId/narrative/retry',
+  requireBalance,
   wrapAsync(async (req, res) => {
     if (!narrative.narrativesAvailable()) {
       throw dependencyDown('Narrative model not configured');
@@ -142,6 +143,7 @@ sittingsStudentRoutes.post(
 
 sittingsStudentRoutes.post(
   '/mock-tests',
+  requireBalance,
   wrapAsync(async (req, res) => {
     res.status(201).json(await mock.openMockTest(sessionUserId(req)));
   }),
@@ -170,25 +172,5 @@ sittingsStudentRoutes.get(
   '/mock-tests/:mockTestId',
   wrapAsync(async (req, res) => {
     res.json(await mock.fetchMockTest(sessionUserId(req), req.params.mockTestId));
-  }),
-);
-
-export const sittingsAdminRoutes = Router();
-
-sittingsAdminRoutes.use(requireSession, requireAccountRole(['admin']));
-
-/**
- * Scores exams and mocks that finished before scaled scoring existed.
- *
- * Blocks the request thread while it walks the corpus, like the auto-tag job
- * above — fine at the current size, and it returns real counts rather than a job
- * id. Safe to run more than once: it only fills columns that are still NULL.
- */
-sittingsAdminRoutes.post(
-  '/scoring/backfill',
-  wrapAsync(async (req, res) => {
-    const result = await scoringBackfill.fillMissingScores();
-    await logTrail({ actorId: sessionUserId(req), action: 'scoring.backfill_run', payload: { ...result } });
-    res.json(result);
   }),
 );

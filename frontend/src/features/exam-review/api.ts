@@ -1,5 +1,4 @@
 import { apiTransport } from '@/shared/api/http';
-import type { LexiconDrillContent } from '@/features/vocab';
 
 /** Reviewing a finished exam: AI guidance per question, the narrative, and the tutor chat. */
 
@@ -42,7 +41,6 @@ export interface AcknowledgeNotes {
   trap_explainer?: TrapExplainerAuthoring | null;
   command_of_evidence?: CommandOfEvidenceAuthoring | null;
   transitions_coach?: TransitionsCoachAuthoring | null;
-  vocab_drill?: LexiconDrillContent | null;
 }
 
 export async function acknowledgeAnswer(
@@ -54,7 +52,7 @@ export async function acknowledgeAnswer(
     confidence: 'sure' | 'eliminated' | 'guessed';
     reasoning?: string;
   },
-): Promise<{ isCorrect: boolean; feedbacks: AcknowledgeNotes; vocabTrackingId: string | null }> {
+): Promise<{ isCorrect: boolean; feedbacks: AcknowledgeNotes }> {
   const { data } = await apiTransport.post(
     `/student/exams/${examId}/questions/${questionId}/confirm`,
     payload,

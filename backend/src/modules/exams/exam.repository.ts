@@ -111,7 +111,7 @@ export async function loadQuestionsForSet(setId: string) {
 /**
  * Practice sets offered in the catalogue.
  *
- * Drafts and live-exam sets are excluded, and so is anything explicitly graded
+ * Drafts and archived sets are excluded, and so is anything explicitly graded
  * `low` or `hard` — those difficulty tiers exist to be selected by the adaptive
  * mock engine, not browsed. Sets with no difficulty predate that split and
  * remain visible.
@@ -130,7 +130,6 @@ export async function loadPublishedSets() {
     .where(
       and(
         eq(questionSetsTable.isDraft, false),
-        eq(questionSetsTable.isLiveExam, false),
         isNull(questionSetsTable.archivedAt),
         or(eq(questionSetsTable.difficulty, 'medium'), isNull(questionSetsTable.difficulty)),
       ),

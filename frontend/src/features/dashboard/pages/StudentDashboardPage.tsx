@@ -2,9 +2,8 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { useSessionVault } from '@/features/auth';
-import { fetchAssessments, openAssessment } from '@/entities/exam';
-import { fetchFeedback } from '@/features/messages';
-import { fetchAvailableCompetencyPassages, openTopicAssessment } from '@/features/practice';
+import { fetchAssessments } from '@/entities/exam';
+import { openTopicAssessment } from '@/features/practice';
 import { fetchAnalytics, fetchProfile, lowestDomain } from '@/features/progress';
 import { fetchMisstepSummary } from '@/features/mistakes';
 import { panelStyle, screenStyle } from '@/shared/ui';
@@ -19,8 +18,6 @@ export default function LearnerHome() {
   const navigate = useNavigate();
 
   const { data: exams = [] } = useQuery({ queryKey: ['student', 'exams'], queryFn: fetchAssessments });
-  const { data: feedback = [] } = useQuery({ queryKey: ['student', 'feedback'], queryFn: fetchFeedback });
-  const { data: weakAreaPassages = [] } = useQuery({ queryKey: ['student', 'skill-passages'], queryFn: fetchAvailableCompetencyPassages });
   const { data: profile } = useQuery({ queryKey: ['student', 'profile'], queryFn: fetchProfile });
   const { data: mistakeSummary = [] } = useQuery({ queryKey: ['student', 'mistakes', 'summary'], queryFn: fetchMisstepSummary });
   const { data: analytics } = useQuery({ queryKey: ['student', 'analytics'], queryFn: fetchAnalytics });
@@ -34,12 +31,10 @@ export default function LearnerHome() {
       state: { timerEnabled: false, examTitle: `Topic: ${result.skill.label}` },
     }),
   });
-  const [weakAreaError, setWeakAreaError] = React.useState<string | null>(null);
 
   const openMistakes = mistakeSummary.reduce((sum, row) => sum + row.openCount, 0);
 
   const completedExams = exams.filter((e) => e.status === 'completed');
-  const unreadFeedback = feedback.filter((f) => !f.isRead).length;
 
   // The estimate comes from the server's readiness(), the same number the
   // Progress page and the teacher's view show: the latest scored mock, or failing
@@ -180,11 +175,10 @@ export default function LearnerHome() {
       </div>
 
       {/* Stats row */}
-      <div className="grid grid-cols-3 gap-2.5 sm:gap-4 mb-5 sm:mb-7">
+      <div className="grid grid-cols-2 gap-2.5 sm:gap-4 mb-5 sm:mb-7">
         {[
           { value: completedExams.length || 0, suffix: '', label: 'Tests completed', color: 'text-accent-text' },
           { value: accuracy, suffix: '%', label: 'Avg accuracy', color: 'text-green-sat' },
-          { value: unreadFeedback, suffix: '', label: 'Unread feedback', color: 'text-gold' },
         ].map(({ value, suffix, label, color }) => (
           <div key={label} className="bg-white border border-border rounded-[14px] px-3.5 py-4 sm:px-6 sm:py-[22px] shadow-stat">
             <div className={classes('font-display font-semibold text-[34px] sm:text-[46px] leading-none', color)}>{value}{suffix}</div>
@@ -240,12 +234,7 @@ export default function LearnerHome() {
             {[
               { label: 'Full length', sub: 'R&W + Math · scored /1600', title: 'Take a mock SAT', color: 'text-accent-text', path: '/student/mock-test' },
               { label: 'Section', sub: 'Algebra, geometry & data', title: 'Math practice', color: 'text-blue-sat', path: '/student/exams' },
-              { label: 'Section', sub: 'Grammar, vocab & comprehension', title: 'Reading & Writing', color: 'text-green-sat', path: '/student/exams' },
-              { label: 'Daily review', sub: 'Words due for spaced repetition', title: 'Vocab flashcards', color: 'text-[#0D7377]', path: '/student/vocab-review' },
-              // Always shown, unlike the conditional cards below it: a student
-              // needs this the moment their teacher reads out a code, and has no
-              // way to know in advance that they will.
-              { label: 'In class', sub: 'Enter the code from your teacher', title: 'Join a live exam', color: 'text-[#8E44AD]', path: '/student/live-exam' },
+              { label: 'Section', sub: 'Grammar, words & comprehension', title: 'Reading & Writing', color: 'text-green-sat', path: '/student/exams' },
               ...(weakest
                 ? [{
                     label: 'Weakest topic',
@@ -283,39 +272,6 @@ export default function LearnerHome() {
           </div>
         </div>
       </div>
-
-      {/* Weak-area practice */}
-      {weakAreaPassages.length > 0 && (
-        <div className="mt-5 sm:mt-7">
-          <h3 className={classes(sectionTitleClass, 'mb-3.5')}>Practice your weak areas</h3>
-          {weakAreaError && (
-            <div className="bg-danger/[.06] border border-danger/20 rounded-[10px] px-4 py-2.5 mb-3 text-[13px] text-danger">
-              {weakAreaError}
-            </div>
-          )}
-          <div className="grid grid-cols-2 sm:grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-3">
-            {weakAreaPassages.map((p) => (
-              <div
-                key={p.subSkill}
-                onClick={async () => {
-                  setWeakAreaError(null);
-                  try {
-                    const { exam } = await openAssessment(p.setId);
-                    navigate(`/student/exam/${exam.id}`);
-                  } catch {
-                    setWeakAreaError('Could not start practice session. Please try again.');
-                  }
-                }}
-                className={classes(panelStyle, 'px-4 py-[18px]')}
-              >
-                <div className={classes(eyebrowClass, 'text-accent-text')}>Targeted</div>
-                <div className="text-sm font-semibold capitalize">{p.subSkill.replace(/_/g, ' ')}</div>
-                <div className="text-[11.5px] text-muted mt-0.5">AI-generated · module 2</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
     </div>
   );
 }

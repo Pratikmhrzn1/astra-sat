@@ -96,7 +96,6 @@ async function countPublishedBySkill(): Promise<Map<string, number>> {
     .where(
       and(
         eq(questionSetsTable.isDraft, false),
-        eq(questionSetsTable.isLiveExam, false),
         isNull(questionSetsTable.archivedAt),
         isNull(questionsTable.retiredAt),
       ),
@@ -112,42 +111,4 @@ async function countPublishedBySkill(): Promise<Map<string, number>> {
 export async function collectSkillCodes(): Promise<Set<string>> {
   const rows = await database.select({ code: competenciesTable.code }).from(competenciesTable);
   return new Set(rows.map((row) => row.code));
-}
-
-/**
- * How much of the corpus is tagged, per subject.
- *
- * Every analytic surface is only as good as this number, so it belongs on the
- * admin dashboard rather than in someone's head. Math sat at 0% for as long as
- * it was untaggable.
- */
-export async function fetchTaggingCoverage(): Promise<
-  { subject: 'english' | 'math'; tagged: number; total: number; percentage: number }[]
-> {
-  const rows = await database
-    .select({
-      subject: questionSetsTable.subject,
-      total: sql<number>`count(*)::int`,
-      tagged: sql<number>`count(${questionsTable.skillCode})::int`,
-    })
-    .from(questionsTable)
-    .innerJoin(questionSetsTable, eq(questionsTable.setId, questionSetsTable.id))
-    .where(and(eq(questionSetsTable.isDraft, false), isNull(questionsTable.retiredAt)))
-    .groupBy(questionSetsTable.subject);
-
-  const bySubject = new Map(rows.map((row) => [row.subject, row]));
-
-  // Both subjects always appear, so a subject with no questions at all reads as
-  // 0 of 0 rather than vanishing from the dashboard.
-  return (['english', 'math'] as const).map((subject) => {
-    const row = bySubject.get(subject);
-    const total = row?.total ?? 0;
-    const tagged = row?.tagged ?? 0;
-    return {
-      subject,
-      tagged,
-      total,
-      percentage: total === 0 ? 0 : Math.round((tagged / total) * 100),
-    };
-  });
 }

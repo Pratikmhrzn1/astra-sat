@@ -1,3 +1,4 @@
+import { Rich } from '@/shared/ui/Rich';
 import type { SummaryAuthoring } from '@/features/exam-review/api';
 import { classes } from '@/shared/lib/utils';
 
@@ -48,7 +49,7 @@ export function SummaryPane({ narrative, failed, onRetry, retrying }: {
       <div className="flex flex-col sm:flex-row items-start justify-between gap-4 mb-[18px]">
         <div className="flex-1">
           <div className="text-[10.5px] font-bold tracking-[0.1em] uppercase text-accent-text mb-1.5">Pattern diagnosis</div>
-          <p className="text-sm sm:text-[15.5px] leading-[1.65] text-ink m-0">{nc.narrative}</p>
+          <p className="text-sm sm:text-[15.5px] leading-[1.65] text-ink m-0"><Rich text={nc.narrative} /></p>
         </div>
         {nc.scoreRange && (
           <div className="shrink-0 text-center bg-ink rounded-[14px] px-4 py-2.5 sm:px-[22px] sm:py-3.5 self-start">

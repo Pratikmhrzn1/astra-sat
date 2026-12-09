@@ -12,7 +12,7 @@ import { errorResponder, unmatchedRouteHandler } from './middleware/error';
  * construct an app without starting a server — see http/server.ts for boot.
  * The API router is passed in so core never imports a feature module.
  */
-export function buildApp(apiRoutes: Router): Express {
+export function buildApp(apiRoutes: Router, importRoutes?: Router): Express {
   const app = express();
 
   // Behind nginx/Render: trust one proxy hop so req.ip and `secure` reflect the
@@ -26,10 +26,11 @@ export function buildApp(apiRoutes: Router): Express {
       origin: settings.http.corsOrigins,
       credentials: true,
       methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-      allowedHeaders: ['Content-Type', 'Authorization'],
+      allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With'],
     }),
   );
-  // The limit is generous because teachers paste whole question sets as JSON.
+  // The import endpoint (modules/import) reads its own, much larger body, so it is mounted first.
+  if (importRoutes) app.use('/api/import', importRoutes);
   app.use(express.json({ limit: settings.http.jsonBodyLimit }));
   app.use(express.urlencoded({ extended: true, limit: settings.http.jsonBodyLimit }));
   app.use(cookieParser());

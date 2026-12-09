@@ -1,26 +1,14 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
-export type AccountRole = 'student' | 'teacher' | 'admin';
-
-export type AccountStatus = 'pending' | 'active' | 'rejected' | 'deactivated';
-
+/** The student, as the API describes them after a launch from Astra. There are no other kinds of user here. */
 export interface SessionAccount {
   id: string;
   name: string;
   email: string;
-  role: AccountRole;
-  teacherId?: string | null;
-  /** Optional: sessions persisted before account gates existed don't carry these. */
-  status?: AccountStatus;
-  emailVerified?: boolean;
-  /**
-   * Whether the onboarding survey is behind them. Sent on every auth payload;
-   * `ProtectedRoute` holds a student here until it is true. Optional because a
-   * session persisted before this existed has no such field — and those
-   * accounts predate the survey, so undefined must not gate them.
-   */
-  surveyCompleted?: boolean;
+  role: 'student';
+  institution: { name: string; slug: string; logoUrl: string | null };
+  accessEndsAt: string | null;
 }
 
 interface AuthState {
@@ -29,7 +17,6 @@ interface AuthState {
   login: (user: SessionAccount, accessToken: string) => void;
   logout: () => void;
   setAccessToken: (token: string) => void;
-  setUser: (user: SessionAccount) => void;
 }
 
 export const useSessionVault = create<AuthState>()(
@@ -40,10 +27,7 @@ export const useSessionVault = create<AuthState>()(
       login: (user, accessToken) => set({ user, accessToken }),
       logout: () => set({ user: null, accessToken: null }),
       setAccessToken: (accessToken) => set({ accessToken }),
-      setUser: (user) => set({ user }),
     }),
-    {
-      name: 'sat-prep-auth',
-    }
-  )
+    { name: 'astra-sat-auth' },
+  ),
 );

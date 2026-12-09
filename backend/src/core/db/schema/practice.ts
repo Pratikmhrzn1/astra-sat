@@ -20,14 +20,6 @@ export const tutorFeedbackTable = pgTable('ai_feedback', {
   createdAt: timestamp('created_at').notNull().defaultNow(),
 });
 
-export const competencyTriggersTable = pgTable('student_skill_triggers', {
-  id: uuid('id').primaryKey().defaultRandom(),
-  studentId: uuid('student_id').notNull().references(() => accountsTable.id, { onDelete: 'cascade' }),
-  subSkill: text('sub_skill').notNull(),
-  triggerCount: integer('trigger_count').notNull().default(0),
-  lastTriggeredAt: timestamp('last_triggered_at').notNull().defaultNow(),
-});
-
 export const chatSessionsTable = pgTable('chat_sessions', {
   id: uuid('id').primaryKey().defaultRandom(),
   examId: uuid('exam_id').notNull().references(() => assessmentsTable.id, { onDelete: 'cascade' }),
@@ -46,8 +38,6 @@ export const chatMessagesTable = pgTable('chat_messages', {
 });
 
 export type TutorFeedbackRow = typeof tutorFeedbackTable.$inferSelect;
-
-export type CompetencyTriggerRow = typeof competencyTriggersTable.$inferSelect;
 
 export type ChatSessionRow = typeof chatSessionsTable.$inferSelect;
 

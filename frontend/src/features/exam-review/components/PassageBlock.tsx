@@ -1,3 +1,4 @@
+import { richHtml } from '@/shared/ui/Rich';
 import { kickerStyle } from '@/shared/ui';
 import { classes } from '@/shared/lib/utils';
 
@@ -41,7 +42,7 @@ export function ExtractBlock({
       <div className={classes(kickerStyle, 'mb-2')}>{passageTitle || 'Passage'}</div>
       <p
         className="font-serif text-[15px] sm:text-[16.5px] leading-[1.7] text-ink m-0 whitespace-pre-wrap"
-        dangerouslySetInnerHTML={{ __html: passageText }}
+        dangerouslySetInnerHTML={{ __html: richHtml(passageText) }}
       />
     </div>
   );

@@ -1,39 +1,16 @@
 import { apiTransport } from '@/shared/api/http';
-import type { SessionAccount } from '@/features/auth/store';
+import type { SessionAccount } from './store';
 
 export interface SignInReply {
   accessToken: string;
   user: SessionAccount;
 }
 
-export async function signIn(email: string, password: string): Promise<SignInReply> {
-  const { data } = await apiTransport.post<SignInReply>('/auth/login', { email, password });
-  return data;
-}
+export type Billing = 'ok' | 'low' | 'halted';
 
-export interface MessageReply {
-  message: string;
-}
-
-/** Creates a pending account. No session: the user must verify their email, then be approved. */
-export async function signUp(email: string, name: string, password: string, phone: string): Promise<MessageReply> {
-  const { data } = await apiTransport.post<MessageReply>('/auth/register', { email, name, phone, password });
-  return data;
-}
-
-export async function verifyEmail(token: string): Promise<MessageReply> {
-  const { data } = await apiTransport.post<MessageReply>('/auth/verify-email', { token });
-  return data;
-}
-
-/** Always "succeeds", whatever the address, so the reply can't reveal which emails exist. */
-export async function resendVerification(email: string): Promise<MessageReply> {
-  const { data } = await apiTransport.post<MessageReply>('/auth/resend-verification', { email });
-  return data;
-}
-
-export async function fetchMe(): Promise<SessionAccount> {
-  const { data } = await apiTransport.get<SessionAccount>('/auth/me');
+/** Exchanges the one-time link Astra made for a session. */
+export async function launch(token: string): Promise<SignInReply> {
+  const { data } = await apiTransport.post<SignInReply>('/auth/launch', { token });
   return data;
 }
 
@@ -41,19 +18,14 @@ export async function signOut(): Promise<void> {
   await apiTransport.post('/auth/logout');
 }
 
-export async function changePassphrase(currentPassword: string, newPassword: string): Promise<void> {
-  await apiTransport.post('/auth/change-password', { currentPassword, newPassword });
-}
-
-export async function editAccountDossier(name: string): Promise<SessionAccount> {
-  const { data } = await apiTransport.patch<SessionAccount>('/auth/profile', { name });
+/** Where the "Go to Astra" button points: the page students sign in on. */
+export async function fetchConfig(): Promise<{ metaUrl: string }> {
+  const { data } = await apiTransport.get<{ metaUrl: string }>('/auth/config');
   return data;
 }
 
-export async function forgotPassphrase(email: string): Promise<void> {
-  await apiTransport.post('/auth/forgot-password', { email });
-}
-
-export async function resetPassphrase(token: string, password: string): Promise<void> {
-  await apiTransport.post('/auth/reset-password', { token, password });
+/** How the institution's wallet stands. */
+export async function fetchStatus(): Promise<{ billing: Billing }> {
+  const { data } = await apiTransport.get<{ billing: Billing }>('/auth/status');
+  return data;
 }

@@ -1,0 +1,103 @@
+import type { CookieOptions, Request, Response } from 'express';
+import { Router } from 'express';
+import rateLimit from 'express-rate-limit';
+import { z } from 'zod';
+import { settings } from '../../core/config/env';
+import { wrapAsync } from '../../core/http/async-handler';
+import { requireSession, sessionUserId } from '../../core/http/middleware/auth';
+import { notAuthenticated, notPermitted } from '../../core/errors';
+import * as auth from './auth.service';
+
+const REFRESH_COOKIE = 'sat_refresh';
+
+const cookieOptions: CookieOptions = {
+  httpOnly: true,
+  secure: settings.http.cookieSecure,
+  sameSite: 'lax',
+  // Only sent to the auth endpoints, never to the rest of the API.
+  path: '/api/auth',
+};
+
+const clientInfo = (req: Request): auth.ClientInfo => ({
+  userAgent: req.get('user-agent')?.slice(0, 500) ?? null,
+  ip: req.ip ?? null,
+});
+
+const readCookie = (req: Request): string | undefined => {
+  const value: unknown = req.cookies?.[REFRESH_COOKIE];
+  return typeof value === 'string' ? value : undefined;
+};
+
+function sendSession(res: Response, result: auth.SessionResult) {
+  res.cookie(REFRESH_COOKIE, result.refreshToken, { ...cookieOptions, expires: result.refreshExpiresAt });
+  res.json({ accessToken: result.accessToken, user: result.user });
+}
+
+// Every write must carry this header: a page on another site cannot send it without a CORS preflight we refuse
+const requireFetchHeader = (req: Request, _res: Response, next: (err?: unknown) => void) => {
+  if (req.method !== 'GET' && req.get('x-requested-with') !== 'fetch') return next(notPermitted('Missing X-Requested-With header'));
+  next();
+};
+
+const limit = (max: number) =>
+  rateLimit({ windowMs: 60_000, limit: settings.isTest ? 10_000 : max, standardHeaders: true, legacyHeaders: false });
+
+const launchRules = z.object({ token: z.string().min(20).max(4000) });
+
+/** There is no sign-up or password here: students arrive from Astra with a signed link (see auth.service launch). */
+export const accountRoutes = Router();
+accountRoutes.use(requireFetchHeader);
+
+// Where the "go back to Astra" button points (the page students sign in on)
+accountRoutes.get('/config', (_req, res) => void res.json({ metaUrl: settings.meta.url }));
+
+accountRoutes.post(
+  '/launch',
+  limit(20),
+  wrapAsync(async (req, res) => {
+    const { token } = launchRules.parse(req.body);
+    sendSession(res, await auth.launch(token, clientInfo(req)));
+  }),
+);
+
+accountRoutes.post(
+  '/refresh',
+  limit(60),
+  wrapAsync(async (req, res) => {
+    try {
+      sendSession(res, await auth.refresh(readCookie(req), clientInfo(req)));
+    } catch (err) {
+      // A token another tab just rotated is kept; anything else means the cookie is no use any more
+      if (!(err instanceof auth.StaleRefreshTokenError)) res.clearCookie(REFRESH_COOKIE, cookieOptions);
+      if (err instanceof auth.StaleRefreshTokenError) throw notAuthenticated(err.message);
+      throw err;
+    }
+  }),
+);
+
+accountRoutes.post(
+  '/logout',
+  wrapAsync(async (req, res) => {
+    await auth.logout(readCookie(req));
+    res.clearCookie(REFRESH_COOKIE, cookieOptions);
+    res.status(204).end();
+  }),
+);
+
+accountRoutes.get(
+  '/me',
+  requireSession,
+  wrapAsync(async (req, res) => {
+    const user = await auth.loadUser(sessionUserId(req));
+    if (!user) throw notAuthenticated();
+    res.json(auth.toSessionUser(user));
+  }),
+);
+
+accountRoutes.get(
+  '/status',
+  requireSession,
+  wrapAsync(async (req, res) => {
+    res.json(await auth.status(sessionUserId(req)));
+  }),
+);

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { useSessionVault } from '@/features/auth';
+import { signOut as endSession, useBilling, useSessionVault } from '@/features/auth';
+import { PoweredBy } from '@/shared/ui/PoweredBy';
 import { Tray } from '@/shared/ui';
 import { classes } from '@/shared/lib/utils';
 
@@ -87,6 +88,39 @@ const MoreIcon = (
   </svg>
 );
 
+/** The institution's own name and logo, so students see whose platform this is. */
+function InstitutionBrand() {
+  const org = useSessionVault((s) => s.user?.institution);
+  if (!org) return null;
+  return (
+    <>
+      {org.logoUrl
+        ? <img src={org.logoUrl} alt="" className="w-7 h-7 rounded-[7px] object-contain bg-white shrink-0" />
+        : <LogoGlyph />}
+      <span className="shell-label font-display text-[17px] font-bold tracking-[-0.03em] text-ink truncate">{org.name}</span>
+    </>
+  );
+}
+
+/** Tells the student when the institution's wallet is running out. The institution tops it up on Astra. */
+function BillingNotice() {
+  const billing = useBilling();
+  if (billing === 'ok') return null;
+  return (
+    <p
+      role="status"
+      className={classes(
+        'mx-4 mt-4 mb-0 rounded-lg border px-4 py-3 text-sm font-semibold',
+        billing === 'halted' ? 'border-danger text-danger' : 'border-ink/20 text-ink',
+      )}
+    >
+      {billing === 'halted'
+        ? 'New practice, mocks and AI help are paused: your institution is out of balance. You can still review your results and mistakes. Please tell your institute.'
+        : 'Your institution is running low on balance. Please let them know.'}
+    </p>
+  );
+}
+
 export function LogoGlyph() {
   return (
     <div className="w-6 h-6 rounded-[7px] bg-ember shrink-0 flex items-center justify-center shadow-brand">
@@ -115,7 +149,7 @@ export default function RootFrame({
   const overflowActive = overflow.some((n) => isActive(n.path));
 
   const go = (path: string) => { setMenuOpen(false); setMoreOpen(false); navigate(path); };
-  const signOut = () => { logout(); navigate('/login', { replace: true }); };
+  const signOut = () => { void endSession().catch(() => {}); logout(); navigate('/signed-out', { replace: true }); };
 
   // A new destination starts at its top, and closes any transient chrome.
   useEffect(() => {
@@ -143,8 +177,7 @@ export default function RootFrame({
       {/* ── Sidebar / rail ─────────────────────────────────────────────── */}
       <nav className="shell-sidebar" aria-label="Main">
         <div className="flex items-center gap-3.5 h-16 px-[26px] shrink-0">
-          <LogoGlyph />
-          <span className="shell-label font-display text-[19px] font-bold tracking-[-0.03em] text-ink">Score Studio</span>
+          <InstitutionBrand />
         </div>
 
         {(roleLabel || status) && (
@@ -225,7 +258,9 @@ export default function RootFrame({
       </nav>
 
       <main ref={mainRef} className="scrollarea shell-main">
+        <BillingNotice />
         <Outlet />
+        <PoweredBy />
       </main>
 
       {/* ── Tab bar (phones) ───────────────────────────────────────────── */}

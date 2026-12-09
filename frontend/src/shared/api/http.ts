@@ -26,7 +26,8 @@ const API_BASE = import.meta.env.VITE_API_URL || '';
 
 export const apiTransport = axios.create({
   baseURL: `${API_BASE}/api`,
-  headers: { 'Content-Type': 'application/json' },
+  // X-Requested-With is the CSRF guard: the API refuses writes that do not carry it
+  headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'fetch' },
   withCredentials: true, // send the httpOnly refresh-token cookie on every request
 });
 
@@ -65,7 +66,7 @@ async function doRefresh(): Promise<string> {
   const response = await axios.post(
     `${API_BASE}/api/auth/refresh`,
     {},
-    { withCredentials: true },
+    { withCredentials: true, headers: { 'X-Requested-With': 'fetch' } },
   );
   return response.data.accessToken as string;
 }
@@ -95,19 +96,10 @@ export async function proactiveRenew(): Promise<void> {
 }
 
 /**
- * Endpoints that answer for themselves. A 401 here is the answer (wrong
- * password, locked account), not an expired session, so refreshing and
+ * Endpoints that answer for themselves. A 401 here is the answer (a used or expired launch link), not an expired session, so refreshing and
  * replaying would bury the real error under "No refresh token".
  */
-const SESSIONLESS_AUTH_PATHS = [
-  '/auth/login',
-  '/auth/register',
-  '/auth/verify-email',
-  '/auth/resend-verification',
-  '/auth/forgot-password',
-  '/auth/reset-password',
-  '/auth/refresh',
-];
+const SESSIONLESS_AUTH_PATHS = ['/auth/launch', '/auth/refresh'];
 
 function isSessionlessAuthCall(url: string | undefined): boolean {
   return !!url && SESSIONLESS_AUTH_PATHS.some((path) => url.endsWith(path));

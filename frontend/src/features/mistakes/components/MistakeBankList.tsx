@@ -1,3 +1,4 @@
+import { Rich } from '@/shared/ui/Rich';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useMutation, useQuery } from '@tanstack/react-query';
@@ -146,7 +147,7 @@ export function MisstepBankList() {
                         ×{mistake.missCount}
                       </span>
                       <span className="flex-1 min-w-0 text-[13.5px] truncate">
-                        {mistake.questionText}
+                        <Rich text={mistake.questionText} />
                       </span>
                       {mistake.skillLabel && (
                         <span className="hidden sm:inline text-[11px] text-muted shrink-0">{mistake.skillLabel}</span>
@@ -158,7 +159,7 @@ export function MisstepBankList() {
 
                     {open && (
                       <div className="px-5 pb-4 text-[13.5px] leading-[1.6]">
-                        <p className="mt-0 mb-2.5 text-ink">{mistake.questionText}</p>
+                        <p className="mt-0 mb-2.5 text-ink"><Rich text={mistake.questionText} /></p>
                         {mistake.questionType === 'multiple_choice' ? (
                           <div className="flex flex-col gap-1 mb-2.5">
                             {(['a', 'b', 'c', 'd'] as const).map((key) => {
@@ -167,7 +168,7 @@ export function MisstepBankList() {
                               const isAnswer = mistake.correctAnswer === key;
                               return (
                                 <div key={key} className={classes('px-2.5 py-[5px] rounded-lg', isAnswer ? 'bg-green-sat/[.08] text-green-dark font-semibold' : 'bg-transparent text-ink/60')}>
-                                  {key.toUpperCase()}. {text}{isAnswer && ' ✓'}
+                                  {key.toUpperCase()}. <Rich text={text} />{isAnswer && ' ✓'}
                                 </div>
                               );
                             })}
@@ -176,7 +177,7 @@ export function MisstepBankList() {
                           <p className="mt-0 mb-2.5 text-green-dark font-semibold">Answer: {mistake.correctAnswerText}</p>
                         )}
                         {mistake.explanation && (
-                          <p className="mt-0 mb-2 text-subtle">{mistake.explanation}</p>
+                          <p className="mt-0 mb-2 text-subtle"><Rich text={mistake.explanation} /></p>
                         )}
                         <p className="m-0 text-xs text-muted">
                           First missed {renderDate(mistake.firstMissedAt)} · last {renderDate(mistake.lastMissedAt)}

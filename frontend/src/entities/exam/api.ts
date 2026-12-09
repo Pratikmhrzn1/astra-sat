@@ -140,6 +140,8 @@ export async function fetchAssessment(examId: string, { open = false }: { open?:
   mockTestId: string | null;
   /** Where the Math section starts, so the player can chain English -> Math. */
   mathExamId: string | null;
+  /** The section the questions belong to, for the player header. */
+  subject: 'english' | 'math' | null;
   /** Which module of its mock this exam is; null outside a mock. */
   mockSection: TrialSegment | null;
   /** Server deadline for this attempt; null when untimed or not yet opened. */

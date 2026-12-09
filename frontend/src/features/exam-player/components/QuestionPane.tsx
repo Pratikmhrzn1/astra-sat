@@ -1,3 +1,4 @@
+import { Rich, richHtml } from '@/shared/ui/Rich';
 import { forwardRef } from 'react';
 import type { Item } from '@/entities/exam';
 import { classes } from '@/shared/lib/utils';
@@ -34,7 +35,7 @@ export const ItemPane = forwardRef<HTMLDivElement, {
         {hasPassage && (
           <div className="pb-5 mb-6 border-b border-[#EAE7E1] sm:pb-0 sm:mb-0 sm:border-b-0 sm:pr-10 sm:border-r">
             {q.passageTitle && <div className="text-[11px] font-bold tracking-[0.1em] uppercase text-muted mb-2.5">{q.passageTitle}</div>}
-            <p className="font-serif text-[17px] sm:text-[19px] leading-[1.65] text-ink m-0 whitespace-pre-wrap" dangerouslySetInnerHTML={{ __html: q.passageText! }} />
+            <p className="font-serif text-[17px] sm:text-[19px] leading-[1.65] text-ink m-0 whitespace-pre-wrap" dangerouslySetInnerHTML={{ __html: richHtml(q.passageText!) }} />
           </div>
         )}
 
@@ -46,7 +47,7 @@ export const ItemPane = forwardRef<HTMLDivElement, {
           </div>
           <p
             className={classes('leading-[1.55] font-medium text-ink mt-0 mb-[22px]', largeFont ? 'text-xl' : 'text-[16.5px]')}
-            dangerouslySetInnerHTML={{ __html: q.questionText }}
+            dangerouslySetInnerHTML={{ __html: richHtml(q.questionText) }}
           />
           {q.imageUrl && (
             <div className="mb-[22px]">
@@ -97,7 +98,7 @@ export const ItemPane = forwardRef<HTMLDivElement, {
                           isSelected ? 'border-ember bg-accent-text text-white' : 'border-field bg-transparent text-stone',
                         )}
                       >{LETTER[oi]}</span>
-                      <span className={classes('text-ink leading-normal', largeFont ? 'text-lg' : 'text-[15px]', isElim && 'line-through')}>{optTexts[oi]}</span>
+                      <span className={classes('text-ink leading-normal', largeFont ? 'text-lg' : 'text-[15px]', isElim && 'line-through')}><Rich text={optTexts[oi]!} /></span>
                     </button>
                     <button
                       title="Cross out"

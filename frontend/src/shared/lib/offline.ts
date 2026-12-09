@@ -12,15 +12,6 @@ interface SatPrepDB extends DBSchema {
       lastSaved: string;
     };
   };
-  'teacher-drafts': {
-    key: string;
-    value: {
-      draftId: string;
-      setId: string;
-      questionForm: Record<string, unknown>;
-      lastSaved: string;
-    };
-  };
 }
 
 let dbPromise: Promise<IDBPDatabase<SatPrepDB>> | null = null;
@@ -30,7 +21,6 @@ function getDB() {
     dbPromise = openDB<SatPrepDB>('sat-prep-offline', 1, {
       upgrade(db) {
         db.createObjectStore('exam-progress', { keyPath: 'examId' });
-        db.createObjectStore('teacher-drafts', { keyPath: 'draftId' });
       },
     });
   }
@@ -86,46 +76,6 @@ export async function clearAssessmentProgress(examId: string): Promise<void> {
   try {
     const db = await getDB();
     await db.delete('exam-progress', examId);
-  } catch {
-    // Silently fail
-  }
-}
-
-export async function storeTeacherDraft(
-  draftId: string,
-  setId: string,
-  questionForm: Record<string, unknown>
-): Promise<void> {
-  try {
-    const db = await getDB();
-    await db.put('teacher-drafts', {
-      draftId,
-      setId,
-      questionForm,
-      lastSaved: new Date().toISOString(),
-    });
-  } catch {
-    // Silently fail
-  }
-}
-
-export async function loadCoachDraft(
-  draftId: string
-): Promise<{ setId: string; questionForm: Record<string, unknown> } | null> {
-  try {
-    const db = await getDB();
-    const record = await db.get('teacher-drafts', draftId);
-    if (!record) return null;
-    return { setId: record.setId, questionForm: record.questionForm };
-  } catch {
-    return null;
-  }
-}
-
-export async function clearCoachDraft(draftId: string): Promise<void> {
-  try {
-    const db = await getDB();
-    await db.delete('teacher-drafts', draftId);
   } catch {
     // Silently fail
   }

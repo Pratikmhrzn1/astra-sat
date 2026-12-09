@@ -15,6 +15,7 @@ import {
   toSectionResult,
 } from '../exams';
 import * as mistakes from '../mistakes';
+import { recordTestEvent } from '../billing';
 import { narrative } from '../practice';
 import * as mock from './mock.service';
 import type { SaveAnswersPayload, StartAssessmentPayload } from './attempts.schemas';
@@ -75,8 +76,19 @@ export async function fetchAssessment(examId: string, studentId: string, { open 
   const mockContext = await mock.loadMockContextForAssessment(exam.id);
   const slot = mockContext?.modules.find((m) => m.examId === exam.id);
 
+  // The section shown in the player's header: practice and topic exams carry no subject of their own
+  const [firstSet] = await database
+    .select({ subject: questionSetsTable.subject })
+    .from(assessmentAnswersTable)
+    .innerJoin(questionsTable, eq(assessmentAnswersTable.questionId, questionsTable.id))
+    .innerJoin(questionSetsTable, eq(questionsTable.setId, questionSetsTable.id))
+    .where(eq(assessmentAnswersTable.examId, exam.id))
+    .orderBy(assessmentAnswersTable.orderIndex)
+    .limit(1);
+
   return {
     exam,
+    subject: firstSet?.subject ?? null,
     questions: repo.withPublicImageLinks(questionRows),
     answers,
     mockTestId: mockContext?.mockTest.id ?? null,
@@ -247,8 +259,7 @@ export async function commitAssessment(
 
   // A mock module is not a section — half of one — so it never carries a scaled
   // score of its own; the mock's own row gets the two section scores once all
-  // four modules are in. Membership is the test rather than `exam.type`, because
-  // live exams are created with the same mock_* types and no mock row.
+  // four modules are in.
   const mockContext = await mock.loadMockContextForAssessment(exam.id);
   const scaledScore = mockContext
     ? null
@@ -291,8 +302,12 @@ export async function commitAssessment(
   // teacher releases them. Filling the bank at submit would tell that student
   // which questions they had missed before the teacher had released anything,
   // so those are recorded on release instead.
-  if (!(await mistakes.isLiveAssessmentSitting(exam.id))) {
-    await mistakes.registerMisstepsForAssessment(exam.id, studentId);
+  await mistakes.registerMisstepsForAssessment(exam.id, studentId);
+
+  // A finished practice set is paid for from the price list, once. A mock is charged when its last module is
+  // submitted (see mock.service sealMockWhenComplete). Nothing answered means nothing to charge.
+  if (exam.type === 'individual' && graded.some((row) => row.answeredAt)) {
+    await recordTestEvent(studentId, 'practice_section', exam.id);
   }
 
   // Created before responding so the client always has a row to poll.

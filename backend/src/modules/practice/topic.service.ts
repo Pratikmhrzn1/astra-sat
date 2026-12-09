@@ -69,7 +69,7 @@ export async function openTopicAssessment(studentId: string, input: TopicAssessm
  * shuffles within each group. A student who has exhausted the topic still gets an
  * exam, made of repeats, instead of an error.
  *
- * Eligibility mirrors the catalogue exactly — published, not a live-exam set, not
+ * Eligibility mirrors the catalogue exactly — published, not
  * archived, not retired — because a question that cannot be served in practice
  * must not be served here either.
  */
@@ -80,7 +80,6 @@ async function pickQuestions(studentId: string, input: TopicAssessmentPayload): 
       JOIN question_sets s ON s.id = q.set_id
      WHERE s.subject = ${input.subject}
        AND s.is_draft = false
-       AND s.is_live_exam = false
        AND s.archived_at IS NULL
        AND q.retired_at IS NULL
        AND (

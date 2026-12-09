@@ -1,3 +1,4 @@
+import { Rich } from '@/shared/ui/Rich';
 import { useQuery } from '@tanstack/react-query';
 import { fetchMissteps, fetchMisstepSummary, type Misstep } from '@/features/mistakes/api';
 import { fetchAnalytics, type DomainHitRate } from '@/features/progress';
@@ -151,7 +152,7 @@ function RecentMistake({ mistake, color }: { mistake: Misstep; color: string }) 
         <span className="text-[11.5px] text-muted ml-auto">{renderDate(mistake.lastMissedAt)}</span>
       </div>
 
-      <p className="text-[13.5px] text-ink leading-[1.55] mt-0 mb-2.5 line-clamp-2">{mistake.questionText}</p>
+      <p className="text-[13.5px] text-ink leading-[1.55] mt-0 mb-2.5 line-clamp-2"><Rich text={mistake.questionText} /></p>
 
       {/*
         The struck line is only drawn when there is genuinely a wrong answer to

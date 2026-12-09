@@ -1,13 +1,12 @@
 import { settings } from '../../core/config/env';
 import { FixedWindowBudget } from '../../core/lib/rate-limit';
-import { ModelNotConfiguredError, ModelParseError, requestStructuredOutput } from './ai.client';
+import { ModelNotConfiguredError, ModelParseError, requestStructuredOutput, type CallContext } from './ai.client';
 import {
   composeCommandOfEvidence,
   composeGrammarDiagnosis,
   composeReasoningCheckpoint,
   composeTransitionsCoach,
   composeTrapExplainer,
-  composeVocabDrill,
   type PromptSpec,
 } from './ai.prompts';
 import type { FeedbackOutcome, FeedbackInput, FeedbackKind } from './ai.types';
@@ -25,7 +24,6 @@ const BUILDERS: Record<FeedbackKind, (ctx: FeedbackInput) => PromptSpec> = {
   trap_explainer: composeTrapExplainer,
   command_of_evidence: composeCommandOfEvidence,
   transitions_coach: composeTransitionsCoach,
-  vocab_drill: composeVocabDrill,
 };
 
 /**
@@ -34,8 +32,7 @@ const BUILDERS: Record<FeedbackKind, (ctx: FeedbackInput) => PromptSpec> = {
  * Reasoning checkpoint always runs — it reflects on the student's stated
  * thinking, which is worth doing whether or not they got it right. The
  * diagnostic types only run on wrong answers, since there is no error to
- * explain otherwise. Vocab drill is the exception: reinforcing a word the
- * student just met is useful either way.
+ * explain otherwise.
  */
 export function selectFeedbackKinds(
   ctx: Pick<FeedbackInput, 'skillCode' | 'subject' | 'questionType' | 'isCorrect'>,
@@ -51,7 +48,6 @@ export function selectFeedbackKinds(
     types.push('command_of_evidence');
   }
   if (isEnglish && ctx.skillCode === 'transitions' && wrong) types.push('transitions_coach');
-  if (isEnglish && ctx.skillCode === 'vocab_in_context') types.push('vocab_drill');
 
   return types;
 }
@@ -67,12 +63,13 @@ export function selectFeedbackKinds(
 export async function runConfirmFeedback(
   ctx: FeedbackInput,
   typesToRun: FeedbackKind[],
+  callContext: CallContext,
 ): Promise<FeedbackOutcome[]> {
   return Promise.all(
     typesToRun.map(async (feedbackType): Promise<FeedbackOutcome> => {
       try {
         const { system, user } = BUILDERS[feedbackType](ctx);
-        const aiResult = await requestStructuredOutput(system, user, 'feedback');
+        const aiResult = await requestStructuredOutput(system, user, 'feedback', callContext);
         return { feedbackType, aiResult, error: null };
       } catch (err) {
         console.error(`[ai] ${feedbackType} failed:`, err);

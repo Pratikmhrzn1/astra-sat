@@ -1,3 +1,4 @@
+import { Rich } from '@/shared/ui/Rich';
 import type { RefObject } from 'react';
 import { classes } from '@/shared/lib/utils';
 
@@ -44,7 +45,7 @@ export function TutorTutor({
                 msg.role === 'user' ? 'rounded-[14px_14px_4px_14px] bg-ink text-white' : 'rounded-[14px_14px_14px_4px] bg-sunken text-ink',
               )}
             >
-              {msg.content}
+              <Rich text={msg.content} />
             </div>
           </div>
         ))}

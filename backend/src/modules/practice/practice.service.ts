@@ -3,17 +3,13 @@ import { database } from '../../core/db';
 import {
   tutorFeedbackTable,
   assessmentAnswersTable,
-  generatedContentTable,
   passagesTable,
   questionSetsTable,
   questionsTable,
-  learnerLexiconTable,
 } from '../../core/db/schema';
 import { invalidRequest, missing, rateLimited } from '../../core/errors';
 import {
   tutorBudget,
-  pickSentenceWithWord,
-  pickVocabWord,
   selectFeedbackKinds,
   runConfirmFeedback,
   type FeedbackInput,
@@ -39,9 +35,6 @@ import type { ConfirmAnswerPayload } from './practice.schemas';
 export interface ConfirmOutcome {
   isCorrect: boolean;
   feedbacks: Record<string, unknown>;
-  vocabTrackingId: string | null;
-  /** Present when the answer was wrong on a tagged skill; run after responding. */
-  skillTrigger: { subSkill: string; questionText: string; questionId: string } | null;
 }
 
 function minutesPhrase(seconds: number): string {
@@ -162,7 +155,7 @@ export async function acknowledgeAnswer(
       );
     }
 
-    const results = await runConfirmFeedback(context, uncachedTypes);
+    const results = await runConfirmFeedback(context, uncachedTypes, { userId: studentId, feature: 'feedback' });
     const succeeded = results.filter((result) => result.aiResult !== null);
 
     if (succeeded.length > 0) {
@@ -186,15 +179,6 @@ export async function acknowledgeAnswer(
     }
   }
 
-  const vocabTrackingId = await trackVocabulary({
-    studentId,
-    questionId,
-    skillCode: question.skillCode,
-    questionText: question.questionText,
-    passageText: question.passageText,
-    drill: feedbackByType.get('vocab_drill') as Record<string, unknown> | undefined,
-  });
-
   // A type that failed is reported as null rather than omitted, so the client
   // can distinguish "not applicable here" from "we tried and it broke".
   const feedbacks: Record<string, unknown> = {};
@@ -202,15 +186,7 @@ export async function acknowledgeAnswer(
     feedbacks[type] = feedbackByType.get(type) ?? null;
   }
 
-  return {
-    isCorrect,
-    feedbacks,
-    vocabTrackingId,
-    skillTrigger:
-      !isCorrect && question.skillCode
-        ? { subSkill: question.skillCode, questionText: question.questionText, questionId }
-        : null,
-  };
+  return { isCorrect, feedbacks };
 }
 
 /** All cached feedback for one answer, in a single query rather than per type. */
@@ -220,69 +196,4 @@ async function loadCachedFeedback(examAnswerId: string): Promise<Map<string, unk
     .from(tutorFeedbackTable)
     .where(eq(tutorFeedbackTable.examAnswerId, examAnswerId));
   return new Map<string, unknown>(rows.map((row) => [row.feedbackType as FeedbackKind, row.content]));
-}
-
-/**
- * Files a vocabulary word for spaced repetition the first time a student meets
- * it, and records the generated drill for admin review. Both are keyed so that
- * re-confirming the same question adds nothing new.
- */
-async function trackVocabulary(input: {
-  studentId: string;
-  questionId: string;
-  skillCode: string | null;
-  questionText: string;
-  passageText: string | null;
-  drill: Record<string, unknown> | undefined;
-}): Promise<string | null> {
-  if (!input.drill || input.skillCode !== 'vocab_in_context') return null;
-
-  const [existingContent] = await database
-    .select({ id: generatedContentTable.id })
-    .from(generatedContentTable)
-    .where(
-      and(
-        eq(generatedContentTable.sourceQuestionId, input.questionId),
-        eq(generatedContentTable.studentId, input.studentId),
-        eq(generatedContentTable.contentType, 'vocab_quiz'),
-      ),
-    )
-    .limit(1);
-
-  if (!existingContent) {
-    await database.insert(generatedContentTable).values({
-      contentType: 'vocab_quiz',
-      sourceQuestionId: input.questionId,
-      studentId: input.studentId,
-      content: input.drill,
-      qualityFlag: 'pending',
-    });
-  }
-
-  const word = pickVocabWord(input.questionText);
-  if (!word) return null;
-
-  const [existingVocab] = await database
-    .select({ id: learnerLexiconTable.id })
-    .from(learnerLexiconTable)
-    .where(and(eq(learnerLexiconTable.studentId, input.studentId), eq(learnerLexiconTable.word, word)))
-    .limit(1);
-  if (existingVocab) return existingVocab.id;
-
-  // First review is tomorrow; the SM-2 schedule takes over from there.
-  const tomorrow = new Date();
-  tomorrow.setDate(tomorrow.getDate() + 1);
-
-  const [created] = await database
-    .insert(learnerLexiconTable)
-    .values({
-      studentId: input.studentId,
-      questionId: input.questionId,
-      word,
-      passageExcerpt: pickSentenceWithWord(input.passageText ?? '', word),
-      nextReviewAt: tomorrow,
-    })
-    .returning({ id: learnerLexiconTable.id });
-
-  return created.id;
 }

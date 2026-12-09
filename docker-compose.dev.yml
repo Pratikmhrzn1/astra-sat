@@ -1,0 +1,31 @@
+# Local databases for development and tests. Ports differ from the other Astra platforms' so all can run at once.
+# (The production stack is docker-compose.yml.)
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: sat
+      POSTGRES_PASSWORD: sat
+      POSTGRES_DB: sat_dev
+    ports:
+      - '5444:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U sat -d sat_dev']
+      interval: 5s
+      retries: 10
+
+  postgres-test:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: sat
+      POSTGRES_PASSWORD: sat
+      POSTGRES_DB: sat_test
+    ports:
+      - '5445:5432'
+    tmpfs:
+      - /var/lib/postgresql/data
+
+volumes:
+  pgdata:

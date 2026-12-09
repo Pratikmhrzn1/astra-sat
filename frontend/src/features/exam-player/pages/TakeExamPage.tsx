@@ -81,7 +81,7 @@ export default function TakeAssessment() {
   const closedHandledRef = useRef<string | null>(null);
   // Always-current answers for use inside timer/IDB closures
   const answersRef = useRef<Record<string, string | null>>({});
-  const dataRef = useRef<{ exam: import('@/entities/exam').Assessment; questions: import('@/entities/exam').Item[]; answers: { questionId: string; selectedAnswer: string | null; selectedAnswerText: string | null }[]; mockTestId: string | null; mathExamId: string | null } | undefined>(undefined);
+  const dataRef = useRef<{ exam: import('@/entities/exam').Assessment; questions: import('@/entities/exam').Item[]; answers: { questionId: string; selectedAnswer: string | null; selectedAnswerText: string | null }[]; mockTestId: string | null; mathExamId: string | null; subject?: string | null } | undefined>(undefined);
   // Each question opens at its top; otherwise "Next" lands mid-passage on phones.
   const contentRef = useRef<HTMLDivElement>(null);
   useEffect(() => { contentRef.current?.scrollTo({ top: 0 }); }, [index]);
@@ -539,7 +539,7 @@ export default function TakeAssessment() {
     return <PlayerBlank onBack={() => navigate('/student/dashboard', { replace: true })} />;
   }
   const isPractice = exam.type === 'individual';
-  const isActuallyMath = exam.type === 'mock_math';
+  const isActuallyMath = exam.type === 'mock_math' || (exam.type === 'individual' && data.subject === 'math');
   const total = questions.length;
   const q = questions[Math.min(index, total - 1)];
   const mins = String(Math.floor(timeLeft / 60)).padStart(2, '0');

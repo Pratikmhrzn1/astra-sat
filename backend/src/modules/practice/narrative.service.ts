@@ -3,6 +3,7 @@ import { database } from '../../core/db';
 import { competencyAccuracy } from '../analytics';
 import { assessmentAnswersTable, assessmentsTable, mockSummariesTable, questionSetsTable, questionsTable } from '../../core/db/schema';
 import { requestStructuredOutput, isModelReady } from '../ai';
+import { isHalted } from '../billing';
 
 /**
  * Post-test diagnostic narratives.
@@ -79,7 +80,7 @@ async function loadSubSkillBreakdown(examId: string, studentId: string) {
     total: row.attempted,
     wrong: row.attempted - row.correct,
     // Three misses in one skill is the point where it reads as a pattern
-    // rather than noise — the same threshold that triggers skill passages.
+    // rather than noise.
     flag: row.attempted - row.correct >= 3,
   }));
 }
@@ -111,6 +112,8 @@ export async function produceNarrative(
   exam: NarrativeAssessment,
 ): Promise<void> {
   try {
+    // The wallet decides: with no balance left the narrative waits and the student can ask for it again later
+    if (await isHalted(exam.studentId)) throw new Error('institution balance is empty');
     const breakdown = await loadSubSkillBreakdown(examId, exam.studentId);
     const section = await resolveSectionLabel(exam);
 
@@ -138,7 +141,10 @@ Score: ${correct} correct, ${wrong} wrong of ${exam.totalQuestions} total${minut
 SubSkill breakdown:
 ${breakdown.map((b) => `- ${b.subSkill}: ${b.wrong} wrong of ${b.total}${b.flag ? ' [PATTERN]' : ''}`).join('\n')}`;
 
-    const result = await requestStructuredOutput(systemPrompt, userPrompt, 'narrative');
+    const result = await requestStructuredOutput(systemPrompt, userPrompt, 'narrative', {
+      userId: exam.studentId,
+      feature: 'narrative',
+    });
 
     await database
       .update(mockSummariesTable)

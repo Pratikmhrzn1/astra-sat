@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
-import { editAccountDossier, useSessionVault } from '@/features/auth';
+import { useSessionVault } from '@/features/auth';
 import { fetchProfile as getStudentProfile, editLearnerDossier as updateStudentProfile } from '@/features/progress';
 import { fetchApiError } from '@/shared/api/http';
 import { ScreenMasthead, Switch, screenStyle } from '@/shared/ui';
@@ -10,26 +10,16 @@ import { classes } from '@/shared/lib/utils';
 import {
   PreferencesCluster, PreferencesRow, settingsFieldClass, settingsCaptionClass,
 } from '@/features/account/components/SettingsCard';
-import { ChangePassphraseDialog } from '@/features/account/components/ChangePasswordModal';
 
 // ── Main component ─────────────────────────────────────────────────────────────
 
 export default function LearnerSettings() {
-  const { user, logout, setUser } = useSessionVault();
+  const { user, logout } = useSessionVault();
   const navigate = useNavigate();
-
-  // Profile
-  const [editName, setEditName] = useState(user?.name ?? '');
-  const [nameSaving, setNameSaving] = useState(false);
-  const [nameError, setNameError] = useState('');
-  const [nameSaved, setNameSaved] = useState(false);
 
   // Test preferences (localStorage)
   const [timerOn, setTimerOn] = useState(() => localStorage.getItem('sat-timer-pref') === 'true');
   const [largeFontOn, setLargeFontOn] = useState(() => localStorage.getItem('sat-font-pref') === 'true');
-
-  // Password modal
-  const [showPwModal, setShowPwModal] = useState(false);
 
   // Goal — the first student preference kept on the server rather than in
   // localStorage, because the dashboard and the teacher's view both read it.
@@ -82,26 +72,6 @@ export default function LearnerSettings() {
 
   const goalDays = daysRemaining(testDateInput || null);
 
-  // Keep editName in sync if user changes (e.g. after save)
-  useEffect(() => { setEditName(user?.name ?? ''); }, [user?.name]);
-
-  const handleSaveName = async () => {
-    if (!editName.trim() || editName.trim() === user?.name) return;
-    setNameError('');
-    setNameSaving(true);
-    setNameSaved(false);
-    try {
-      const updated = await editAccountDossier(editName.trim());
-      setUser({ ...user!, name: updated.name });
-      setNameSaved(true);
-      setTimeout(() => setNameSaved(false), 2500);
-    } catch (err) {
-      setNameError(fetchApiError(err));
-    } finally {
-      setNameSaving(false);
-    }
-  };
-
   const toggleTimer = () => {
     const next = !timerOn;
     setTimerOn(next);
@@ -114,16 +84,15 @@ export default function LearnerSettings() {
     localStorage.setItem('sat-font-pref', String(next));
   };
 
-  const handleSignOut = () => { logout(); navigate('/login', { replace: true }); };
+  const handleSignOut = () => { logout(); navigate('/signed-out', { replace: true }); };
 
   const initials = user?.name.split(' ').map((w) => w[0]).slice(0, 2).join('') ?? '?';
-  const nameChanged = editName.trim() !== (user?.name ?? '');
 
   const pillBtn = 'h-[38px] rounded-full text-[13px] font-semibold cursor-pointer w-full sm:w-auto';
 
   return (
     <div className={classes(screenStyle, 'max-w-[820px] mx-auto')}>
-      <ScreenMasthead title="Settings" subtitle="Manage your profile and how the platform behaves for you." className="mb-7" />
+      <ScreenMasthead title="Settings" subtitle="Your goal and how the test player behaves for you." className="mb-7" />
 
       <PreferencesCluster title="Profile">
         {/* Avatar + name display */}
@@ -137,39 +106,13 @@ export default function LearnerSettings() {
           </div>
         </div>
 
-        {/* Editable name */}
-        <div className="px-5 py-[15px] border-b border-sunken">
-          <label className={settingsCaptionClass}>Display name</label>
-          <div className="flex gap-2.5">
-            <input
-              value={editName}
-              onChange={(e) => { setEditName(e.target.value); setNameError(''); setNameSaved(false); }}
-              onKeyDown={(e) => { if (e.key === 'Enter') handleSaveName(); }}
-              className={classes('flex-1 h-[42px] px-3.5 border rounded-[10px] text-sm bg-white outline-none', nameError ? 'border-error-field' : 'border-field')}
-              placeholder="Your full name"
-            />
-            <button
-              onClick={handleSaveName}
-              disabled={nameSaving || !nameChanged}
-              className={classes(
-                'h-[42px] px-[18px] rounded-[10px] text-[13.5px] font-semibold shrink-0 transition-colors duration-200',
-                nameSaved ? 'bg-green-sat text-white' : (nameSaving || !nameChanged) ? 'bg-border text-stone' : 'bg-ink text-white',
-                (nameSaving || !nameChanged) ? 'cursor-default' : 'cursor-pointer',
-              )}
-            >
-              {nameSaving ? 'Saving…' : nameSaved ? '✓ Saved' : 'Save'}
-            </button>
-          </div>
-          {nameError && <p className="mt-1.5 mb-0 text-[12.5px] text-danger">{nameError}</p>}
-        </div>
-
         {/* Email — read only */}
         <div className="px-5 py-[15px]">
           <label className={settingsCaptionClass}>Email address</label>
           <div className="h-[42px] px-3.5 border border-border rounded-[10px] text-sm bg-[#F8F6F2] text-subtle flex items-center">
             {user?.email}
           </div>
-          <p className="mt-[5px] mb-0 text-xs text-muted">Email cannot be changed here. Contact your teacher or admin.</p>
+          <p className="mt-[5px] mb-0 text-xs text-muted">Your name and email come from your institution.</p>
         </div>
       </PreferencesCluster>
 
@@ -242,16 +185,6 @@ export default function LearnerSettings() {
 
       <PreferencesCluster title="Account" className="mb-0">
         <PreferencesRow
-          title="Password"
-          desc="Change your account password."
-          control={
-            <button onClick={() => setShowPwModal(true)} className={classes(pillBtn, 'px-4 border border-field bg-white text-ink')}>
-              Change password
-            </button>
-          }
-          stack
-        />
-        <PreferencesRow
           title="Sign out"
           desc="Sign out of your account on this device."
           control={
@@ -263,7 +196,6 @@ export default function LearnerSettings() {
         />
       </PreferencesCluster>
 
-      {showPwModal && <ChangePassphraseDialog onClose={() => setShowPwModal(false)} />}
     </div>
   );
 }

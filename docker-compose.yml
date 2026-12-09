@@ -1,15 +1,19 @@
+# Production stack for SAT: Postgres, the API, and nginx serving the web app.
+# Put Caddy (or any proxy) in front and send the SAT address to the `web` service.
+#   cp .env.example .env && cp backend/.env.example backend/.env   (fill both in)
+#   docker compose up -d --build
 services:
   db:
-    image: postgres:16-alpine
+    image: postgres:17-alpine
     restart: unless-stopped
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-sat}
-      POSTGRES_USER: ${POSTGRES_USER:-sat_user}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_USER: ${POSTGRES_USER:-sat}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-sat_user} -d ${POSTGRES_DB:-sat}"]
+      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-sat} -d ${POSTGRES_DB:-sat}']
       interval: 10s
       timeout: 5s
       retries: 5
@@ -21,6 +25,7 @@ services:
       - ./backend/.env
     environment:
       NODE_ENV: production
+      PORT: 4200
       UPLOAD_DIR: /app/uploads
     volumes:
       - uploads_data:/app/uploads
@@ -28,20 +33,14 @@ services:
       db:
         condition: service_healthy
 
-  frontend:
+  web:
     build: ./frontend
     restart: unless-stopped
-    container_name: sat-frontend
-    networks:
-      - default
-      - shared_net
+    ports:
+      - '${HTTP_PORT:-8200}:80'
     depends_on:
       - backend
 
 volumes:
   postgres_data:
   uploads_data:
-
-networks:
-  shared_net:
-    external: true

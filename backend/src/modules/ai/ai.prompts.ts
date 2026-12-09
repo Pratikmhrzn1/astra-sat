@@ -29,22 +29,6 @@ function optionText(ctx: FeedbackInput, choice: string | null): string {
   return optionMap(ctx)[choice ?? ''] ?? '';
 }
 
-// ── Vocabulary helpers (also used by the confirm route) ──────────────────────
-
-/** Pulls the quoted or italicised word out of a vocab-in-context stem. */
-export function pickVocabWord(questionText: string): string {
-  const match = questionText.match(/[""''"']([^""''"']{1,40})[""''"']/);
-  return match?.[1] ?? '';
-}
-
-/** The one sentence of `text` containing `word`, for a tight vocab excerpt. */
-export function pickSentenceWithWord(text: string, word: string): string {
-  if (!word || !text) return text?.substring(0, 300) ?? '';
-  const sentences = text.split(/(?<=[.!?])\s+/);
-  const lower = word.toLowerCase();
-  return sentences.find((s) => s.toLowerCase().includes(lower))?.trim() ?? text.substring(0, 300);
-}
-
 // ── Passage excerpting ────────────────────────────────────────────────────────
 // Long passages are trimmed before they reach a model: tokens cost money, and
 // burying the relevant lines in 900 words of context measurably degrades the
@@ -219,27 +203,6 @@ whyStudentWrong: 1 sentence on why the student's word signals the wrong relation
 
 Student's answer: ${ctx.selectedAnswer?.toUpperCase()} — ${optionText(ctx, ctx.selectedAnswer)}
 Correct answer: ${ctx.correctAnswer?.toUpperCase()} — ${optionText(ctx, ctx.correctAnswer)}`;
-
-  return { system, user };
-}
-
-export function composeVocabDrill(ctx: FeedbackInput): PromptSpec {
-  const system = `You are an SAT vocabulary coach. Create a new multiple-choice question testing whether the student understands how this word is used in its specific context. Do NOT reuse the original question text.
-
-Return ONLY valid JSON, no markdown:
-{"word":"<word>","sentenceContext":"<exact sentence>","followUpQuestion":"<new question>","options":["<A text>","<B text>","<C text>","<D text>"],"correctOption":"<A|B|C|D>","explanation":"<1 sentence>"}
-
-followUpQuestion: start with 'In the sentence above, "<word>" is closest in meaning to…'
-options: exactly 4 strings. One matches the in-context meaning; the others are plausible but wrong in this sentence.
-explanation: 1 sentence on why the correct option fits the sentence specifically (not just the dictionary definition).`;
-
-  const word = pickVocabWord(ctx.questionText);
-  const sentence = ctx.passageText ? pickSentenceWithWord(ctx.passageText, word) : ctx.questionText;
-
-  const user = `Word: ${word || '(from question)'}
-Sentence from passage: ${sentence}
-Original question: ${ctx.questionText}
-Correct definition in context: ${optionText(ctx, ctx.correctAnswer)}`;
 
   return { system, user };
 }

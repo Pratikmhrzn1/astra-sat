@@ -1,5 +1,6 @@
 import OpenAI from 'openai';
 import { settings } from '../../core/config/env';
+import { recordAiUsage } from '../billing';
 import type { ModelResult, ModelRole } from './ai.types';
 
 /**
@@ -7,7 +8,7 @@ import type { ModelResult, ModelRole } from './ai.types';
  *
  * Routing every model call through here is what makes cost tracking, retries
  * and the "is this feature even configured?" question answerable in one place.
- * Feature code asks for a *purpose* ('feedback', 'narrative', 'classify') and
+ * Feature code asks for a *purpose* ('feedback', 'narrative', 'chat') and
  * this module resolves it to whatever model that deployment configured.
  */
 
@@ -38,7 +39,7 @@ function getClient(): OpenAI {
   return client;
 }
 
-/** Whether a purpose can run — check before offering the feature to a client. */
+/** Whether a purpose can run: check before offering the feature to a client. */
 export function isModelReady(purpose: ModelRole): boolean {
   return settings.ai.enabled && Boolean(settings.ai.models[purpose]);
 }
@@ -64,17 +65,61 @@ function tryParseJSON(text: string): unknown | null {
   }
 }
 
+/** Who a call is for and what for. Every call is written down against the student (see modules/billing). */
+export interface CallContext {
+  userId: string;
+  feature: 'feedback' | 'narrative' | 'chat';
+}
+
 // `usage: { include: true }` is an OpenRouter extension the SDK's types do not
 // model; it is what makes the per-request cost available on the response.
 type CompletionBody = OpenAI.ChatCompletionCreateParamsNonStreaming & {
   usage?: { include: boolean };
 };
 
-async function createCompletion(body: CompletionBody): Promise<OpenAI.ChatCompletion> {
-  return getClient().chat.completions.create({
-    ...body,
-    usage: { include: true },
-  } as OpenAI.ChatCompletionCreateParamsNonStreaming);
+type Usage = (OpenAI.CompletionUsage & { cost?: number | null }) | undefined;
+
+/**
+ * One call to the model, written down whether it works or not. A call that fails is kept (so cost problems can be
+ * seen) but never charged. `readable` lets the caller say the answer was useless, which is not charged either.
+ */
+async function tracked(
+  ctx: CallContext,
+  model: string,
+  messages: OpenAI.ChatCompletionMessageParam[],
+  readable: (text: string) => boolean = () => true,
+) {
+  const base = { userId: ctx.userId, feature: ctx.feature, provider: 'openrouter', model };
+  let response: OpenAI.ChatCompletion;
+  try {
+    response = await getClient().chat.completions.create({
+      model,
+      messages,
+      usage: { include: true },
+    } as CompletionBody);
+  } catch (err) {
+    await recordAiUsage({ ...base, status: 'failed', error: (err instanceof Error ? err.message : String(err)).slice(0, 300) });
+    throw err;
+  }
+  const usage = response.usage as Usage;
+  const text = response.choices[0]?.message?.content ?? '';
+  const useful = readable(text);
+  await recordAiUsage({
+    ...base,
+    model: response.model ?? model,
+    status: useful ? 'ok' : 'failed',
+    error: useful ? null : 'The answer could not be read',
+    inputTokens: usage?.prompt_tokens ?? 0,
+    outputTokens: usage?.completion_tokens ?? 0,
+    providerCostUsd: usage?.cost == null ? null : String(usage.cost),
+  });
+  return {
+    text,
+    modelUsed: response.model ?? model,
+    promptTokens: usage?.prompt_tokens ?? 0,
+    completionTokens: usage?.completion_tokens ?? 0,
+    costUsd: usage?.cost ?? 0,
+  };
 }
 
 /**
@@ -90,46 +135,51 @@ export async function requestStructuredOutput(
   systemPrompt: string,
   userPrompt: string,
   purpose: ModelRole,
+  ctx: CallContext,
 ): Promise<ModelResult> {
   const model = resolveModel(purpose);
   const messages: OpenAI.ChatCompletionMessageParam[] = [
     { role: 'system', content: systemPrompt },
     { role: 'user', content: userPrompt },
   ];
+  const parses = (text: string) => tryParseJSON(text) !== null;
 
   const startedAt = Date.now();
-  const response = await createCompletion({ model, messages });
+  const first = await tracked(ctx, model, messages, parses);
   const latencyMs = Date.now() - startedAt;
 
-  const usage = response.usage as (OpenAI.CompletionUsage & { cost?: number | null }) | undefined;
-  const rawText = response.choices[0]?.message?.content ?? '';
+  const parsed = tryParseJSON(first.text);
+  if (parsed !== null) return { parsed, parseFailed: false, latencyMs, ...pick(first) };
 
-  const result: Omit<ModelResult, 'parsed' | 'parseFailed'> = {
-    modelUsed: response.model ?? model,
-    latencyMs,
-    promptTokens: usage?.prompt_tokens ?? 0,
-    completionTokens: usage?.completion_tokens ?? 0,
-    costUsd: usage?.cost ?? 0,
-  };
-
-  const parsed = tryParseJSON(rawText);
-  if (parsed !== null) return { ...result, parsed, parseFailed: false };
-
-  const retry = await createCompletion({
+  const second = await tracked(
+    ctx,
     model,
-    messages: [
+    [
       ...messages,
-      { role: 'assistant', content: rawText },
+      { role: 'assistant', content: first.text },
       { role: 'user', content: 'Your last response was not valid JSON. Return ONLY the JSON object, nothing else.' },
     ],
-  });
-
-  const retryParsed = tryParseJSON(retry.choices[0]?.message?.content ?? '');
-  if (retryParsed === null) {
-    throw new ModelParseError('AI response could not be parsed as JSON after retry');
-  }
-  return { ...result, parsed: retryParsed, parseFailed: true };
+    parses,
+  );
+  const retryParsed = tryParseJSON(second.text);
+  if (retryParsed === null) throw new ModelParseError('AI response could not be parsed as JSON after retry');
+  return {
+    parsed: retryParsed,
+    parseFailed: true,
+    latencyMs: Date.now() - startedAt,
+    modelUsed: second.modelUsed,
+    promptTokens: first.promptTokens + second.promptTokens,
+    completionTokens: first.completionTokens + second.completionTokens,
+    costUsd: first.costUsd + second.costUsd,
+  };
 }
+
+const pick = (r: { modelUsed: string; promptTokens: number; completionTokens: number; costUsd: number }) => ({
+  modelUsed: r.modelUsed,
+  promptTokens: r.promptTokens,
+  completionTokens: r.completionTokens,
+  costUsd: r.costUsd,
+});
 
 /**
  * Free-text completion for the tutoring chatbot. The system prompt is supplied
@@ -139,15 +189,9 @@ export async function requestStructuredOutput(
 export async function requestChatReply(
   systemPrompt: string,
   history: { role: 'user' | 'assistant'; content: string }[],
-  purpose: ModelRole = 'feedback',
+  ctx: CallContext,
 ): Promise<{ content: string; modelUsed: string }> {
-  const model = resolveModel(purpose);
-  const response = await getClient().chat.completions.create({
-    model,
-    messages: [{ role: 'system', content: systemPrompt }, ...history],
-  });
-  return {
-    content: response.choices[0]?.message?.content?.trim() ?? '',
-    modelUsed: response.model ?? model,
-  };
+  const model = resolveModel('chat');
+  const result = await tracked(ctx, model, [{ role: 'system', content: systemPrompt }, ...history]);
+  return { content: result.text.trim(), modelUsed: result.modelUsed };
 }

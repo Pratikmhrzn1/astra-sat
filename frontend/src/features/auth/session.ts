@@ -12,7 +12,7 @@ export function bindSessionToTransport(): void {
     setAccessToken: (token) => useSessionVault.getState().setAccessToken(token),
     onSessionExpired: () => {
       useSessionVault.getState().logout();
-      window.location.href = '/sat/login';
+      window.location.href = '/signed-out';
     },
   });
 }

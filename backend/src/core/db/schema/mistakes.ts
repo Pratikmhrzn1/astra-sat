@@ -11,8 +11,6 @@ import { accountsTable } from './identity';
 // stays a worklist instead of a log. `resolvedAt` is stamped when the student
 // later answers it correctly, which is what lets the bank drain.
 //
-// Modelled on `student_vocab`, which already does spaced repetition over words;
-// this generalises the same idea to every question type.
 // ─────────────────────────────────────────────────────────────────────────────
 export const misstepsTable = pgTable(
   'mistakes',

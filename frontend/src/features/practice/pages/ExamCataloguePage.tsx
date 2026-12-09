@@ -268,7 +268,7 @@ export default function AssessmentCatalogue() {
         <div className="text-muted text-sm">Loading…</div>
       ) : filtered.length === 0 ? (
         <div className={classes(surfaceStyle, 'px-6 py-8 text-center text-muted text-sm')}>
-          No {title} question sets available yet. Ask your teacher to add some.
+          No {title} question sets available yet. Check back soon.
         </div>
       ) : (
         <div className="flex flex-col gap-2.5">

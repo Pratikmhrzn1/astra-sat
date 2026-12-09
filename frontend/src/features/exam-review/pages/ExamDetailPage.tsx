@@ -49,8 +49,6 @@ export default function AssessmentDetail() {
   const [aiPending, setAiPending] = useState<Record<string, TutorPending>>({});
   const [aiResults, setAiResults] = useState<Record<string, AiOutcome>>({});
   const [aiLoading, setAiLoading] = useState<Record<string, boolean>>({});
-  const [vocabPick, setVocabPick] = useState<Record<string, string>>({});
-  const [vocabSubmitted, setVocabSubmitted] = useState<Record<string, boolean>>({});
 
   // Chat state
   const [chatQuestionId, setChatQuestionId] = useState<string | null>(null);
@@ -282,10 +280,6 @@ export default function AssessmentDetail() {
         onGetGuidance={() => handleAiGuidance(qId)}
         chatActive={chatQuestionId === qId}
         onToggleChat={() => setChatQuestionId(chatQuestionId === qId ? null : qId)}
-        vocabPick={vocabPick}
-        vocabSubmitted={vocabSubmitted}
-        setVocabPick={setVocabPick}
-        setVocabSubmitted={setVocabSubmitted}
       />
     );
   };

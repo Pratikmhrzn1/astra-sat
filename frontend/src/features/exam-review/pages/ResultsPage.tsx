@@ -7,7 +7,6 @@ import {
   SERIES_HUES, ScreenMasthead, NotePanel, BlankStatus, pillStyle, surfaceStyle, kickerStyle, screenStyle,
 } from '@/shared/ui';
 import { classes } from '@/shared/lib/utils';
-import { SessionOutcomePanel, fetchLiveAssessmentResults, type LiveAssessmentResult } from '@/features/live-exam';
 import { useNarrowViewport } from '@/shared/hooks/useMobile';
 import { NO_RESULT, SEGMENT_MAX, renderAssessmentScore, scoreHue } from '@/entities/score';
 
@@ -18,19 +17,6 @@ export default function Outcomes() {
   const location = useLocation();
   const [filter, setFilter] = useState<Filter>('All');
   const isMobile = useNarrowViewport();
-
-  const searchParams = new URLSearchParams(location.search);
-  const defaultTab = searchParams.get('tab') === 'live' ? 'live' : 'practice';
-  const [mainTab, setMainTab] = useState<'practice' | 'live'>(defaultTab);
-
-  // Through React Query like the rest of the page: a failed load used to leave
-  // the tab reading "No live exam results yet".
-  const { data: liveResults = [], isLoading: liveLoading, isError: liveError, refetch: refetchLive } = useQuery({
-    queryKey: ['student', 'live-exam-results'],
-    queryFn: fetchLiveAssessmentResults,
-    enabled: mainTab === 'live',
-    meta: { handlesError: true },
-  });
 
   const { data: exams = [], isLoading } = useQuery({ queryKey: ['student', 'exams'], queryFn: fetchAssessments });
 
@@ -70,47 +56,7 @@ export default function Outcomes() {
     <div className={screenStyle}>
       <ScreenMasthead title="History" subtitle="Every test you've taken, scored and timestamped." />
 
-      {/* Main tab switcher */}
-      <div role="tablist" aria-label="History type" className="flex gap-2 mb-5 flex-wrap">
-        {(['practice', 'live'] as const).map((t) => (
-          <button key={t} role="tab" aria-selected={mainTab === t} onClick={() => setMainTab(t)} className={pillStyle(mainTab === t)}>
-            {t === 'practice' ? 'Practice History' : 'Live Exams'}
-          </button>
-        ))}
-      </div>
-
-      {/* Live Exams tab */}
-      {mainTab === 'live' && (
-        <div>
-          {liveLoading ? (
-            <div role="status" aria-label="Loading" className="flex flex-col gap-2.5">
-              {[0, 1].map((i) => <div key={i} className="h-[76px] rounded-2xl bg-sunken" />)}
-            </div>
-          ) : liveError ? (
-            <div role="alert" className={classes(surfaceStyle, 'px-6 py-7 text-center')}>
-              <p className="text-sm text-danger mt-0 mb-3.5">Couldn't load your live exam results.</p>
-              <button onClick={() => refetchLive()} className="h-9 px-4 rounded-full border border-border-strong bg-white text-[13px] font-semibold cursor-pointer">Try again</button>
-            </div>
-          ) : liveResults.length === 0 ? (
-            <BlankStatus
-              title="No live exam results yet"
-              className="py-11"
-              titleClassName="text-[22px] text-ink/[.72]"
-              action={<button onClick={() => navigate('/student/live-exam')} className="h-[38px] px-[18px] rounded-full bg-accent-text text-white text-[13.5px] font-semibold cursor-pointer">Join a live exam</button>}
-            >
-              Results appear here once your teacher releases them.
-            </BlankStatus>
-          ) : (
-            <div className="flex flex-col gap-2.5">
-              {liveResults.map((r: LiveAssessmentResult) => (
-                <SessionOutcomePanel key={r.participantId} result={r} onOpen={(examId) => navigate(`/student/results/${examId}`)} />
-              ))}
-            </div>
-          )}
-        </div>
-      )}
-
-      {mainTab !== 'practice' ? null : <>
+      <>
 
       {/* Trend cards: best score full width on phones, then the two trends
           stacked — a chart at half a phone's width shrinks its labels past legibility. */}
@@ -206,7 +152,7 @@ export default function Outcomes() {
           })}
         </div>
       )}
-      </>}
+      </>
     </div>
   );
 }

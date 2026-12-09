@@ -10,6 +10,7 @@ import {
   toSectionResult,
   toCompositeResult,
 } from '../exams';
+import { recordTestEvent } from '../billing';
 
 /**
  * Adaptive mock tests.
@@ -29,7 +30,7 @@ type Subject = 'english' | 'math';
  * Picks a random eligible set, trying each filter in turn.
  *
  * Selection is random rather than sequential so two students starting a mock
- * together do not sit the same paper. Drafts and live-exam sets are never
+ * together do not sit the same paper. Drafts and archived sets are never
  * eligible. The fallbacks matter operationally: a deployment that has not
  * authored a `hard` English set should still be able to run a mock, one tier
  * off, rather than failing at the module boundary.
@@ -42,7 +43,6 @@ async function pickRandomSetId(options: {
   const conditions = [
     sql`subject = ${options.subject}`,
     sql`is_draft = false`,
-    sql`is_live_exam = false`,
     sql`archived_at IS NULL`,
   ];
   if (options.difficulty) conditions.push(sql`difficulty = ${options.difficulty}`);
@@ -371,7 +371,7 @@ export async function sealMockWhenComplete(examId: string): Promise<void> {
   const rwScore = scaleSection(modules.filter((m) => m.subject === 'english'));
   const mathScore = scaleSection(modules.filter((m) => m.subject === 'math'));
 
-  await database
+  const sealed = await database
     .update(mockRunsTable)
     .set({
       rwScore,
@@ -380,7 +380,18 @@ export async function sealMockWhenComplete(examId: string): Promise<void> {
       status: 'completed',
       completedAt: new Date(),
     })
-    .where(and(eq(mockRunsTable.id, mockTest.id), eq(mockRunsTable.status, 'in_progress')));
+    .where(and(eq(mockRunsTable.id, mockTest.id), eq(mockRunsTable.status, 'in_progress')))
+    .returning({ id: mockRunsTable.id });
+
+  // A finished mock is paid for from the price list, once (one row per mock). A mock with no answer at all is free.
+  if (sealed.length > 0) {
+    const answered = await database.execute(sql`
+      SELECT 1 FROM exam_answers WHERE answered_at IS NOT NULL AND exam_id IN (
+        ${mockTest.englishExamId}, ${mockTest.englishM2ExamId}, ${mockTest.mathExamId}, ${mockTest.mathM2ExamId}
+      ) LIMIT 1
+    `);
+    if (answered.rows.length > 0) await recordTestEvent(mockTest.studentId, 'mock_exam', mockTest.id);
+  }
 }
 
 /** Raw totals across a section's two modules, scaled against its adaptive path. */

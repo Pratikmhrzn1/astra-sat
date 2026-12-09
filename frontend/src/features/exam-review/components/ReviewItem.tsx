@@ -1,3 +1,4 @@
+import { Rich, richHtml } from '@/shared/ui/Rich';
 import type { AcknowledgeNotes } from '@/features/exam-review/api';
 import type { ItemWithAnswer } from '@/entities/exam';
 import { AiNotePane } from '@/features/exam-review/components/AiFeedbackPanel';
@@ -8,7 +9,7 @@ import { AnswerAppraisal } from './AnswerReview';
 
 export type Certainty = 'sure' | 'eliminated' | 'guessed';
 export type TutorPending = { confidence: Certainty | null; reasoning: string };
-export type AiOutcome = { isCorrect: boolean; feedbacks: AcknowledgeNotes; vocabTrackingId: string | null };
+export type AiOutcome = { isCorrect: boolean; feedbacks: AcknowledgeNotes };
 
 const CONFIDENCE_CHIPS: { value: Certainty; label: string }[] = [
   { value: 'sure',       label: 'I was sure' },
@@ -33,7 +34,6 @@ export function AppraisalItem({
   r, number, open, onToggle, aiEnabled,
   aiOpen, onToggleAi, aiResult, aiPending, onPending, aiLoading, onGetGuidance,
   chatActive, onToggleChat,
-  vocabPick, vocabSubmitted, setVocabPick, setVocabSubmitted,
 }: {
   r: ItemWithAnswer;
   number: number;
@@ -49,10 +49,6 @@ export function AppraisalItem({
   onGetGuidance: () => void;
   chatActive: boolean;
   onToggleChat: () => void;
-  vocabPick: Record<string, string>;
-  vocabSubmitted: Record<string, boolean>;
-  setVocabPick: React.Dispatch<React.SetStateAction<Record<string, string>>>;
-  setVocabSubmitted: React.Dispatch<React.SetStateAction<Record<string, boolean>>>;
 }) {
   const ok = r.isCorrect === true;
   const canGuide = !!aiPending.confidence && !aiLoading;
@@ -87,12 +83,12 @@ export function AppraisalItem({
             needed.
           */}
           <ExtractBlock passageTitle={r.passageTitle} passageText={r.passageText} />
-          <p className="text-[14.5px] font-medium leading-normal mt-0 mb-3.5" dangerouslySetInnerHTML={{ __html: r.questionText }} />
+          <p className="text-[14.5px] font-medium leading-normal mt-0 mb-3.5" dangerouslySetInnerHTML={{ __html: richHtml(r.questionText) }} />
           <ItemImage imageUrl={r.imageUrl} />
           <AnswerAppraisal r={r} />
           {r.explanation && (
             <div className="bg-sunken rounded-[10px] px-3.5 py-3 text-[13.5px] leading-[1.55] text-body mb-3.5">
-              <strong className="text-ink">Why: </strong>{r.explanation}
+              <strong className="text-ink">Why: </strong><Rich text={r.explanation} />
             </div>
           )}
 
@@ -118,12 +114,6 @@ export function AppraisalItem({
               {aiResult ? (
                 <AiNotePane
                   feedbacks={aiResult.feedbacks}
-                  vocabTrackingId={aiResult.vocabTrackingId}
-                  questionId={r.id}
-                  vocabPick={vocabPick}
-                  vocabSubmitted={vocabSubmitted}
-                  setVocabPick={setVocabPick}
-                  setVocabSubmitted={setVocabSubmitted}
                 />
               ) : (
                 <>

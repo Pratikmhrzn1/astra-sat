@@ -1,52 +1,44 @@
-# Mock SAT — NIEC SAT Prep Platform
+# Astra SAT
 
-Digital SAT practice and mock-test platform with three user roles (student / teacher / admin), AI-generated per-question feedback, adaptive mock exams, vocabulary spaced repetition, and live (in-class) exams.
+The SAT part of Astra Cloud. Students open it from **astra-meta** (the Astra front door) and get a full exam experience: practice sets, topic exams, full adaptive mock tests with scoring, a mistakes notebook, an analytics dashboard, and AI help (answer feedback, a tutor chat, a written summary after each test). There is no login, sign-up or admin here: Astra owns accounts, and the institution's prepaid wallet pays for every AI call and finished test.
 
-## Repo layout
+- `backend/` Express 4, Drizzle, Postgres, Zod 3. API on port 4200.
+- `frontend/` React 18, Vite, Tailwind 3, KaTeX for maths. Dev on port 5176.
 
-```
-backend/   Express 4 + TypeScript + Drizzle ORM + Postgres  →  see backend/README.md
-frontend/  React 18 + Vite + TS + TanStack Query + Zustand  →  see frontend/README.md
-flow.md    the end-to-end request flow (entry point zoom out)
-docs/      working notes: plan.md (Phase 2/3 build plan), Brainstorm.md, client-report.html
-sat-platform-prompt.md   original feature spec — historical, code is the source of truth
-docker-compose.yml / render.yaml / deploy.sh   deployment
-```
+## How a student gets in
 
-## How it works in one paragraph
+Astra signs a short-lived token and sends the student to `/launch#token=…`. The API checks it with Astra's public key, creates or updates the student, and starts a session (a 15-minute access token and a 30-day refresh cookie, never past the student's end date). Every renewal asks Astra whether the student is still allowed. See `backend/src/modules/auth`.
 
-A student signs up, verifies their email (a Resend link), waits for an admin to approve the account, then answers a short admin-authored signup survey once (the questions live in Admin → Signup Survey; no questions means no survey), practices question sets, and gets AI feedback per question. A **practice exam** is auto-created per question set attempt, answers are autosaved (and locally persisted to IndexedDB for offline resilience), and on submit everything is graded server-side. Per-question "confirm" calls fire cached, parallel AI feedback types through a single AI client. A **mock test** chains four timed sections with adaptive difficulty (English M1 → Math M1 → English M2 → Math M2, M2 difficulty decided by the ≥60% threshold on M1). A teacher authors content in `AddContent`, can run **live exams** (6-char join code, students poll a lobby, all take the same set, results are released with teacher feedback afterward), and follows each student's exam/feedback history. Admin approves signups and manages users (approve/reject/deactivate/unlock, and creates teacher/admin accounts directly), the signup survey and its answers, DB tools, and gates AI-generated skill passages before they go live.
+## Money
 
-## Environment
+- Finished practice set, topic exam or mistake review: Rs 0.5. Full mock test: Rs 2, charged once when it is finished (or its timer ends) with at least one answer. Abandoned mocks are free. Prices are edited in Astra (Billing page).
+- Every AI call is recorded in `ai_usage_events` (failures too) and charged at provider cost x exchange rate x markup. Failed calls are never charged.
+- Charges are sent to Astra every 15 seconds and kept until Astra confirms them.
+- When the wallet is at Rs 50 or less, only review stays open (results, mistakes, dashboard). New sets, mocks, chat and AI feedback answer 402 `BALANCE_INSUFFICIENT`.
 
-- Backend: Postgres (`DATABASE_URL`), OpenRouter AI keys, Resend email — see `backend/.env.example`.
-- Frontend: `VITE_API_URL` (empty in dev, Vite proxies `/api` → `:3001`) — see `frontend/.env.example`.
-- The frontend is built with Vite `base: '/sat/'` and served under `/sat`; redirect any `/sat/*` path to `frontend/index.html`.
+## Loading questions
 
-## Key conventions (brief)
-
-- **Handlers throw; one middleware answers.** Routes are wrapped in `asyncHandler` and throw `AppError`s (`backend/src/core/errors.ts`) — no per-handler try/catch.
-- **Domain modules, public entry points.** Backend `modules/<domain>` and frontend `features/<domain>` / `entities/<x>` are imported only through their `index.ts`; `npm run depcruise` in each package enforces the dependency direction.
-- **All AI calls go through `backend/src/modules/ai/ai.client.ts`** — never call OpenRouter directly; rate-limit, cache, and cost-track there.
-- ***All HTTP goes through `frontend/src/shared/api/http.ts`** — bearer injection + silent refresh + 401 queueing.
-- **All server state on the frontend goes through TanStack Query** (per-feature `api.ts` wrappers).
-- New DB columns are added to **both** `backend/src/core/db/schema/<domain>.ts` (types) and `backend/src/core/db/migrate.ts` (idempotent SQL).
-
-## Risk radar (read these before touching them)
-
-| File | Why it's risky |
-|---|---|
-| `backend/src/core/db/migrate.ts` | Hand-rolled idempotent schema **runs on every server boot** and via the admin migrations button. A bad ALTER can corrupt prod or brick startup. |
-| `backend/src/modules/{exams,attempts,practice}/` | The heart of the product: `exams/grading.ts` + `exams/scaled-score.ts`, `attempts/attempts.service.ts` (lifecycle), `attempts/mock.service.ts` (adaptive chain), `practice/practice.service.ts` (confirm + AI), `practice/narrative.service.ts`. Bugs here grade real students wrong or burn AI spend. |
-| `frontend/src/features/exam-player/pages/TakeExamPage.tsx` | The exam player — timer, offline IDB sync, adaptive section transitions driven by refs. A bug silently corrupts student attempts. |
-| `frontend/src/shared/api/http.ts` | Refresh logic failure = everyone locked out. Net-effect of every 401 in the app. |
-
-## Running locally
+The team writes questions in **astra-editor** and exports an `astra-sat` file. Load it with:
 
 ```bash
-# backend  (port 3001)
-cd backend && cp .env.example .env && npm install && npm run dev
-
-# frontend (port 5173, proxies /api → :3001)
-cd frontend && cp .env.example .env && npm install && npm run dev
+cd backend
+npm run import -- sat.json --url http://localhost:4200 --key $IMPORT_API_KEY [--media ./pictures] [--dry-run]
 ```
+
+Run it again after a correction and questions update in place. Only published sets are shown to students. A small test file is in `backend/seed-assets/sat-sample.json`.
+
+## Running it
+
+```bash
+cd backend
+docker compose -f ../docker-compose.dev.yml up -d   # Postgres 5444 (dev) and 5445 (tests)
+cp .env.example .env                                  # fill META_*, JWT_SECRET, IMPORT_API_KEY
+npm install && npm run dev                            # API :4200, runs migrations on start
+cd ../frontend && npm install && npm run dev          # http://localhost:5176
+```
+
+In astra-meta, set `SAT_URL=http://localhost:5176` and `SAT_SERVICE_KEY` (the same value as `META_SERVICE_KEY` here). Then open SAT from a student's services screen.
+
+Checks: `npm run typecheck && npm test` in `backend` (needs the test Postgres up), `npm run build` in `frontend`.
+
+Production: `cp .env.example .env`, fill `backend/.env`, then `docker compose up -d --build`. Put Caddy in front, sending the SAT address to the `web` service.

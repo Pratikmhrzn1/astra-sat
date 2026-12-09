@@ -1,0 +1,429 @@
+{
+  "format": "astra-sat",
+  "version": 1,
+  "sets": [
+    {
+      "title": "English: Words in Context and Grammar 1",
+      "subject": "english",
+      "description": "Sample set for testing. Replace with real questions from the editor.",
+      "difficulty": "medium",
+      "status": "published",
+      "isLiveExam": false,
+      "passages": [
+        {
+          "title": "",
+          "passageText": "The marine biologist Rafaela Ortiz spent three summers counting sea stars along a rocky shoreline. In the first summer she found hundreds of them; by the third, she found barely a dozen. Ortiz is <u>cautious</u> about blaming a single cause, since the water had also grown warmer and a disease had been reported farther up the coast. She plans to continue her survey for two more years before drawing firm conclusions."
+        },
+        {
+          "title": "",
+          "passageText": "When the town library moved to a new building, many residents worried that the old reading room, with its worn oak tables, would be lost. Instead, the architects carried the tables across town and set them in the new atrium. Visitors now read beneath a glass roof, yet the scratches left by generations of students remain, a reminder that the place has changed its address but not its character."
+        }
+      ],
+      "questions": [
+        {
+          "passageIndex": 0,
+          "questionType": "multiple_choice",
+          "questionText": "As used in the text, “cautious” most nearly means",
+          "optionA": "careful",
+          "optionB": "fearful",
+          "optionC": "unwilling to travel",
+          "optionD": "unaware",
+          "correctAnswer": "a",
+          "explanation": "She will not name one cause until she has more evidence, so she is careful.",
+          "skillCode": "vocab_in_context",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": 0,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice best states the main idea of the text?",
+          "optionA": "Sea stars are harder to count than other animals.",
+          "optionB": "A researcher has seen a decline but is waiting for more data before explaining it.",
+          "optionC": "A disease has been proven to be the cause of the decline.",
+          "optionD": "Warmer water always harms sea stars.",
+          "correctAnswer": "b",
+          "explanation": "The text reports a decline and her decision to wait before concluding.",
+          "skillCode": "information_and_ideas",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice most logically completes the text? Ortiz found hundreds of sea stars in the first summer; ______ she found barely a dozen in the third.",
+          "optionA": "for example,",
+          "optionB": "by contrast,",
+          "optionC": "in addition,",
+          "optionD": "likewise,",
+          "correctAnswer": "b",
+          "explanation": "The two counts contrast sharply.",
+          "skillCode": "transitions",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice completes the text so that it conforms to the conventions of Standard English? The library’s tables, which students ______ for generations, now sit beneath a glass roof.",
+          "optionA": "has used",
+          "optionB": "have used",
+          "optionC": "is using",
+          "optionD": "using",
+          "correctAnswer": "b",
+          "explanation": "The plural subject “students” takes “have used”.",
+          "skillCode": "grammar",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 1,
+          "questionType": "multiple_choice",
+          "questionText": "Based on the text, what can be inferred about the old reading room?",
+          "optionA": "It was demolished completely.",
+          "optionB": "Its character was kept even though its location changed.",
+          "optionC": "It was never popular with residents.",
+          "optionD": "Its tables were replaced by modern ones.",
+          "correctAnswer": "b",
+          "explanation": "The scratched tables were moved, so the character remains.",
+          "skillCode": "inference",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 1,
+          "questionType": "multiple_choice",
+          "questionText": "Which quotation from the text best supports the idea that the library kept its history?",
+          "optionA": "“the architects carried the tables across town”",
+          "optionB": "“Visitors now read beneath a glass roof”",
+          "optionC": "“the scratches left by generations of students remain”",
+          "optionD": "“many residents worried”",
+          "correctAnswer": "c",
+          "explanation": "The scratches are physical evidence of the past.",
+          "skillCode": "command_of_evidence",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "title": "English: Hard Module",
+      "subject": "english",
+      "description": "Sample set for testing. Replace with real questions from the editor.",
+      "difficulty": "hard",
+      "status": "published",
+      "isLiveExam": false,
+      "passages": [],
+      "questions": [
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "The politician’s speech was so ______ that listeners left unsure which policy she actually supported.",
+          "optionA": "ambiguous",
+          "optionB": "forceful",
+          "optionC": "concise",
+          "optionD": "generous",
+          "correctAnswer": "a",
+          "explanation": "Listeners were unsure, so the speech was unclear.",
+          "skillCode": "vocab_in_context",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice completes the text so that it conforms to the conventions of Standard English? The committee reviewed the proposals, ______ the budget was still under discussion.",
+          "optionA": "but",
+          "optionB": "but,",
+          "optionC": "but;",
+          "optionD": "but:",
+          "correctAnswer": "a",
+          "explanation": "A comma comes before “but” only if a full clause follows; here the sentence is joined without extra punctuation.",
+          "skillCode": "grammar",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice most logically completes the text? The first trial succeeded. ______ the second trial failed because the equipment overheated.",
+          "optionA": "Similarly,",
+          "optionB": "Consequently,",
+          "optionC": "However,",
+          "optionD": "Moreover,",
+          "correctAnswer": "c",
+          "explanation": "The second trial contrasts with the first.",
+          "skillCode": "transitions",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice best describes the function of the underlined sentence in the text as a whole? A museum guide explains that early maps were often wrong; <u>mapmakers relied on reports from sailors</u>.",
+          "optionA": "It gives a reason for the errors.",
+          "optionB": "It introduces a new topic.",
+          "optionC": "It disagrees with the guide.",
+          "optionD": "It repeats the first claim.",
+          "correctAnswer": "a",
+          "explanation": "The reports explain why the maps contained mistakes.",
+          "skillCode": "inference",
+          "difficulty": "hard"
+        }
+      ]
+    },
+    {
+      "title": "English: Low Module",
+      "subject": "english",
+      "description": "Sample set for testing. Replace with real questions from the editor.",
+      "difficulty": "low",
+      "status": "published",
+      "isLiveExam": false,
+      "passages": [],
+      "questions": [
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "The hikers were ______ after the long climb, so they rested.",
+          "optionA": "exhausted",
+          "optionB": "excited",
+          "optionC": "curious",
+          "optionD": "generous",
+          "correctAnswer": "a",
+          "explanation": "They rested because they were tired.",
+          "skillCode": "vocab_in_context",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice completes the text so that it conforms to the conventions of Standard English? Maria ______ to school every morning.",
+          "optionA": "walk",
+          "optionB": "walks",
+          "optionC": "walking",
+          "optionD": "are walking",
+          "correctAnswer": "b",
+          "explanation": "A singular subject takes “walks”.",
+          "skillCode": "grammar",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice most logically completes the text? It rained all day. ______ the match was cancelled.",
+          "optionA": "As a result,",
+          "optionB": "For instance,",
+          "optionC": "In contrast,",
+          "optionD": "Meanwhile,",
+          "correctAnswer": "a",
+          "explanation": "The rain caused the cancellation.",
+          "skillCode": "transitions",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice best states the main idea? Bees visit flowers to collect nectar, and in doing so they carry pollen from one plant to another.",
+          "optionA": "Bees help plants reproduce.",
+          "optionB": "Flowers dislike bees.",
+          "optionC": "Nectar is poisonous.",
+          "optionD": "Pollen is heavy.",
+          "correctAnswer": "a",
+          "explanation": "Carrying pollen helps plants reproduce.",
+          "skillCode": "information_and_ideas",
+          "difficulty": "easy"
+        }
+      ]
+    },
+    {
+      "title": "Math: Algebra and Data 1",
+      "subject": "math",
+      "description": "Sample set for testing. Replace with real questions from the editor.",
+      "difficulty": "medium",
+      "status": "published",
+      "isLiveExam": false,
+      "passages": [],
+      "questions": [
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "If $\\frac{x}{2} + 3 = 11$, what is the value of $x$?",
+          "optionA": "$8$",
+          "optionB": "$16$",
+          "optionC": "$22$",
+          "optionD": "$28$",
+          "correctAnswer": "b",
+          "explanation": "Subtract 3 to get $\\frac{x}{2} = 8$, then multiply by 2.",
+          "skillCode": "algebra",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "student_produced_response",
+          "questionText": "What is the positive solution of $x^2 - 5x - 14 = 0$?",
+          "correctAnswerText": "7",
+          "explanation": "Factor as $(x-7)(x+2)=0$, so the positive solution is $7$.",
+          "skillCode": "advanced_math",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "A line passes through the points $(0, 3)$ and $(4, 11)$. What is its slope?",
+          "optionA": "$1$",
+          "optionB": "$2$",
+          "optionC": "$3$",
+          "optionD": "$4$",
+          "correctAnswer": "b",
+          "explanation": "Slope $= \\frac{11-3}{4-0} = 2$.",
+          "skillCode": "algebra",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "The mean of five numbers is $12$. Four of the numbers are $8$, $10$, $12$ and $14$. What is the fifth number?",
+          "optionA": "$12$",
+          "optionB": "$14$",
+          "optionC": "$16$",
+          "optionD": "$18$",
+          "correctAnswer": "c",
+          "explanation": "The sum is $60$; the four known numbers add to $44$, so the fifth is $16$.",
+          "skillCode": "problem_solving_data_analysis",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "In a right triangle the two legs are $6$ and $8$. What is the length of the hypotenuse?",
+          "optionA": "$9$",
+          "optionB": "$10$",
+          "optionC": "$12$",
+          "optionD": "$14$",
+          "correctAnswer": "b",
+          "explanation": "$\\sqrt{6^2 + 8^2} = \\sqrt{100} = 10$.",
+          "skillCode": "geometry_trigonometry",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "student_produced_response",
+          "questionText": "If $3(x - 2) = 2x + 5$, what is the value of $x$?",
+          "correctAnswerText": "11",
+          "explanation": "Expand: $3x - 6 = 2x + 5$, so $x = 11$.",
+          "skillCode": "algebra",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "title": "Math: Hard Module",
+      "subject": "math",
+      "description": "Sample set for testing. Replace with real questions from the editor.",
+      "difficulty": "hard",
+      "status": "published",
+      "isLiveExam": false,
+      "passages": [],
+      "questions": [
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "If $f(x) = 2x^2 - 3x + 1$, what is $f(3)$?",
+          "optionA": "$8$",
+          "optionB": "$10$",
+          "optionC": "$12$",
+          "optionD": "$16$",
+          "correctAnswer": "b",
+          "explanation": "$2(9) - 9 + 1 = 10$.",
+          "skillCode": "advanced_math",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "student_produced_response",
+          "questionText": "The circle $(x-2)^2 + (y+1)^2 = 25$ has radius $r$. What is $r$?",
+          "correctAnswerText": "5",
+          "explanation": "The equation has the form $(x-h)^2+(y-k)^2=r^2$, so $r = 5$.",
+          "skillCode": "geometry_trigonometry",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "A scientist models a population by $P(t) = 500 \\cdot 2^{t/3}$, where $t$ is in days. By what factor does the population grow every $3$ days?",
+          "optionA": "$1.5$",
+          "optionB": "$2$",
+          "optionC": "$3$",
+          "optionD": "$6$",
+          "correctAnswer": "b",
+          "explanation": "Each $3$ days the exponent increases by $1$, doubling the population.",
+          "skillCode": "advanced_math",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "The system $y = 2x + 1$ and $y = -x + 7$ has one solution $(a, b)$. What is $a + b$?",
+          "optionA": "$4$",
+          "optionB": "$6$",
+          "optionC": "$7$",
+          "optionD": "$8$",
+          "correctAnswer": "c",
+          "explanation": "$2x+1 = -x+7$ gives $x = 2$, $y = 5$, so $a + b = 7$.",
+          "skillCode": "algebra",
+          "difficulty": "hard"
+        }
+      ]
+    },
+    {
+      "title": "Math: Low Module",
+      "subject": "math",
+      "description": "Sample set for testing. Replace with real questions from the editor.",
+      "difficulty": "low",
+      "status": "published",
+      "isLiveExam": false,
+      "passages": [],
+      "questions": [
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "What is the value of $4 + 3 \\times 2$?",
+          "optionA": "$10$",
+          "optionB": "$12$",
+          "optionC": "$14$",
+          "optionD": "$24$",
+          "correctAnswer": "a",
+          "explanation": "Multiply first: $3 \\times 2 = 6$, then add $4$.",
+          "skillCode": "algebra",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "student_produced_response",
+          "questionText": "If $x + 7 = 15$, what is $x$?",
+          "correctAnswerText": "8",
+          "explanation": "Subtract 7 from both sides.",
+          "skillCode": "algebra",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "A rectangle has length $9$ and width $4$. What is its area?",
+          "optionA": "$13$",
+          "optionB": "$26$",
+          "optionC": "$36$",
+          "optionD": "$45$",
+          "correctAnswer": "c",
+          "explanation": "$9 \\times 4 = 36$.",
+          "skillCode": "geometry_trigonometry",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "A store sells pencils at $\\$0.50$ each. How much do $12$ pencils cost?",
+          "optionA": "$\\$5$",
+          "optionB": "$\\$6$",
+          "optionC": "$\\$7$",
+          "optionD": "$\\$12$",
+          "correctAnswer": "b",
+          "explanation": "$12 \\times 0.5 = 6$.",
+          "skillCode": "problem_solving_data_analysis",
+          "difficulty": "easy"
+        }
+      ]
+    }
+  ]
+}
