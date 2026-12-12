@@ -115,7 +115,7 @@ function BillingNotice() {
       )}
     >
       {billing === 'halted'
-        ? 'New practice, mocks and AI help are paused: your institution is out of balance. You can still review your results and mistakes. Please tell your institute.'
+        ? 'New practice, mocks and AI help are paused: your institution\'s balance or your weekly limit has been reached. You can still review your results and mistakes. Please tell your institute.'
         : 'Your institution is running low on balance. Please let them know.'}
     </p>
   );

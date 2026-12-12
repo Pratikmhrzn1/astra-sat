@@ -43,6 +43,10 @@ const envSchema = z.object({
   META_PUBLIC_KEY: optionalString,
   // Must equal SAT_SERVICE_KEY in meta's .env
   META_SERVICE_KEY: optionalString,
+  // Where to send errors (a GlitchTip address) and where to say "the charge reporter is alive" (an Uptime Kuma push
+  // address), both from astra-monitor. Empty: nothing is sent.
+  SENTRY_DSN: optionalString,
+  HEARTBEAT_URL: optionalString,
   // Minutes SAT keeps working when meta cannot be reached
   META_GRACE_MINUTES: z.coerce.number().int().min(0).default(60),
 
@@ -119,6 +123,8 @@ export const settings = {
     serviceKey: raw.META_SERVICE_KEY ?? '',
     graceMs: raw.META_GRACE_MINUTES * 60_000,
   },
+
+  monitoring: { sentryDsn: raw.SENTRY_DSN, heartbeatUrl: raw.HEARTBEAT_URL },
 
   importApiKey: raw.IMPORT_API_KEY,
 

@@ -1,6 +1,7 @@
 import { and, eq, inArray, isNotNull, isNull } from 'drizzle-orm';
 import type { RequestHandler } from 'express';
 import { settings } from '../../core/config/env';
+import { heartbeat } from '../../core/lib/monitoring';
 import { database, type DbHandle, type DbTransaction } from '../../core/db';
 import { accountsTable, aiUsageEventsTable, testEventsTable } from '../../core/db/schema';
 import { balanceInsufficient } from '../../core/errors';
@@ -103,7 +104,7 @@ export async function reportCharges(): Promise<void> {
       .innerJoin(accountsTable, eq(accountsTable.id, testEventsTable.userId))
       .where(isNull(testEventsTable.reportedToMetaAt))
       .limit(100);
-    if (!ai.length && !tests.length) return;
+    if (!ai.length && !tests.length) return heartbeat(settings.monitoring.heartbeatUrl);
 
     const events = [
       ...ai.map(({ e, studentId }) => ({ id: e.id, studentId, kind: 'ai' as const, feature: e.feature, costUsd: Number(e.providerCostUsd) })),
@@ -121,6 +122,7 @@ export async function reportCharges(): Promise<void> {
     });
     if (!res.ok) throw new Error(`meta answered ${res.status}`);
     const { acked } = (await res.json()) as { acked: string[] };
+    heartbeat(settings.monitoring.heartbeatUrl);
     if (!acked.length) return;
     const now = new Date();
     await database.update(aiUsageEventsTable).set({ reportedToMetaAt: now }).where(inArray(aiUsageEventsTable.id, acked));

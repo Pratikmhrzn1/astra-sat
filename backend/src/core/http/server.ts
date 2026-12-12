@@ -4,6 +4,7 @@ import type { Router } from 'express';
 import { settings } from '../config/env';
 import { pgPool } from '../db';
 import { applySchema } from '../db/migrate';
+import { initMonitoring } from '../lib/monitoring';
 import { buildApp } from './app';
 
 /**
@@ -18,6 +19,7 @@ export async function bootServer({ apiRoutes, importRoutes, startupJobs }: {
   /** Run once the port is open. Must not throw: a repair job must not keep the app down. */
   startupJobs?: () => Promise<void>;
 }): Promise<Server> {
+  initMonitoring(settings.monitoring.sentryDsn, settings.nodeEnv);
   fs.mkdirSync(settings.uploads.dir, { recursive: true });
 
   console.log('[boot] Running database migrations…');

@@ -2,7 +2,9 @@ import express, { type Express, type Router } from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
+import { sql } from 'drizzle-orm';
 import { settings } from '../config/env';
+import { database } from '../db';
 import { errorResponder, unmatchedRouteHandler } from './middleware/error';
 
 /**
@@ -35,8 +37,14 @@ export function buildApp(apiRoutes: Router, importRoutes?: Router): Express {
   app.use(express.urlencoded({ extended: true, limit: settings.http.jsonBodyLimit }));
   app.use(cookieParser());
 
-  app.get('/health', (_req, res) => {
-    res.json({ ok: true, timestamp: new Date().toISOString() });
+  // Alive only if the database answers. Uptime Kuma and meta's dots read this.
+  app.get('/health', async (_req, res) => {
+    try {
+      await database.execute(sql`select 1`);
+      res.json({ status: 'ok', timestamp: new Date().toISOString() });
+    } catch {
+      res.status(503).json({ status: 'degraded' });
+    }
   });
 
   app.use('/api', apiRoutes);

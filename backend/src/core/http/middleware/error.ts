@@ -2,6 +2,7 @@ import type { ErrorRequestHandler, RequestHandler } from 'express';
 import { ZodError } from 'zod';
 import { isServiceError, type FailureKind } from '../../errors';
 import { settings } from '../../config/env';
+import { reportError } from '../../lib/monitoring';
 
 /** How each domain error kind is answered over HTTP. */
 const STATUS: Record<FailureKind, number> = {
@@ -35,7 +36,10 @@ export const errorResponder: ErrorRequestHandler = (err, req, res, next) => {
 
   if (isServiceError(err)) {
     const status = STATUS[err.kind];
-    if (status >= 500) console.error(`[${req.method} ${req.originalUrl}]`, err);
+    if (status >= 500) {
+      console.error(`[${req.method} ${req.originalUrl}]`, err);
+      reportError(err, req.path);
+    }
     return res.status(status).json({
       error: err.message,
       ...(err.details !== undefined ? { details: err.details } : {}),
@@ -49,6 +53,7 @@ export const errorResponder: ErrorRequestHandler = (err, req, res, next) => {
   }
 
   console.error(`[${req.method} ${req.originalUrl}] Unhandled error:`, err);
+  reportError(err, req.path);
   return res.status(500).json({
     error: 'Internal server error',
     ...(settings.isProduction ? {} : { details: err instanceof Error ? err.message : String(err) }),

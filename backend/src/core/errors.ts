@@ -88,5 +88,5 @@ export function isServiceError(err: unknown): err is ServiceError {
 }
 
 /** The institution's wallet is out of balance: nothing new is started until it is topped up. */
-export const balanceInsufficient = (message = 'Balance not sufficient. Please tell your institution.') =>
+export const balanceInsufficient = (message = "Your institution's balance or your weekly limit has been reached. Please tell your institution.") =>
   new ServiceError('payment_required', message).withCode('BALANCE_INSUFFICIENT');
