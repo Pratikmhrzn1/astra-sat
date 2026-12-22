@@ -70,7 +70,7 @@ class PageErrorBoundary extends Component<{ children: ReactNode; pathname: strin
           {!stale && (
             <button
               onClick={() => window.location.assign(`${import.meta.env.BASE_URL}`)}
-              className="h-10 px-5 rounded-full border border-border-strong bg-white text-ink text-sm font-semibold cursor-pointer"
+              className="h-10 px-5 rounded-full border border-border-strong bg-card text-ink text-sm font-semibold cursor-pointer"
             >Go to dashboard</button>
           )}
         </div>

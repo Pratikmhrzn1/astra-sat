@@ -1,0 +1,3706 @@
+{
+  "format": "astra-sat",
+  "version": 1,
+  "sets": [
+    {
+      "title": "Math: Foundations 1",
+      "subject": "math",
+      "description": "Linear equations, percentages, ratios, simple systems, geometry basics, averages and functions.",
+      "difficulty": "low",
+      "status": "published",
+      "isLiveExam": false,
+      "passages": [],
+      "questions": [
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "If $3x + 5 = 20$, what is the value of $x$?",
+          "optionA": "5",
+          "optionB": "15",
+          "optionC": "25/3",
+          "optionD": "4",
+          "correctAnswer": "a",
+          "explanation": "Subtract 5: $3x = 15$. Divide by 3: $x = 5$.",
+          "skillCode": "algebra",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "What is 20% of 150?",
+          "optionA": "20",
+          "optionB": "30",
+          "optionC": "120",
+          "optionD": "170",
+          "correctAnswer": "b",
+          "explanation": "$0.20 \\times 150 = 30$.",
+          "skillCode": "problem_solving_data_analysis",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "student_produced_response",
+          "questionText": "If $2(x - 3) = 14$, what is the value of $x$?",
+          "correctAnswerText": "10",
+          "explanation": "Divide by 2: $x - 3 = 7$. Add 3: $x = 10$.",
+          "skillCode": "algebra",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "A rectangle has a length of 12 centimeters and a width of 5 centimeters. What is its perimeter, in centimeters?",
+          "optionA": "17",
+          "optionB": "60",
+          "optionC": "34",
+          "optionD": "30",
+          "correctAnswer": "c",
+          "explanation": "Perimeter $= 2(12 + 5) = 2(17) = 34$.",
+          "skillCode": "geometry_trigonometry",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "What is the mean of the numbers 4, 8, 6, 10, and 12?",
+          "optionA": "8",
+          "optionB": "6",
+          "optionC": "10",
+          "optionD": "40",
+          "correctAnswer": "a",
+          "explanation": "Sum $= 4 + 8 + 6 + 10 + 12 = 40$. Mean $= 40 \\div 5 = 8$.",
+          "skillCode": "problem_solving_data_analysis",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "student_produced_response",
+          "questionText": "A bag holds only red and blue marbles in the ratio 3 to 5. There are 40 marbles in the bag. How many are red?",
+          "correctAnswerText": "15",
+          "explanation": "The ratio has $3 + 5 = 8$ parts. One part is $40 \\div 8 = 5$, so red $= 3 \\times 5 = 15$.",
+          "skillCode": "problem_solving_data_analysis",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "The sum of two numbers, $x$ and $y$, is 10, and their difference is $x - y = 4$. What is the value of $x$?",
+          "optionA": "3",
+          "optionB": "6",
+          "optionC": "14",
+          "optionD": "7",
+          "correctAnswer": "d",
+          "explanation": "Add the equations: $2x = 14$, so $x = 7$. Check: $y = 3$ and $7 - 3 = 4$.",
+          "skillCode": "algebra",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "Two angles of a triangle measure $50^\\circ$ and $65^\\circ$. What is the measure of the third angle?",
+          "optionA": "$55^\\circ$",
+          "optionB": "$65^\\circ$",
+          "optionC": "$115^\\circ$",
+          "optionD": "$130^\\circ$",
+          "correctAnswer": "b",
+          "explanation": "Angles in a triangle sum to $180^\\circ$: $180 - 50 - 65 = 65$.",
+          "skillCode": "geometry_trigonometry",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "The function $f$ is defined by $f(x) = 2x^2 - 3$. What is the value of $f(3)$?",
+          "optionA": "9",
+          "optionB": "12",
+          "optionC": "15",
+          "optionD": "21",
+          "correctAnswer": "c",
+          "explanation": "$f(3) = 2(3^2) - 3 = 2(9) - 3 = 18 - 3 = 15$.",
+          "skillCode": "advanced_math",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "student_produced_response",
+          "questionText": "A triangle has a base of 10 centimeters and a height of 7 centimeters. What is its area, in square centimeters?",
+          "correctAnswerText": "35",
+          "explanation": "Area $= \\frac{1}{2} \\times 10 \\times 7 = 35$.",
+          "skillCode": "geometry_trigonometry",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "A recipe uses 3 cups of flour for every 2 cups of sugar. How many cups of flour are needed for 10 cups of sugar?",
+          "optionA": "12",
+          "optionB": "14",
+          "optionC": "20",
+          "optionD": "15",
+          "correctAnswer": "d",
+          "explanation": "Set up $\\frac{3}{2} = \\frac{f}{10}$, so $f = \\frac{3 \\times 10}{2} = 15$.",
+          "skillCode": "problem_solving_data_analysis",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "Which of the following is a solution to the equation $x^2 - 7x + 12 = 0$?",
+          "optionA": "$-4$",
+          "optionB": "$-3$",
+          "optionC": "3",
+          "optionD": "5",
+          "correctAnswer": "c",
+          "explanation": "Factor: $(x - 3)(x - 4) = 0$, so $x = 3$ or $x = 4$. Only 3 is listed.",
+          "skillCode": "advanced_math",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "student_produced_response",
+          "questionText": "The sum of two numbers is 25 and their difference is 7. What is the larger number?",
+          "correctAnswerText": "16",
+          "explanation": "Let the numbers be $a > b$. $a + b = 25$ and $a - b = 7$. Adding gives $2a = 32$, so $a = 16$ (and $b = 9$).",
+          "skillCode": "algebra",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "A line passes through the points $(0, 4)$ and $(2, 10)$. What is the slope of the line?",
+          "optionA": "3",
+          "optionB": "6",
+          "optionC": "2",
+          "optionD": "7",
+          "correctAnswer": "a",
+          "explanation": "Slope $= \\frac{10 - 4}{2 - 0} = \\frac{6}{2} = 3$.",
+          "skillCode": "algebra",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "A phone plan costs $\\$20$ per month plus $\\$5$ for each gigabyte of data used. If the total for one month was $\\$45$, how many gigabytes were used?",
+          "optionA": "5",
+          "optionB": "4",
+          "optionC": "9",
+          "optionD": "25",
+          "correctAnswer": "a",
+          "explanation": "$20 + 5g = 45$, so $5g = 25$ and $g = 5$.",
+          "skillCode": "algebra",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "Which expression is equivalent to $(x + 3)(x - 2)$?",
+          "optionA": "$x^2 - x - 6$",
+          "optionB": "$x^2 + x - 6$",
+          "optionC": "$x^2 + x + 6$",
+          "optionD": "$x^2 + 5x - 6$",
+          "correctAnswer": "b",
+          "explanation": "$x^2 - 2x + 3x - 6 = x^2 + x - 6$.",
+          "skillCode": "advanced_math",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "A right triangle has legs of length 6 and 8. What is the length of its hypotenuse?",
+          "optionA": "14",
+          "optionB": "7",
+          "optionC": "100",
+          "optionD": "10",
+          "correctAnswer": "d",
+          "explanation": "$\\sqrt{6^2 + 8^2} = \\sqrt{36 + 64} = \\sqrt{100} = 10$.",
+          "skillCode": "geometry_trigonometry",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "What is the median of the data set 2, 9, 4, 12, 7?",
+          "optionA": "6.8",
+          "optionB": "7",
+          "optionC": "4",
+          "optionD": "9",
+          "correctAnswer": "b",
+          "explanation": "Order the values: 2, 4, 7, 9, 12. The middle value is 7.",
+          "skillCode": "problem_solving_data_analysis",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "student_produced_response",
+          "questionText": "Two angles, measuring $3x$ degrees and $2x$ degrees, together form a straight line. What is the measure, in degrees, of the larger angle?",
+          "correctAnswerText": "108",
+          "explanation": "A straight line is $180^\\circ$: $5x = 180$, so $x = 36$. The larger angle is $3(36) = 108$.",
+          "skillCode": "geometry_trigonometry",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "A colony of bacteria starts with 50 cells and doubles in number every day. How many cells are in the colony after 3 days?",
+          "optionA": "400",
+          "optionB": "150",
+          "optionC": "300",
+          "optionD": "200",
+          "correctAnswer": "a",
+          "explanation": "$50 \\times 2^3 = 50 \\times 8 = 400$.",
+          "skillCode": "advanced_math",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "student_produced_response",
+          "questionText": "The function $g$ is defined by $g(x) = x^2 + 4x + 1$. What is the value of $g(3)$?",
+          "correctAnswerText": "22",
+          "explanation": "$g(3) = 9 + 12 + 1 = 22$.",
+          "skillCode": "advanced_math",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "student_produced_response",
+          "questionText": "If $2^{x+1} = 32$, what is the value of $x$?",
+          "correctAnswerText": "4",
+          "explanation": "$32 = 2^5$, so $x + 1 = 5$ and $x = 4$.",
+          "skillCode": "advanced_math",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "title": "English: Foundations 1",
+      "subject": "english",
+      "description": "Vocabulary, inference, transitions, grammar and structure questions on science, biography and local history.",
+      "difficulty": "low",
+      "status": "published",
+      "isLiveExam": false,
+      "passages": [
+        {
+          "title": "",
+          "passageText": "The beaver is known for its industrious habits. Each autumn, a colony works day and night to repair its dam before the winter ice arrives."
+        },
+        {
+          "title": "",
+          "passageText": "Although the old lighthouse keeper seemed stern at first, the children soon learned that his gruff manner concealed a generous heart. Years later, many of them still remembered his kindness."
+        },
+        {
+          "title": "",
+          "passageText": "Monsoon rains are crucial for farmers in Nepal, who depend on the steady arrival of water to plant rice in the terraced fields on the hillsides. A late or weak season can mean a poor harvest."
+        },
+        {
+          "title": "",
+          "passageText": "The botanist's notes on the mountain orchid were so thorough that later researchers could identify the plant without ever seeing it in bloom. The notes are still used in university courses today."
+        },
+        {
+          "title": "",
+          "passageText": "When the river flooded the village in 1934, residents showed remarkable resilience, rebuilding their homes within a single season. Neighbors shared tools, food, and labor until every family had a roof again."
+        },
+        {
+          "title": "",
+          "passageText": "Marie's first attempts at painting were crude, but after years of lessons her brushwork became delicate and precise. Today her small landscapes hang in galleries across the country."
+        },
+        {
+          "title": "",
+          "passageText": "Scientists were surprised to find that the desert beetle can harvest drinking water from fog, tilting its back so that droplets gather and roll toward its mouth."
+        },
+        {
+          "title": "",
+          "passageText": "Fireflies produce light through a chemical reaction in their abdomens. Researchers have found that each species flashes in a distinct pattern, and a firefly responds only to the pattern of its own species. This suggests that the flash patterns most likely help fireflies ______"
+        },
+        {
+          "title": "",
+          "passageText": "A town library recorded its visitors each month. Attendance was steady at about 400 visitors from January to May, but it rose to 900 in June, when the library began a summer reading contest for children. The library's director concludes that the contest ______"
+        },
+        {
+          "title": "",
+          "passageText": "Rina claims that plants given more sunlight grow taller. In her two-week experiment, plant A received 6 hours of light a day and plant B received 2 hours a day."
+        },
+        {
+          "title": "",
+          "passageText": "Historians studying a village's records noticed that grain sales at the market dropped sharply every spring and climbed again each autumn. Because farmers in the region plant in spring and harvest in autumn, the pattern most likely reflects that ______"
+        },
+        {
+          "title": "",
+          "passageText": "Bats find insects in the dark by sending out high-pitched sounds and listening for the echoes. In a test, bats with their ears covered caught far fewer insects than bats with uncovered ears. This result suggests that bats depend on ______"
+        },
+        {
+          "title": "",
+          "passageText": "Nepal's Kathmandu Valley is famous for its ancient temples, which draw visitors from around the world. ______ the valley also contains several small, quiet gardens where travelers can rest and watch birds in the early morning."
+        },
+        {
+          "title": "",
+          "passageText": "Many birds migrate long distances each year. ______ the Arctic tern travels about 70,000 kilometers annually between the Arctic and the Antarctic, following the seasons of daylight."
+        },
+        {
+          "title": "",
+          "passageText": "Tigers are strong swimmers and often cool off in rivers during hot weather. ______ most house cats avoid water whenever they can, and they rarely swim by choice."
+        },
+        {
+          "title": "",
+          "passageText": "Heavy snow blocked the mountain pass early on Monday morning. ______ the bus company cancelled all trips to the village that day, and shops there stayed quiet."
+        },
+        {
+          "title": "",
+          "passageText": "The city museum opened in 1962 and has grown steadily ever since. Its collection of ancient coins ______ visitors from around the world every year."
+        },
+        {
+          "title": "",
+          "passageText": "My cousin Anil moved to Pokhara after finishing college, and he has lived there for six years. Anil, ______ lives near the lake, runs a small hotel for trekkers."
+        },
+        {
+          "title": "",
+          "passageText": "For their science project, the class walked through the park and gathered samples near the pond. They collected three kinds of leaves ______ oak, maple, and birch."
+        },
+        {
+          "title": "",
+          "passageText": "The village stream often flooded in the rainy season and washed away the footpath. Last summer, the villagers ______ a strong new bridge over it, and now children can cross safely."
+        },
+        {
+          "title": "",
+          "passageText": "The old temple at the edge of the village had been damaged by an earthquake. The villagers repaired it because ______ believed it was an important part of their history."
+        },
+        {
+          "title": "",
+          "passageText": "On the morning of the school trip, every child brought food from home. The two ______ lunches were packed in blue bags and placed beside the bus."
+        },
+        {
+          "title": "",
+          "passageText": "The monsoon arrived early this year ______ the farmers planted their rice sooner than usual. By midsummer, the fields were green across the whole valley."
+        },
+        {
+          "title": "",
+          "passageText": "The Annapurna Conservation Area, established in 1986, protects more than 7,600 square kilometers of mountain habitat. Local communities help manage the area, earning income from trekking permits and guesthouses while also guarding its wildlife and forests."
+        },
+        {
+          "title": "",
+          "passageText": "Elena pressed her palm against the cold window and watched the first snow settle over the quiet street. She had waited all autumn for this moment, and now that it had come, she felt strangely sad, as though something small and precious were slipping away."
+        },
+        {
+          "title": "",
+          "passageText": "Many people assume that spiders are insects. In fact, spiders belong to a different group, the arachnids, which have eight legs and two body sections rather than the six legs and three sections of insects."
+        },
+        {
+          "title": "",
+          "passageText": "Vincent van Gogh sold very few paintings while he was alive. Yet in the decades after his death in 1890, critics and collectors came to see his bold colors and swirling brushwork as groundbreaking, and today his works are among the most valued in the world."
+        }
+      ],
+      "questions": [
+        {
+          "passageIndex": 0,
+          "questionType": "multiple_choice",
+          "questionText": "As used in the text, what does the word \"industrious\" most nearly mean?",
+          "optionA": "noisy",
+          "optionB": "hardworking",
+          "optionC": "secretive",
+          "optionD": "industrial",
+          "correctAnswer": "b",
+          "explanation": "The colony works day and night, so \"industrious\" means hardworking.",
+          "skillCode": "vocab_in_context",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": 1,
+          "questionType": "multiple_choice",
+          "questionText": "As used in the text, what does the word \"concealed\" most nearly mean?",
+          "optionA": "revealed",
+          "optionB": "copied",
+          "optionC": "weakened",
+          "optionD": "hid",
+          "correctAnswer": "d",
+          "explanation": "His gruff manner covered up his kindness, so \"concealed\" means hid.",
+          "skillCode": "vocab_in_context",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": 2,
+          "questionType": "multiple_choice",
+          "questionText": "As used in the text, what does the word \"crucial\" most nearly mean?",
+          "optionA": "essential",
+          "optionB": "optional",
+          "optionC": "dangerous",
+          "optionD": "unexpected",
+          "correctAnswer": "a",
+          "explanation": "Farmers depend on the rain, so it is essential.",
+          "skillCode": "vocab_in_context",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": 3,
+          "questionType": "multiple_choice",
+          "questionText": "As used in the text, what does the word \"thorough\" most nearly mean?",
+          "optionA": "hasty",
+          "optionB": "brief",
+          "optionC": "complete",
+          "optionD": "decorative",
+          "correctAnswer": "c",
+          "explanation": "Notes good enough to identify a plant must be complete.",
+          "skillCode": "vocab_in_context",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": 4,
+          "questionType": "multiple_choice",
+          "questionText": "As used in the text, what does the word \"resilience\" most nearly mean?",
+          "optionA": "fear of danger",
+          "optionB": "ability to recover",
+          "optionC": "dependence on neighbors",
+          "optionD": "wish for change",
+          "correctAnswer": "b",
+          "explanation": "Rebuilding quickly after a flood shows an ability to recover.",
+          "skillCode": "vocab_in_context",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 5,
+          "questionType": "multiple_choice",
+          "questionText": "As used in the text, what does the word \"crude\" most nearly mean?",
+          "optionA": "unrefined",
+          "optionB": "polished",
+          "optionC": "valuable",
+          "optionD": "hurried",
+          "correctAnswer": "a",
+          "explanation": "The contrast with \"delicate and precise\" shows \"crude\" means unrefined.",
+          "skillCode": "vocab_in_context",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": 6,
+          "questionType": "multiple_choice",
+          "questionText": "As used in the text, what does the word \"harvest\" most nearly mean?",
+          "optionA": "grow",
+          "optionB": "cut",
+          "optionC": "sell",
+          "optionD": "collect",
+          "correctAnswer": "d",
+          "explanation": "The beetle gathers water droplets, so \"harvest\" means collect.",
+          "skillCode": "vocab_in_context",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 7,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice most logically completes the text?",
+          "optionA": "avoid places with bright light.",
+          "optionB": "make more chemicals in their bodies.",
+          "optionC": "recognize potential mates of their own species.",
+          "optionD": "attract insects of other species.",
+          "correctAnswer": "c",
+          "explanation": "Responding only to its own species' pattern suggests the flashes help identify mates.",
+          "skillCode": "inference",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 8,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice most logically completes the text?",
+          "optionA": "likely brought more people to the library.",
+          "optionB": "caused attendance to fall.",
+          "optionC": "was unpopular with children.",
+          "optionD": "had no effect on visits.",
+          "correctAnswer": "a",
+          "explanation": "Attendance jumped when the contest began, so it probably drew visitors.",
+          "skillCode": "inference",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": 9,
+          "questionType": "multiple_choice",
+          "questionText": "Which finding from the experiment, if true, would most directly support Rina's claim?",
+          "optionA": "Both plants grew at least 4 cm.",
+          "optionB": "Plant A grew 12 cm, while plant B grew only 4 cm.",
+          "optionC": "Plant B received more light than plant A.",
+          "optionD": "Plant A and plant B grew exactly the same amount.",
+          "correctAnswer": "b",
+          "explanation": "Only the taller growth of the plant with more light supports the claim.",
+          "skillCode": "command_of_evidence",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": 10,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice most logically completes the text?",
+          "optionA": "farmers stopped growing grain altogether.",
+          "optionB": "villagers ate less grain in autumn.",
+          "optionC": "the market moved to another town each autumn.",
+          "optionD": "grain was scarce before the harvest and plentiful after it.",
+          "correctAnswer": "d",
+          "explanation": "Planting and harvest times explain low sales before harvest and high sales after.",
+          "skillCode": "inference",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 11,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice most logically completes the text?",
+          "optionA": "good eyesight to locate their prey.",
+          "optionB": "smell to locate their prey.",
+          "optionC": "hearing to locate their prey.",
+          "optionD": "the wind to locate their prey.",
+          "correctAnswer": "c",
+          "explanation": "Covering the ears reduced catches, so hearing matters most.",
+          "skillCode": "inference",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": 12,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice completes the text with the most logical transition?",
+          "optionA": "However,",
+          "optionB": "In addition,",
+          "optionC": "As a result,",
+          "optionD": "In contrast,",
+          "correctAnswer": "b",
+          "explanation": "The second sentence adds another feature, so \"In addition\" fits.",
+          "skillCode": "transitions",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": 13,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice completes the text with the most logical transition?",
+          "optionA": "For example,",
+          "optionB": "However,",
+          "optionC": "Nevertheless,",
+          "optionD": "Instead,",
+          "correctAnswer": "a",
+          "explanation": "The tern is an example of long-distance migration.",
+          "skillCode": "transitions",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": 14,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice completes the text with the most logical transition?",
+          "optionA": "For example,",
+          "optionB": "Therefore,",
+          "optionC": "Likewise,",
+          "optionD": "In contrast,",
+          "correctAnswer": "d",
+          "explanation": "The sentences compare opposite behaviors, so \"In contrast\" fits.",
+          "skillCode": "transitions",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": 15,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice completes the text with the most logical transition?",
+          "optionA": "On the other hand,",
+          "optionB": "Likewise,",
+          "optionC": "As a result,",
+          "optionD": "For example,",
+          "correctAnswer": "c",
+          "explanation": "The cancellation was caused by the snow, so \"As a result\" fits.",
+          "skillCode": "transitions",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": 16,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "optionA": "attracts",
+          "optionB": "attract",
+          "optionC": "are attracting",
+          "optionD": "have attracted",
+          "correctAnswer": "a",
+          "explanation": "The singular subject \"collection\" takes the singular verb \"attracts\".",
+          "skillCode": "grammar",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": 17,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "optionA": "whom",
+          "optionB": "who",
+          "optionC": "which",
+          "optionD": "whose",
+          "correctAnswer": "b",
+          "explanation": "\"Who\" is the subject of \"lives\" and refers to a person.",
+          "skillCode": "grammar",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": 18,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "optionA": ";",
+          "optionB": ",",
+          "optionC": "which",
+          "optionD": ":",
+          "correctAnswer": "d",
+          "explanation": "A colon correctly introduces the list after a complete sentence.",
+          "skillCode": "standard_english_conventions",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 19,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "optionA": "build",
+          "optionB": "have built",
+          "optionC": "built",
+          "optionD": "will build",
+          "correctAnswer": "c",
+          "explanation": "\"Last summer\" calls for the simple past, \"built\".",
+          "skillCode": "grammar",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": 20,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "optionA": "they",
+          "optionB": "it",
+          "optionC": "he",
+          "optionD": "its",
+          "correctAnswer": "a",
+          "explanation": "The plural noun \"villagers\" requires the plural pronoun \"they\".",
+          "skillCode": "standard_english_conventions",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": 21,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "optionA": "girl's",
+          "optionB": "girls'",
+          "optionC": "girls",
+          "optionD": "girls's",
+          "correctAnswer": "b",
+          "explanation": "The lunches belong to two girls, so the plural possessive is \"girls'\".",
+          "skillCode": "standard_english_conventions",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 22,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "optionA": ",",
+          "optionB": "so",
+          "optionC": ", so",
+          "optionD": ", thus",
+          "correctAnswer": "c",
+          "explanation": "\", so\" correctly joins two complete sentences with a comma and a conjunction.",
+          "skillCode": "standard_english_conventions",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 23,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice best states the main idea of the text?",
+          "optionA": "Trekking permits are too expensive for most visitors.",
+          "optionB": "Wildlife in Nepal has disappeared from the mountains.",
+          "optionC": "Guesthouses were built before the area was established.",
+          "optionD": "A protected area in Nepal is managed with the help of local communities.",
+          "correctAnswer": "d",
+          "explanation": "The text describes a protected area run with local help.",
+          "skillCode": "information_and_ideas",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": 24,
+          "questionType": "multiple_choice",
+          "questionText": "What is the main purpose of the text?",
+          "optionA": "To explain how snow forms in the sky.",
+          "optionB": "To portray a character's mixed feelings about a long-awaited event.",
+          "optionC": "To argue that winter is better than autumn.",
+          "optionD": "To describe the history of a street.",
+          "correctAnswer": "b",
+          "explanation": "The text shows Elena's happiness mixed with sadness as the snow arrives.",
+          "skillCode": "craft_and_structure",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 25,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice best describes the function of the second sentence?",
+          "optionA": "It corrects a common belief stated in the first sentence.",
+          "optionB": "It gives an example of an insect.",
+          "optionC": "It describes where spiders live.",
+          "optionD": "It introduces a topic unrelated to the first sentence.",
+          "correctAnswer": "a",
+          "explanation": "\"In fact\" signals that the second sentence corrects the first.",
+          "skillCode": "craft_and_structure",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": 26,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice best states the main idea of the text?",
+          "optionA": "Van Gogh sold many paintings during his life.",
+          "optionB": "Van Gogh avoided using bold colors.",
+          "optionC": "Van Gogh's art gained recognition mainly after his death.",
+          "optionD": "Critics disliked Van Gogh's art after 1890.",
+          "correctAnswer": "c",
+          "explanation": "The text contrasts few sales in life with great fame after death.",
+          "skillCode": "information_and_ideas",
+          "difficulty": "easy"
+        }
+      ]
+    },
+    {
+      "title": "Math: Algebra and Data 1",
+      "subject": "math",
+      "description": "Linear functions, systems, quadratics, exponents, probability, circles and right triangles.",
+      "difficulty": "medium",
+      "status": "published",
+      "isLiveExam": false,
+      "passages": [],
+      "questions": [
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "A line in the $xy$-plane passes through the points $(2, 5)$ and $(6, 13)$. What is the slope of the line?",
+          "optionA": "$\\frac{1}{2}$",
+          "optionB": "2",
+          "optionC": "4",
+          "optionD": "8",
+          "correctAnswer": "b",
+          "explanation": "Slope $= \\frac{13-5}{6-2} = \\frac{8}{4} = 2$.",
+          "skillCode": "algebra",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "The function $f$ is defined by $f(x) = 3x + 7$. For what value of $a$ is $f(a) = 22$?",
+          "optionA": "3",
+          "optionB": "15",
+          "optionC": "5",
+          "optionD": "29",
+          "correctAnswer": "c",
+          "explanation": "Set $3a + 7 = 22$, so $3a = 15$ and $a = 5$.",
+          "skillCode": "algebra",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "A bag contains 5 red marbles, 7 blue marbles, and 3 green marbles. One marble is chosen at random. What is the probability that the marble is not blue?",
+          "optionA": "$\\frac{8}{15}$",
+          "optionB": "$\\frac{7}{15}$",
+          "optionC": "$\\frac{1}{3}$",
+          "optionD": "$\\frac{8}{7}$",
+          "correctAnswer": "a",
+          "explanation": "There are $5+7+3 = 15$ marbles and $5+3 = 8$ are not blue, so the probability is $\\frac{8}{15}$.",
+          "skillCode": "problem_solving_data_analysis",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "The legs of a right triangle have lengths 9 and 12. What is the length of the hypotenuse?",
+          "optionA": "13",
+          "optionB": "17",
+          "optionC": "21",
+          "optionD": "15",
+          "correctAnswer": "d",
+          "explanation": "By the Pythagorean theorem, $\\sqrt{9^2 + 12^2} = \\sqrt{81 + 144} = \\sqrt{225} = 15$.",
+          "skillCode": "geometry_trigonometry",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "Which expression is equivalent to $\\frac{(x^3)^4 \\cdot x^2}{x^5}$, for $x \\neq 0$?",
+          "optionA": "$x^5$",
+          "optionB": "$x^9$",
+          "optionC": "$x^{10}$",
+          "optionD": "$x^{14}$",
+          "correctAnswer": "b",
+          "explanation": "$(x^3)^4 = x^{12}$. Then $x^{12} \\cdot x^2 = x^{14}$ and $\\frac{x^{14}}{x^5} = x^9$.",
+          "skillCode": "advanced_math",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "student_produced_response",
+          "questionText": "In the $xy$-plane, the solution to the system $2x + y = 11$ and $x - y = 1$ is $(x, y)$. What is the value of $xy$?",
+          "correctAnswerText": "12",
+          "explanation": "Adding the equations gives $3x = 12$, so $x = 4$. Then $y = x - 1 = 3$. So $xy = 12$.",
+          "skillCode": "algebra",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "A recipe uses 3 cups of flour to make 24 cookies. At this rate, how many cups of flour are needed to make 60 cookies?",
+          "optionA": "6",
+          "optionB": "7",
+          "optionC": "7.5",
+          "optionD": "8",
+          "correctAnswer": "c",
+          "explanation": "Flour per cookie is $\\frac{3}{24} = \\frac{1}{8}$ cup. For 60 cookies: $60 \\cdot \\frac{1}{8} = 7.5$ cups.",
+          "skillCode": "problem_solving_data_analysis",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "A circle has a radius of 6. A sector of the circle has a central angle of $60^\\circ$. What is the length of the arc of this sector?",
+          "optionA": "$2\\pi$",
+          "optionB": "$\\pi$",
+          "optionC": "$6\\pi$",
+          "optionD": "$12\\pi$",
+          "correctAnswer": "a",
+          "explanation": "Arc length $= \\frac{60}{360} \\cdot 2\\pi(6) = \\frac{1}{6} \\cdot 12\\pi = 2\\pi$.",
+          "skillCode": "geometry_trigonometry",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "Gym A charges a one-time fee of $60 plus $12 per month. Gym B charges $18 per month with no one-time fee. After how many months will the total amount paid to each gym be equal?",
+          "optionA": "5",
+          "optionB": "8",
+          "optionC": "12",
+          "optionD": "10",
+          "correctAnswer": "d",
+          "explanation": "Set $60 + 12m = 18m$. Then $60 = 6m$, so $m = 10$.",
+          "skillCode": "algebra",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "What is the sum of the solutions to the equation $x^2 - 5x - 14 = 0$?",
+          "optionA": "$-5$",
+          "optionB": "5",
+          "optionC": "14",
+          "optionD": "$-14$",
+          "correctAnswer": "b",
+          "explanation": "Factor: $(x-7)(x+2) = 0$, so $x = 7$ or $x = -2$. The sum is $7 + (-2) = 5$. (Also, the sum of roots is $-b/a = 5$.)",
+          "skillCode": "advanced_math",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "An item originally priced at $80 is discounted by 25%. A sales tax of 10% is then charged on the discounted price. What is the final price, in dollars?",
+          "optionA": "64",
+          "optionB": "68",
+          "optionC": "66",
+          "optionD": "72",
+          "correctAnswer": "c",
+          "explanation": "Discounted price: $80(0.75) = 60$. With tax: $60(1.10) = 66$.",
+          "skillCode": "problem_solving_data_analysis",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "student_produced_response",
+          "questionText": "If $9^{x-1} = 27$, what is the value of $x$?",
+          "correctAnswerText": "2.5",
+          "explanation": "Write both sides with base 3: $3^{2(x-1)} = 3^3$. So $2x - 2 = 3$, giving $x = \\frac{5}{2} = 2.5$.",
+          "skillCode": "advanced_math",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "student_produced_response",
+          "questionText": "In right triangle $ABC$, angle $C$ is a right angle, $\\sin A = \\frac{3}{5}$, and $AB = 20$. What is the length of $BC$?",
+          "correctAnswerText": "12",
+          "explanation": "$\\sin A = \\frac{BC}{AB}$, so $BC = \\frac{3}{5} \\cdot 20 = 12$.",
+          "skillCode": "geometry_trigonometry",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "The system $2x + 3y = 12$ and $2x - y = 4$ has solution $(x, y)$. What is the value of $x$?",
+          "optionA": "3",
+          "optionB": "2",
+          "optionC": "4",
+          "optionD": "5",
+          "correctAnswer": "a",
+          "explanation": "Subtract the second equation from the first: $4y = 8$, so $y = 2$. Then $2x = 4 + 2 = 6$, so $x = 3$. Check: $2(3)+3(2) = 12$.",
+          "skillCode": "algebra",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "The function $f(x) = x^2 - 6x + 5$ has a minimum value. What is the minimum value of $f$?",
+          "optionA": "3",
+          "optionB": "5",
+          "optionC": "$-9$",
+          "optionD": "$-4$",
+          "correctAnswer": "d",
+          "explanation": "The vertex is at $x = \\frac{6}{2} = 3$. Then $f(3) = 9 - 18 + 5 = -4$. Completing the square: $(x-3)^2 - 4$.",
+          "skillCode": "advanced_math",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "A survey of 80 students asked whether they prefer online or in-person homework help. Of the 45 juniors, 27 prefer online help. Of the 35 seniors, 14 prefer online help. If one student who prefers online help is chosen at random, what is the probability that the student is a senior?",
+          "optionA": "$\\frac{14}{35}$",
+          "optionB": "$\\frac{7}{40}$",
+          "optionC": "$\\frac{14}{41}$",
+          "optionD": "$\\frac{27}{41}$",
+          "correctAnswer": "c",
+          "explanation": "Students preferring online help: $27 + 14 = 41$. Of these, 14 are seniors, so the probability is $\\frac{14}{41}$.",
+          "skillCode": "problem_solving_data_analysis",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "A circle in the $xy$-plane has the equation $(x-3)^2 + (y+2)^2 = 49$. Which of the following points lies on the circle?",
+          "optionA": "$(3, 5)$",
+          "optionB": "$(3, 7)$",
+          "optionC": "$(10, 2)$",
+          "optionD": "$(-4, 5)$",
+          "correctAnswer": "a",
+          "explanation": "For $(3,5)$: $0^2 + 7^2 = 49$, which works. $(3,7)$ gives $81$, $(10,2)$ gives $65$, and $(-4,5)$ gives $98$.",
+          "skillCode": "geometry_trigonometry",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "student_produced_response",
+          "questionText": "The mean of five numbers is 18. Four of the numbers are 12, 15, 20, and 25. What is the fifth number?",
+          "correctAnswerText": "18",
+          "explanation": "The sum of all five is $5 \\cdot 18 = 90$. The four known numbers sum to $72$, so the fifth is $90 - 72 = 18$.",
+          "skillCode": "problem_solving_data_analysis",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "The equation $2x^2 - 8x + c = 0$, where $c$ is a constant, has exactly one real solution. What is the value of $c$?",
+          "optionA": "4",
+          "optionB": "8",
+          "optionC": "16",
+          "optionD": "32",
+          "correctAnswer": "b",
+          "explanation": "One real solution means the discriminant is 0: $(-8)^2 - 4(2)c = 64 - 8c = 0$, so $c = 8$.",
+          "skillCode": "advanced_math",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "student_produced_response",
+          "questionText": "The circumference of a circle is $10\\pi$. The area of the circle is $k\\pi$. What is the value of $k$?",
+          "correctAnswerText": "25",
+          "explanation": "$2\\pi r = 10\\pi$ gives $r = 5$. Area $= \\pi r^2 = 25\\pi$, so $k = 25$.",
+          "skillCode": "geometry_trigonometry",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "student_produced_response",
+          "questionText": "What is the positive solution to the equation $x^2 = 4x + 21$?",
+          "correctAnswerText": "7",
+          "explanation": "Rewrite as $x^2 - 4x - 21 = 0$, which factors as $(x-7)(x+3) = 0$. The positive solution is $7$.",
+          "skillCode": "advanced_math",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "student_produced_response",
+          "questionText": "In the system $4x + ky = 9$ and $2x + 3y = 5$, $k$ is a constant. If the system has no solution, what is the value of $k$?",
+          "correctAnswerText": "6",
+          "explanation": "No solution means the lines are parallel but different. Matching the $x$-coefficients (multiply the second equation by 2): $4x + 6y = 10$. So $k = 6$, and $9 \\neq 10$ confirms the lines are distinct.",
+          "skillCode": "algebra",
+          "difficulty": "hard"
+        }
+      ]
+    },
+    {
+      "title": "English: Words in Context and Grammar 1",
+      "subject": "english",
+      "description": "Vocabulary in context, inference, transitions, grammar and structure.",
+      "difficulty": "medium",
+      "status": "published",
+      "isLiveExam": false,
+      "passages": [
+        {
+          "title": "",
+          "passageText": "Economists studying small-town markets found that vendors who shared stall space were more resilient than those who worked alone. When one vendor ran short of goods, a neighbor would readily cover the shortfall, which kept customers from leaving."
+        },
+        {
+          "title": "",
+          "passageText": "The painter's early landscapes were notable for their restraint. She used only a few muted colors and avoided any decorative flourish, letting empty space carry the mood of each canvas."
+        },
+        {
+          "title": "",
+          "passageText": "Though the treaty was meant to end the dispute, its wording proved ambiguous. Officials in both towns read the same clause differently, and each side claimed the river as its own."
+        },
+        {
+          "title": "",
+          "passageText": "Marisol regarded the old clockmaker's shop with a kind of reverence. She lowered her voice as she stepped inside, as though the steady ticking of the walls might be disturbed by an ordinary word."
+        },
+        {
+          "title": "",
+          "passageText": "Because the bakery's profits fluctuated widely from one season to the next, its owner hesitated to commit to a long-term loan. A strong summer was often followed by a weak winter, and neither could be predicted with confidence."
+        },
+        {
+          "title": "",
+          "passageText": "The composer's late quartets were considered austere by her contemporaries. Stripped of the lavish ornamentation that audiences had come to expect, the music relied on a few plain themes repeated with slight changes."
+        },
+        {
+          "title": "",
+          "passageText": "Researchers who tracked commuting habits found that a modest increase in bus frequency was enough to sway many drivers. Within six months, a noticeable share of them had left their cars at home on workdays."
+        },
+        {
+          "title": "",
+          "passageText": "When a city adds a small tax to single-use plastic bags, many shoppers begin bringing their own. In one study, bag use at checkout fell by more than half within a year. These results suggest that ______"
+        },
+        {
+          "title": "",
+          "passageText": "Archaeologists found that the town's earliest houses were built of timber, while houses added a century later used stone. Records show that nearby forests were cleared rapidly during the same period. It is therefore reasonable to infer that the shift to stone ______"
+        },
+        {
+          "title": "",
+          "passageText": "In her first collection, the poet Lena Ruiz wrote mostly of loss and empty houses. A student argues that her later collection shows a turn toward optimism."
+        },
+        {
+          "title": "",
+          "passageText": "A survey of 400 households found that those with a regular bedtime routine reported fewer nights of poor sleep than those without one. The researchers noted, however, that households were not assigned to routines; families chose them on their own. The survey therefore shows that ______"
+        },
+        {
+          "title": "",
+          "passageText": "Economists note that when a popular product becomes scarce, its resale price tends to rise. When a toy company doubled production of one popular toy, however, its resale price fell sharply within weeks. This outcome is consistent with the idea that ______"
+        },
+        {
+          "title": "",
+          "passageText": "Farmers in the region sell most of their rice at harvest, when prices are lowest. ______ those who can store grain until spring often earn noticeably more for the same crop."
+        },
+        {
+          "title": "",
+          "passageText": "Public art can take many forms. ______ a mural may brighten a bare wall, while a sculpture can turn an empty plaza into a gathering place."
+        },
+        {
+          "title": "",
+          "passageText": "Early recordings of folk songs were often made on fragile wax cylinders. ______ many of them have worn away, and scholars now rely on careful copies made decades ago."
+        },
+        {
+          "title": "",
+          "passageText": "The museum's first gallery is devoted to early photography. ______ the second gallery presents the move to color film in the middle of the twentieth century."
+        },
+        {
+          "title": "",
+          "passageText": "The collection of letters, which includes notes from sailors, merchants, and soldiers, ______ stored in a climate-controlled archive in the capital. Historians visit each summer to study how ordinary people described life at sea."
+        },
+        {
+          "title": "",
+          "passageText": "The orchestra rehearsed for six hours ______ the conductor still wanted one more run-through before the concert. The musicians, tired but proud, agreed to play the opening movement once more."
+        },
+        {
+          "title": "",
+          "passageText": "After weeks of debate, the planning committee announced ______ decision to preserve the old theater. Residents had written hundreds of letters asking that the building be saved from demolition."
+        },
+        {
+          "title": "",
+          "passageText": "In 1889, the engineer sketched the first plans for the bridge. By 1893, workers ______ the final span, and the bridge opened to traffic that autumn."
+        },
+        {
+          "title": "",
+          "passageText": "The museum director announced that several of the ______ oldest paintings were damaged in the flood. Conservators have since begun the slow work of drying and repairing each canvas."
+        },
+        {
+          "title": "",
+          "passageText": "The tide was low, and the air over the harbor was cool and still. A thin mist had settled across the water, hiding the far end of the pier. Walking along the shore at dawn, ______"
+        },
+        {
+          "title": "",
+          "passageText": "The botanist, ______ studied alpine flowers for thirty years, published a guide to the region last spring. Hikers now carry it in their packs on every mountain trail."
+        },
+        {
+          "title": "",
+          "passageText": "In the final scene of the novel, Corin returns to the orchard he abandoned as a boy. The trees are overgrown and bear no fruit, yet he spends the evening pruning them by lantern light, as if his labor could undo years of absence."
+        },
+        {
+          "title": "",
+          "passageText": "Urban planners long believed that wider roads reduce congestion. Yet studies of several cities found that new lanes were quickly filled by additional drivers, leaving travel times largely unchanged."
+        },
+        {
+          "title": "",
+          "passageText": "Many people think of the harpsichord as a relic. Yet in the past decade, several young ensembles have built audiences by pairing it with electronic instruments. One such group sold out a hall of eight hundred seats."
+        },
+        {
+          "title": "",
+          "passageText": "In her notebooks, the muralist Ana Ortiz explained that she paints on exterior walls because \"a wall in the street belongs to everyone who passes it.\" She often invites neighbors to add the final brushstrokes."
+        }
+      ],
+      "questions": [
+        {
+          "passageIndex": 0,
+          "questionType": "multiple_choice",
+          "questionText": "As used in the text, what does the word \"resilient\" most nearly mean?",
+          "optionA": "able to recover from setbacks",
+          "optionB": "unwilling to change",
+          "optionC": "unusually wealthy",
+          "optionD": "openly critical",
+          "correctAnswer": "a",
+          "explanation": "Vendors who could cover each other's shortages bounced back from problems, so resilient means able to recover.",
+          "skillCode": "vocab_in_context",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 1,
+          "questionType": "multiple_choice",
+          "questionText": "As used in the text, what does the word \"restraint\" most nearly mean?",
+          "optionA": "nervous hesitation",
+          "optionB": "physical confinement",
+          "optionC": "stern disapproval",
+          "optionD": "careful self-control",
+          "correctAnswer": "d",
+          "explanation": "Using few colors and no flourishes shows control and moderation.",
+          "skillCode": "vocab_in_context",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 2,
+          "questionType": "multiple_choice",
+          "questionText": "As used in the text, what does the word \"ambiguous\" most nearly mean?",
+          "optionA": "forceful and direct",
+          "optionB": "recently outdated",
+          "optionC": "open to more than one reading",
+          "optionD": "carefully detailed",
+          "correctAnswer": "c",
+          "explanation": "Both towns read the same clause differently, so it was open to more than one interpretation.",
+          "skillCode": "vocab_in_context",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 3,
+          "questionType": "multiple_choice",
+          "questionText": "As used in the text, what does the word \"reverence\" most nearly mean?",
+          "optionA": "quiet suspicion",
+          "optionB": "deep respect",
+          "optionC": "growing boredom",
+          "optionD": "playful amusement",
+          "correctAnswer": "b",
+          "explanation": "Lowering her voice shows she treats the place with deep respect.",
+          "skillCode": "vocab_in_context",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 4,
+          "questionType": "multiple_choice",
+          "questionText": "As used in the text, what does the word \"fluctuated\" most nearly mean?",
+          "optionA": "fell steadily",
+          "optionB": "varied unpredictably",
+          "optionC": "stayed fixed",
+          "optionD": "rose sharply",
+          "correctAnswer": "b",
+          "explanation": "Strong seasons alternated with weak ones, so profits varied unpredictably.",
+          "skillCode": "vocab_in_context",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 5,
+          "questionType": "multiple_choice",
+          "questionText": "As used in the text, what does the word \"austere\" most nearly mean?",
+          "optionA": "plain and severe",
+          "optionB": "cheerful and bright",
+          "optionC": "richly elaborate",
+          "optionD": "hurried and loose",
+          "correctAnswer": "a",
+          "explanation": "The music had no lavish ornament, so austere means plain and severe.",
+          "skillCode": "vocab_in_context",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 6,
+          "questionType": "multiple_choice",
+          "questionText": "As used in the text, what does the word \"sway\" most nearly mean?",
+          "optionA": "swing back and forth",
+          "optionB": "frighten",
+          "optionC": "delay",
+          "optionD": "influence",
+          "correctAnswer": "d",
+          "explanation": "Drivers changed their behavior because of the added buses, so sway means influence.",
+          "skillCode": "vocab_in_context",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": 7,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice most logically completes the text?",
+          "optionA": "shoppers prefer paying more for plastic bags.",
+          "optionB": "plastic bags will soon disappear from all stores.",
+          "optionC": "even a small price can be enough to change routine behavior.",
+          "optionD": "taxes always change what people buy.",
+          "correctAnswer": "c",
+          "explanation": "A small tax cut bag use sharply, supporting the idea that a small price can shift habits; the others overreach.",
+          "skillCode": "inference",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": 8,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice most logically completes the text?",
+          "optionA": "made the forests grow back faster.",
+          "optionB": "had no connection to the environment.",
+          "optionC": "may have been prompted by a shortage of timber.",
+          "optionD": "was strongly opposed by the town's builders.",
+          "correctAnswer": "c",
+          "explanation": "Rapid forest clearing plus the move to stone suggests timber was becoming scarce.",
+          "skillCode": "inference",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 9,
+          "questionType": "multiple_choice",
+          "questionText": "Which quotation from Ruiz's later collection would best support the student's claim?",
+          "optionA": "\"The windows stay dark, and I stop counting the years.\"",
+          "optionB": "\"Morning comes again, and I leave the door open for whoever walks in.\"",
+          "optionC": "\"Every road I knew has been swallowed by snow.\"",
+          "optionD": "\"I keep the old letters, though no one writes.\"",
+          "correctAnswer": "b",
+          "explanation": "Only the morning and the open door express hope and welcome; the others repeat the earlier themes of loss.",
+          "skillCode": "command_of_evidence",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 10,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice most logically completes the text?",
+          "optionA": "routines and better sleep occur together, though it cannot prove that one causes the other.",
+          "optionB": "bedtime routines cause better sleep.",
+          "optionC": "families with poor sleep never use routines.",
+          "optionD": "choosing a routine makes sleep worse.",
+          "correctAnswer": "a",
+          "explanation": "Without assigning routines, the survey shows an association only, not cause.",
+          "skillCode": "inference",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 11,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice most logically completes the text?",
+          "optionA": "factories set the resale price of every toy.",
+          "optionB": "toys are never in short supply.",
+          "optionC": "price has nothing to do with supply.",
+          "optionD": "a product's price depends partly on how available it is.",
+          "correctAnswer": "d",
+          "explanation": "Higher supply lowered the price, matching the idea that availability affects price.",
+          "skillCode": "inference",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 12,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice completes the text with the most logical transition?",
+          "optionA": "Similarly,",
+          "optionB": "Therefore,",
+          "optionC": "For example,",
+          "optionD": "However,",
+          "correctAnswer": "d",
+          "explanation": "The second sentence contrasts with the first, so a contrast transition is needed.",
+          "skillCode": "transitions",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": 13,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice completes the text with the most logical transition?",
+          "optionA": "Nevertheless,",
+          "optionB": "In summary,",
+          "optionC": "For instance,",
+          "optionD": "Otherwise,",
+          "correctAnswer": "c",
+          "explanation": "The second sentence gives examples of the forms mentioned in the first.",
+          "skillCode": "transitions",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": 14,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice completes the text with the most logical transition?",
+          "optionA": "Previously,",
+          "optionB": "Consequently,",
+          "optionC": "Likewise,",
+          "optionD": "Still,",
+          "correctAnswer": "b",
+          "explanation": "The cylinders' fragility explains why many have worn away: a result.",
+          "skillCode": "transitions",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 15,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice completes the text with the most logical transition?",
+          "optionA": "Next,",
+          "optionB": "Nevertheless,",
+          "optionC": "In other words,",
+          "optionD": "For this reason,",
+          "correctAnswer": "a",
+          "explanation": "The text moves in order from one gallery to the next, so Next fits.",
+          "skillCode": "transitions",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 16,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "optionA": "is",
+          "optionB": "are",
+          "optionC": "were",
+          "optionD": "have been",
+          "correctAnswer": "a",
+          "explanation": "The subject is the singular \"collection,\" so the singular verb \"is\" is needed.",
+          "skillCode": "grammar",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": 17,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "optionA": ", the",
+          "optionB": " the",
+          "optionC": ", but, the",
+          "optionD": "; even so,",
+          "correctAnswer": "d",
+          "explanation": "A semicolon with a transition correctly joins two complete clauses; the others create a comma splice or run-on.",
+          "skillCode": "standard_english_conventions",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 18,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "optionA": "it's",
+          "optionB": "their",
+          "optionC": "its",
+          "optionD": "theirs",
+          "correctAnswer": "c",
+          "explanation": "\"Committee\" is singular and needs the possessive \"its\"; \"it's\" means \"it is.\"",
+          "skillCode": "grammar",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": 19,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "optionA": "complete",
+          "optionB": "had completed",
+          "optionC": "will complete",
+          "optionD": "were completing",
+          "correctAnswer": "b",
+          "explanation": "The past perfect shows an action finished before the point in the past marked by \"By 1893.\"",
+          "skillCode": "grammar",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 20,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "optionA": "museums",
+          "optionB": "museum's",
+          "optionC": "museums'",
+          "optionD": "museum",
+          "correctAnswer": "b",
+          "explanation": "The paintings belong to one museum, so the singular possessive \"museum's\" is correct.",
+          "skillCode": "standard_english_conventions",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 21,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "optionA": "Nadia saw the lighthouse glow in the mist.",
+          "optionB": "the lighthouse seemed to glow in the mist.",
+          "optionC": "a glow from the lighthouse was visible in the mist.",
+          "optionD": "the mist made the lighthouse glow.",
+          "correctAnswer": "a",
+          "explanation": "The opening phrase must modify the person walking, so Nadia must come next; in the others the phrase dangles.",
+          "skillCode": "standard_english_conventions",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": 22,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "optionA": "whom",
+          "optionB": "which",
+          "optionC": "whose",
+          "optionD": "who",
+          "correctAnswer": "d",
+          "explanation": "\"Who\" is the subject of \"studied\" and refers to a person.",
+          "skillCode": "grammar",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": 23,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice best states the main purpose of the text?",
+          "optionA": "To explain how to prune neglected orchard trees.",
+          "optionB": "To argue that old orchards should be preserved.",
+          "optionC": "To depict a character's effort to make up for a past absence.",
+          "optionD": "To contrast the attitudes of two characters.",
+          "correctAnswer": "c",
+          "explanation": "The text shows Corin working as if to undo his absence.",
+          "skillCode": "craft_and_structure",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 24,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice best states the main idea of the text?",
+          "optionA": "Planners should avoid building any new roads.",
+          "optionB": "Most drivers prefer to travel on wide roads.",
+          "optionC": "Adding road capacity may not reduce congestion as planners expected.",
+          "optionD": "Travel times have fallen in several cities.",
+          "correctAnswer": "c",
+          "explanation": "The studies show new lanes did not change travel times, contrary to the belief.",
+          "skillCode": "information_and_ideas",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 25,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice best describes the overall structure of the text?",
+          "optionA": "It states a theory, then lists its flaws.",
+          "optionB": "It presents a common view, then offers developments that complicate it.",
+          "optionC": "It describes a process step by step.",
+          "optionD": "It compares two instruments in detail.",
+          "correctAnswer": "b",
+          "explanation": "The first sentence gives a common view and the rest give evidence against it.",
+          "skillCode": "craft_and_structure",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": 26,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice best states the main idea of the text?",
+          "optionA": "Ortiz values public participation in her art.",
+          "optionB": "Ortiz dislikes painting indoors.",
+          "optionC": "Ortiz keeps her work secret until it is finished.",
+          "optionD": "Ortiz teaches neighbors how to mix paint.",
+          "correctAnswer": "a",
+          "explanation": "Painting on shared walls and inviting neighbors to help show she values public participation.",
+          "skillCode": "information_and_ideas",
+          "difficulty": "easy"
+        }
+      ]
+    },
+    {
+      "title": "Math: Algebra and Data 2",
+      "subject": "math",
+      "description": "Medium practice on percent change, rates, inequalities, factoring, exponential growth, data spread, volume and similar triangles.",
+      "difficulty": "medium",
+      "status": "published",
+      "isLiveExam": false,
+      "passages": [],
+      "questions": [
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "A car uses 6 gallons of gasoline to travel 150 miles. At the same rate, how many gallons will it use to travel 400 miles?",
+          "optionA": "12",
+          "optionB": "14",
+          "optionC": "16",
+          "optionD": "18",
+          "correctAnswer": "c",
+          "explanation": "The rate is 150 / 6 = 25 miles per gallon. Then 400 / 25 = 16 gallons.",
+          "skillCode": "algebra",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "The price of a jacket rose from $40 to $52. By what percent did the price increase?",
+          "optionA": "12%",
+          "optionB": "30%",
+          "optionC": "23%",
+          "optionD": "130%",
+          "correctAnswer": "b",
+          "explanation": "The increase is 52 - 40 = 12. Percent increase = 12 / 40 = 0.30, or 30%.",
+          "skillCode": "problem_solving_data_analysis",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "student_produced_response",
+          "questionText": "A train travels at a constant speed of 90 kilometers per hour. What is the speed of the train in meters per second?",
+          "correctAnswerText": "25",
+          "explanation": "90 km/h = 90,000 m per 3,600 s = 25 m/s.",
+          "skillCode": "algebra",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "Which of the following values of $x$ satisfies the inequality $3x - 7 > 11$?",
+          "optionA": "4",
+          "optionB": "5",
+          "optionC": "6",
+          "optionD": "7",
+          "correctAnswer": "d",
+          "explanation": "Add 7: $3x > 18$. Divide by 3: $x > 6$. Only 7 is greater than 6 (6 gives exactly 11, not more than 11).",
+          "skillCode": "algebra",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "Which of the following is equivalent to $x^2 - 5x - 24$?",
+          "optionA": "$(x - 8)(x + 3)$",
+          "optionB": "$(x + 8)(x - 3)$",
+          "optionC": "$(x - 6)(x + 4)$",
+          "optionD": "$(x - 12)(x + 2)$",
+          "correctAnswer": "a",
+          "explanation": "Find two numbers with product -24 and sum -5: -8 and 3. So the factors are $(x - 8)(x + 3)$.",
+          "skillCode": "advanced_math",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "A rectangular prism has a volume of 150 cubic centimeters and a base that measures 10 centimeters by 5 centimeters. What is the height of the prism, in centimeters?",
+          "optionA": "2",
+          "optionB": "4",
+          "optionC": "3",
+          "optionD": "5",
+          "correctAnswer": "c",
+          "explanation": "Volume = length x width x height, so 150 = 10 x 5 x h = 50h. Then h = 3.",
+          "skillCode": "geometry_trigonometry",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "student_produced_response",
+          "questionText": "What is the greatest integer $x$ that satisfies $5x + 3 < 38$?",
+          "correctAnswerText": "6",
+          "explanation": "Subtract 3: $5x < 35$. Divide by 5: $x < 7$. The greatest integer less than 7 is 6.",
+          "skillCode": "algebra",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "A culture starts with 500 bacteria, and the number of bacteria doubles every 3 hours. How many bacteria are in the culture after 12 hours?",
+          "optionA": "2,000",
+          "optionB": "6,000",
+          "optionC": "2,048,000",
+          "optionD": "8,000",
+          "correctAnswer": "d",
+          "explanation": "12 hours is 4 doubling periods, so the count is multiplied by $2^4 = 16$. Then 500 x 16 = 8,000.",
+          "skillCode": "advanced_math",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "A school has a budget of at most $60 for supplies. Notebooks cost $3 each and pens cost $1.50 each. If the school buys 12 notebooks, what is the greatest number of pens it can buy?",
+          "optionA": "12",
+          "optionB": "16",
+          "optionC": "24",
+          "optionD": "40",
+          "correctAnswer": "b",
+          "explanation": "Notebooks cost 12 x 3 = 36 dollars, leaving 60 - 36 = 24 dollars. Then 24 / 1.5 = 16 pens.",
+          "skillCode": "algebra",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "Data set A is 48, 49, 50, 51, 52. Data set B is 30, 40, 50, 60, 70. Which statement about the two data sets is true?",
+          "optionA": "The standard deviation of set A is greater than that of set B.",
+          "optionB": "The standard deviation of set B is greater than that of set A.",
+          "optionC": "The two sets have the same standard deviation because they have the same mean.",
+          "optionD": "The standard deviations cannot be compared without a graph.",
+          "correctAnswer": "b",
+          "explanation": "Both sets have mean 50, but the values in B lie much farther from the mean on average. Standard deviation measures that spread, so set B's is greater.",
+          "skillCode": "problem_solving_data_analysis",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "student_produced_response",
+          "questionText": "The equation $x^2 - 10x + 21 = 0$ has two solutions. What is the greater solution?",
+          "correctAnswerText": "7",
+          "explanation": "Factor: $(x - 3)(x - 7) = 0$, so $x = 3$ or $x = 7$. The greater is 7.",
+          "skillCode": "advanced_math",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "Triangle $ABC$ is similar to triangle $DEF$, with $AB$ corresponding to $DE$ and $BC$ corresponding to $EF$. If $AB = 6$, $BC = 8$, and $DE = 15$, what is the length of $EF$?",
+          "optionA": "20",
+          "optionB": "17",
+          "optionC": "3.2",
+          "optionD": "10",
+          "correctAnswer": "a",
+          "explanation": "The scale factor is 15 / 6 = 2.5. Then $EF = 8 \\times 2.5 = 20$.",
+          "skillCode": "geometry_trigonometry",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "Which of the following is a factor of $2x^2 + 7x - 15$?",
+          "optionA": "$2x + 3$",
+          "optionB": "$x - 3$",
+          "optionC": "$2x - 3$",
+          "optionD": "$x + 3$",
+          "correctAnswer": "c",
+          "explanation": "Factor: $2x^2 + 7x - 15 = (2x - 3)(x + 5)$, since $2x^2 + 10x - 3x - 15$ matches. So $2x - 3$ is a factor.",
+          "skillCode": "advanced_math",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "An account holds $2,000 and earns 5% interest compounded annually. If no money is added or removed, what is the value of the account after 2 years?",
+          "optionA": "$2,100",
+          "optionB": "$2,200",
+          "optionC": "$2,250",
+          "optionD": "$2,205",
+          "correctAnswer": "d",
+          "explanation": "The value is $2000(1.05)^2 = 2000 x 1.1025 = 2205$ dollars.",
+          "skillCode": "problem_solving_data_analysis",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "student_produced_response",
+          "questionText": "A pair of shoes is on sale for $48, which is 20% less than its original price. What was the original price, in dollars?",
+          "correctAnswerText": "60",
+          "explanation": "The sale price is 80% of the original: $0.8p = 48$, so $p = 60$.",
+          "skillCode": "problem_solving_data_analysis",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "In a right triangle, the two legs measure 9 and 12. What is the sine of the angle opposite the leg of length 9?",
+          "optionA": "$\\frac{3}{4}$",
+          "optionB": "$\\frac{4}{5}$",
+          "optionC": "$\\frac{3}{5}$",
+          "optionD": "$\\frac{5}{3}$",
+          "correctAnswer": "c",
+          "explanation": "The hypotenuse is $\\sqrt{81 + 144} = 15$. Sine = opposite / hypotenuse = 9 / 15 = 3/5.",
+          "skillCode": "geometry_trigonometry",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "For what value of $k$ does the equation $kx + 12 = 3x + 4k$ have infinitely many solutions?",
+          "optionA": "3",
+          "optionB": "4",
+          "optionC": "12",
+          "optionD": "-3",
+          "correctAnswer": "a",
+          "explanation": "For infinitely many solutions both sides must be identical: $k = 3$ (the x terms) and $12 = 4k$, so $k = 3$. Both agree.",
+          "skillCode": "algebra",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "The value, in dollars, of a piece of equipment after $t$ years is modeled by $f(t) = 1200(0.85)^t$. By what percent does the value decrease each year?",
+          "optionA": "15%",
+          "optionB": "85%",
+          "optionC": "1.15%",
+          "optionD": "0.85%",
+          "correctAnswer": "a",
+          "explanation": "Each year the value is multiplied by 0.85, so it keeps 85% and loses 100% - 85% = 15%.",
+          "skillCode": "advanced_math",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "student_produced_response",
+          "questionText": "The number of cells in a sample is modeled by $A(t) = 250(2)^{t/4}$, where $t$ is the time in hours. At what time $t$, in hours, will the sample have 2,000 cells?",
+          "correctAnswerText": "12",
+          "explanation": "Set $250(2)^{t/4} = 2000$, so $2^{t/4} = 8 = 2^3$. Then $t/4 = 3$ and $t = 12$.",
+          "skillCode": "advanced_math",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "student_produced_response",
+          "questionText": "The mean of five test scores is 82. After a sixth test score is added, the mean of all six scores is 84. What is the sixth test score?",
+          "correctAnswerText": "94",
+          "explanation": "The first five total 5 x 82 = 410. All six total 6 x 84 = 504. The sixth score is 504 - 410 = 94.",
+          "skillCode": "problem_solving_data_analysis",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "A cylindrical can has a radius of 4 centimeters and a height of 9 centimeters. What is the volume of the can, in cubic centimeters?",
+          "optionA": "$36\\pi$",
+          "optionB": "$144\\pi$",
+          "optionC": "$72\\pi$",
+          "optionD": "$576\\pi$",
+          "correctAnswer": "b",
+          "explanation": "Volume = $\\pi r^2 h = \\pi(4^2)(9) = 144\\pi$.",
+          "skillCode": "geometry_trigonometry",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "student_produced_response",
+          "questionText": "A person who is 1.8 meters tall casts a shadow 2.4 meters long. At the same time, a tree casts a shadow 12 meters long. How tall is the tree, in meters?",
+          "correctAnswerText": "9",
+          "explanation": "Similar triangles give 1.8 / 2.4 = h / 12. So h = 12 x 0.75 = 9.",
+          "skillCode": "geometry_trigonometry",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "title": "English: Words in Context and Grammar 2",
+      "subject": "english",
+      "description": "Medium practice on vocabulary in context, inference, transitions, grammar and structure.",
+      "difficulty": "medium",
+      "status": "published",
+      "isLiveExam": false,
+      "passages": [
+        {
+          "title": "",
+          "passageText": "Although the two finch species share an island, their connection is <u>tenuous</u>. They eat different seeds, nest in different trees, and rarely interact, so a decline in one species is unlikely to affect the other."
+        },
+        {
+          "title": "",
+          "passageText": "Early telephone exchanges relied on human operators who connected each call by hand. Because this system could not keep pace with growing demand, engineers sought a <u>viable</u> alternative that could route calls automatically, and by the 1890s the first automatic switch was in use."
+        },
+        {
+          "title": "",
+          "passageText": "Chemist Marguerite Lenoir's notebooks show how <u>meticulous</u> she was. Every measurement was recorded twice, every sample was labeled with the date, and every failed experiment was described in as much detail as the successful ones."
+        },
+        {
+          "title": "",
+          "passageText": "The ferryman had a <u>laconic</u> way about him. Asked whether the river would flood that spring, he merely glanced at the sky, shrugged, and said, “Perhaps.”"
+        },
+        {
+          "title": "",
+          "passageText": "City planners long assumed that widening a road would ease congestion. Yet studies of several cities suggest that new lanes quickly attract more drivers, so traffic soon returns to its earlier level, a finding that <u>undermines</u> the assumption."
+        },
+        {
+          "title": "",
+          "passageText": "The naturalist described the orchid's imitation of a female wasp as <u>elaborate</u>. The petal's shape, color, and even scent are so finely matched that male wasps try to mate with the flower, and in doing so carry its pollen from plant to plant."
+        },
+        {
+          "title": "",
+          "passageText": "When the printing press spread across Europe, some scribes <u>dismissed</u> it as a passing novelty. Within a generation, however, their guilds were struggling to find customers, since printed books could be produced in a fraction of the time."
+        },
+        {
+          "title": "",
+          "passageText": "Ecologists found that a forest plot where wolves had been reintroduced had more young willow trees than a plot without wolves. Wolves reduce the number of deer, which feed on willow shoots, so the ecologists concluded that deer browsing was limiting willow growth in the wolfless plot. If this conclusion is correct, then fencing deer out of the wolfless plot would most likely ______"
+        },
+        {
+          "title": "",
+          "passageText": "Urban planner Tomas Reyes hypothesizes that adding street trees lowers summer afternoon temperatures on residential blocks. To test the idea, he will compare temperature readings from blocks that are similar in every way except the number of trees."
+        },
+        {
+          "title": "",
+          "passageText": "Before the telegraph, a newspaper in a distant city might print news that was weeks old. After telegraph lines connected the major cities, newspapers began to print events from the previous day. This change suggests that the telegraph ______"
+        },
+        {
+          "title": "",
+          "passageText": "Mirela checked the latch twice, then a third time. “The cart will be fine,” her brother said, but she was already counting the sacks again, her lips moving silently. At the gate she turned back once more to look at the empty house."
+        },
+        {
+          "title": "",
+          "passageText": "Ornithologist Ayasha Brandt hypothesized that a songbird's migration is triggered by day length rather than temperature. In her experiment, birds kept in cages with artificially lengthened days became restless and tried to migrate, even though the room temperature never changed. These results ______"
+        },
+        {
+          "title": "",
+          "passageText": "Octopuses are widely regarded as intelligent invertebrates; they solve puzzles and can open jars to reach food. ______ their lifespans are short, often only one or two years, which limits how much any one octopus can learn."
+        },
+        {
+          "title": "",
+          "passageText": "The first mechanical clocks used falling weights, so they had to hang vertically in tall towers. The later mainspring stored energy in a coiled spring instead. ______ clocks no longer had to hang and could be made small enough to carry."
+        },
+        {
+          "title": "",
+          "passageText": "Many early observatories relied on women to carry out calculations that others later published under their own names. ______ at one observatory in the 1890s, a team of women classified thousands of stars, though only the director was credited in the catalogue."
+        },
+        {
+          "title": "",
+          "passageText": "The city of Haldor added protected bike lanes to its main avenues, and cycling rose sharply. ______ the city planted trees along the same avenues, which reduced summer heat for pedestrians."
+        },
+        {
+          "title": "",
+          "passageText": "The monarch butterfly, a species famous for its long migration ______ travels thousands of miles each autumn to reach the mountains of central Mexico."
+        },
+        {
+          "title": "",
+          "passageText": "The collection of old maps displayed in the city archive ______ how the river's course has shifted over two centuries."
+        },
+        {
+          "title": "",
+          "passageText": "In 1887, the inventor Camille Roux ______ a patent for a hand-cranked washing machine, which she then sold to laundries across the region."
+        },
+        {
+          "title": "",
+          "passageText": "The observatory, which opened in 1901, is proud of ______ collection of glass photographic plates, many of which have never been published."
+        },
+        {
+          "title": "",
+          "passageText": "The harbor town was quiet at dawn ______ by noon the market square was crowded with sellers and sailors."
+        },
+        {
+          "title": "",
+          "passageText": "The planners toured the old district on foot. Walking through its crowded lanes, ______"
+        },
+        {
+          "title": "",
+          "passageText": "In the 1930s, the three sisters ______ greenhouse on the hill became a center for plant research in the valley."
+        },
+        {
+          "title": "",
+          "passageText": "Tardigrades, microscopic animals barely half a millimeter long, can survive being frozen, dried out, and exposed to radiation. When conditions turn harsh, they curl into a dry ball and slow their metabolism almost to a halt. Researchers are now studying a protein that may protect their cells during this state."
+        },
+        {
+          "title": "",
+          "passageText": "Astronomer Leila Haddad spent twenty years measuring the brightness of variable stars from a small rooftop observatory. Her careful records, kept in handwritten ledgers, allowed later researchers to detect slow changes in the stars that no single night of observing could reveal."
+        },
+        {
+          "title": "",
+          "passageText": "Many cities have replaced parking lots with public plazas. <u>In one such plaza in Marlow, foot traffic doubled within a year and nearby shops reported higher sales.</u> Planners elsewhere now cite Marlow when proposing similar projects."
+        },
+        {
+          "title": "",
+          "passageText": "Every evening for thirty years, Anselm climbed the 112 steps, lit the lamp, and wrote the weather in a ledger. He never missed a night, and ship captains set their clocks by his light. On the evening the new automatic lamp arrived, he climbed the steps anyway and sat beside it in the dark until dawn."
+        }
+      ],
+      "questions": [
+        {
+          "passageIndex": 0,
+          "questionType": "multiple_choice",
+          "questionText": "As used in the text, “tenuous” most nearly means",
+          "optionA": "harmful",
+          "optionB": "weak",
+          "optionC": "long-standing",
+          "optionD": "obvious",
+          "correctAnswer": "b",
+          "explanation": "The species hardly interact, so the link between them is weak.",
+          "skillCode": "vocab_in_context",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 1,
+          "questionType": "multiple_choice",
+          "questionText": "As used in the text, “viable” most nearly means",
+          "optionA": "fashionable",
+          "optionB": "temporary",
+          "optionC": "inexpensive",
+          "optionD": "workable",
+          "correctAnswer": "d",
+          "explanation": "Engineers needed an alternative that would actually work, and one did.",
+          "skillCode": "vocab_in_context",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 2,
+          "questionType": "multiple_choice",
+          "questionText": "As used in the text, “meticulous” most nearly means",
+          "optionA": "careful and precise",
+          "optionB": "secretive and guarded",
+          "optionC": "hurried and impatient",
+          "optionD": "proud and boastful",
+          "correctAnswer": "a",
+          "explanation": "Recording everything twice and in detail shows careful, precise habits.",
+          "skillCode": "vocab_in_context",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 3,
+          "questionType": "multiple_choice",
+          "questionText": "As used in the text, “laconic” most nearly means",
+          "optionA": "cheerful and talkative",
+          "optionB": "openly hostile",
+          "optionC": "sparing with words",
+          "optionD": "careless and forgetful",
+          "correctAnswer": "c",
+          "explanation": "He answers a question with a single word, so he uses few words.",
+          "skillCode": "vocab_in_context",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 4,
+          "questionType": "multiple_choice",
+          "questionText": "As used in the text, “undermines” most nearly means",
+          "optionA": "weakens",
+          "optionB": "restates",
+          "optionC": "clarifies",
+          "optionD": "extends",
+          "correctAnswer": "a",
+          "explanation": "Traffic returning to earlier levels shows the assumption is wrong, so the finding weakens it.",
+          "skillCode": "vocab_in_context",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 5,
+          "questionType": "multiple_choice",
+          "questionText": "As used in the text, “elaborate” most nearly means",
+          "optionA": "accidental",
+          "optionB": "inexpensive",
+          "optionC": "unnecessary",
+          "optionD": "intricate",
+          "correctAnswer": "d",
+          "explanation": "The many finely matched details make the imitation intricate.",
+          "skillCode": "vocab_in_context",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": 6,
+          "questionType": "multiple_choice",
+          "questionText": "As used in the text, “dismissed” most nearly means",
+          "optionA": "forced to leave",
+          "optionB": "pardoned",
+          "optionC": "treated as unimportant",
+          "optionD": "described in detail",
+          "correctAnswer": "c",
+          "explanation": "Calling the press a passing novelty means treating it as unimportant.",
+          "skillCode": "vocab_in_context",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 7,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice most logically completes the text?",
+          "optionA": "reduce the number of young willow trees there.",
+          "optionB": "increase the number of young willow trees there.",
+          "optionC": "cause wolves to leave the other plot.",
+          "optionD": "have no effect on the willows, since wolves are the only influence.",
+          "correctAnswer": "b",
+          "explanation": "If deer browsing limits willows, keeping deer out should let more young willows grow.",
+          "skillCode": "inference",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 8,
+          "questionType": "multiple_choice",
+          "questionText": "Which finding from Reyes's comparison would most directly support his hypothesis?",
+          "optionA": "Blocks with more trees averaged lower afternoon temperatures than blocks with fewer trees.",
+          "optionB": "Blocks with more trees had higher property values.",
+          "optionC": "Residents of tree-lined blocks said they liked their neighborhoods.",
+          "optionD": "Blocks with fewer trees had more bus stops.",
+          "correctAnswer": "a",
+          "explanation": "Only the temperature comparison between more-tree and fewer-tree blocks tests the hypothesis.",
+          "skillCode": "command_of_evidence",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 9,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice most logically completes the text?",
+          "optionA": "made newspapers cheaper to buy.",
+          "optionB": "reduced the number of cities with newspapers.",
+          "optionC": "shortened the delay between an event and its appearance in print.",
+          "optionD": "made distant events less interesting to readers.",
+          "correctAnswer": "c",
+          "explanation": "News went from weeks old to one day old, so the delay was shortened.",
+          "skillCode": "inference",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": 10,
+          "questionType": "multiple_choice",
+          "questionText": "Based on the text, which choice best describes Mirela's state of mind?",
+          "optionA": "She is bored by the journey ahead.",
+          "optionB": "She is anxious and reluctant to leave.",
+          "optionC": "She is angry at her brother.",
+          "optionD": "She is eager to start a new life.",
+          "correctAnswer": "b",
+          "explanation": "Repeated checking, recounting and looking back show anxiety and reluctance.",
+          "skillCode": "inference",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 11,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice most logically completes the text?",
+          "optionA": "suggest that temperature alone triggers migration.",
+          "optionB": "prove that all birds migrate for the same reason.",
+          "optionC": "show that cages prevent birds from sensing the seasons.",
+          "optionD": "support her hypothesis that day length, not temperature, triggers migration.",
+          "correctAnswer": "d",
+          "explanation": "Restlessness appeared with longer days and no temperature change, supporting her hypothesis.",
+          "skillCode": "command_of_evidence",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 12,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice completes the text with the most logical transition?",
+          "optionA": "However,",
+          "optionB": "Similarly,",
+          "optionC": "For example,",
+          "optionD": "Therefore,",
+          "correctAnswer": "a",
+          "explanation": "The short lifespan contrasts with the intelligence, so a contrast word fits.",
+          "skillCode": "transitions",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": 13,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice completes the text with the most logical transition?",
+          "optionA": "Instead,",
+          "optionB": "As a result,",
+          "optionC": "Likewise,",
+          "optionD": "In the past,",
+          "correctAnswer": "b",
+          "explanation": "Using a spring caused clocks to become small and portable, so a result transition fits.",
+          "skillCode": "transitions",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 14,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice completes the text with the most logical transition?",
+          "optionA": "Nevertheless,",
+          "optionB": "Therefore,",
+          "optionC": "Meanwhile,",
+          "optionD": "For instance,",
+          "correctAnswer": "d",
+          "explanation": "The second sentence gives a specific example of the first.",
+          "skillCode": "transitions",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 15,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice completes the text with the most logical transition?",
+          "optionA": "By contrast,",
+          "optionB": "Consequently,",
+          "optionC": "In addition,",
+          "optionD": "Otherwise,",
+          "correctAnswer": "c",
+          "explanation": "The tree planting is a further improvement, so an additive transition fits.",
+          "skillCode": "transitions",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 16,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "optionA": ",",
+          "optionB": ";",
+          "optionC": ":",
+          "optionD": "no punctuation",
+          "correctAnswer": "a",
+          "explanation": "A comma is needed to close the appositive phrase that began after “butterfly.”",
+          "skillCode": "standard_english_conventions",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 17,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "optionA": "show",
+          "optionB": "are showing",
+          "optionC": "shows",
+          "optionD": "have shown",
+          "correctAnswer": "c",
+          "explanation": "The subject is the singular “collection,” so the verb is “shows.”",
+          "skillCode": "grammar",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 18,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "optionA": "files",
+          "optionB": "filed",
+          "optionC": "has filed",
+          "optionD": "had been filing",
+          "correctAnswer": "b",
+          "explanation": "The past-time marker “In 1887” calls for the simple past, “filed.”",
+          "skillCode": "grammar",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": 19,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "optionA": "it's",
+          "optionB": "their",
+          "optionC": "theirs",
+          "optionD": "its",
+          "correctAnswer": "d",
+          "explanation": "“Observatory” is singular, and the possessive pronoun is “its” with no apostrophe.",
+          "skillCode": "grammar",
+          "difficulty": "easy"
+        },
+        {
+          "passageIndex": 20,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "optionA": ";",
+          "optionB": ",",
+          "optionC": ":",
+          "optionD": "and, since",
+          "correctAnswer": "a",
+          "explanation": "Two independent clauses need a semicolon; a comma alone is a splice.",
+          "skillCode": "standard_english_conventions",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 21,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "optionA": "the narrowness of the streets surprised the planners.",
+          "optionB": "the planners were surprised by how narrow the streets were.",
+          "optionC": "the narrow streets surprised the planners.",
+          "optionD": "surprise at the narrow streets was felt by the planners.",
+          "correctAnswer": "b",
+          "explanation": "The opening phrase must modify the people walking, so “the planners” must be the subject.",
+          "skillCode": "standard_english_conventions",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": 22,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "optionA": "sister's",
+          "optionB": "sisters",
+          "optionC": "sisters'",
+          "optionD": "sisters's",
+          "correctAnswer": "c",
+          "explanation": "The greenhouse belongs to several sisters, so the plural possessive “sisters'” is correct.",
+          "skillCode": "standard_english_conventions",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 23,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice best states the main purpose of the text?",
+          "optionA": "To argue that tardigrades are the oldest animals on Earth.",
+          "optionB": "To compare tardigrades with other microscopic animals.",
+          "optionC": "To explain how researchers first discovered tardigrades.",
+          "optionD": "To describe how tardigrades survive extreme conditions and why researchers study them.",
+          "correctAnswer": "d",
+          "explanation": "The text describes survival methods and the research they inspire.",
+          "skillCode": "craft_and_structure",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 24,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice best states the main idea of the text?",
+          "optionA": "Haddad built the first rooftop observatory.",
+          "optionB": "Variable stars are too faint to study without ledgers.",
+          "optionC": "Haddad's long-term records made possible discoveries that short observations could not.",
+          "optionD": "Later researchers disagreed with Haddad's measurements.",
+          "correctAnswer": "c",
+          "explanation": "The passage centers on how her long records revealed slow changes.",
+          "skillCode": "information_and_ideas",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 25,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice best describes the function of the underlined sentence in the text?",
+          "optionA": "It gives a specific example of the benefits of replacing parking lots with plazas.",
+          "optionB": "It questions whether plazas are useful.",
+          "optionC": "It introduces a new topic unrelated to plazas.",
+          "optionD": "It explains why parking lots were first built.",
+          "correctAnswer": "a",
+          "explanation": "The sentence offers a concrete case that supports the general claim.",
+          "skillCode": "craft_and_structure",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 26,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice best describes the overall structure of the text?",
+          "optionA": "It presents a problem and then a successful solution.",
+          "optionB": "It compares two characters with different habits.",
+          "optionC": "It lists several causes of a single event.",
+          "optionD": "It establishes a long-held routine and then shows how a change disrupts it.",
+          "correctAnswer": "d",
+          "explanation": "The first sentences set up a routine, and the last shows the effect of the new lamp.",
+          "skillCode": "craft_and_structure",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "title": "Math: Hard Module 1",
+      "subject": "math",
+      "description": "Hard math practice on systems, quadratics, functions, probability, circles and trigonometry.",
+      "difficulty": "hard",
+      "status": "published",
+      "isLiveExam": false,
+      "passages": [],
+      "questions": [
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "What value of $x$ satisfies $3(x-2)+4=2(x+5)-1$?",
+          "optionA": "7",
+          "optionB": "11",
+          "optionC": "13",
+          "optionD": "19",
+          "correctAnswer": "b",
+          "explanation": "The left side is $3x-2$ and the right side is $2x+9$. Subtract $2x$ from both sides: $x-2=9$, so $x=11$.",
+          "skillCode": "algebra",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "The price of a jacket was increased by 20%, and the new price was then decreased by 25%. The final price is what percent of the original price?",
+          "optionA": "95%",
+          "optionB": "100%",
+          "optionC": "105%",
+          "optionD": "90%",
+          "correctAnswer": "d",
+          "explanation": "Final price $=1.20\\times0.75=0.90$ of the original, which is 90%. Percent changes cannot simply be added.",
+          "skillCode": "problem_solving_data_analysis",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "What is the minimum value of the function $f(x)=x^2-8x+19$?",
+          "optionA": "3",
+          "optionB": "4",
+          "optionC": "19",
+          "optionD": "-13",
+          "correctAnswer": "a",
+          "explanation": "Complete the square: $x^2-8x+19=(x-4)^2+3$. The smallest value of $(x-4)^2$ is 0, so the minimum is 3 (at $x=4$).",
+          "skillCode": "advanced_math",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "student_produced_response",
+          "questionText": "If $|2x-5|=9$ and $x>0$, what is the value of $x$?",
+          "correctAnswerText": "7",
+          "explanation": "$2x-5=9$ gives $x=7$; $2x-5=-9$ gives $x=-2$, which is not positive. So $x=7$.",
+          "skillCode": "algebra",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "In right triangle $ABC$, angle $C$ is the right angle and $\\sin A=\\frac{8}{17}$. What is the value of $\\tan B$?",
+          "optionA": "$\\frac{8}{15}$",
+          "optionB": "$\\frac{15}{17}$",
+          "optionC": "$\\frac{15}{8}$",
+          "optionD": "$\\frac{8}{17}$",
+          "correctAnswer": "c",
+          "explanation": "$\\sin A=\\frac{BC}{AB}=\\frac{8}{17}$, so take $BC=8$, $AB=17$. Then $AC=\\sqrt{17^2-8^2}=15$. $\\tan B=\\frac{AC}{BC}=\\frac{15}{8}$.",
+          "skillCode": "geometry_trigonometry",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "The line $y=2x+1$ intersects the parabola $y=x^2-2x+4$ at two points. What is the sum of the $x$-coordinates of these two points?",
+          "optionA": "4",
+          "optionB": "2",
+          "optionC": "3",
+          "optionD": "6",
+          "correctAnswer": "a",
+          "explanation": "Set $x^2-2x+4=2x+1$, so $x^2-4x+3=0$, which factors as $(x-1)(x-3)=0$. The $x$-coordinates are 1 and 3, and their sum is 4.",
+          "skillCode": "algebra",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "Priya bought notebooks for 3 dollars each and pens for 1.50 dollars each. She bought 4 more pens than notebooks and spent 42 dollars in total. How many notebooks did she buy?",
+          "optionA": "6",
+          "optionB": "10",
+          "optionC": "12",
+          "optionD": "8",
+          "correctAnswer": "d",
+          "explanation": "Let $n$ be the notebooks, so pens $=n+4$. Then $3n+1.5(n+4)=42$, so $4.5n+6=42$, $4.5n=36$, $n=8$. Check: $24+1.5(12)=42$.",
+          "skillCode": "algebra",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "A circle in the $xy$-plane has equation $x^2+y^2-6x+4y-12=0$. What is the radius of the circle?",
+          "optionA": "25",
+          "optionB": "5",
+          "optionC": "12",
+          "optionD": "$2\\sqrt{3}$",
+          "correctAnswer": "b",
+          "explanation": "Complete the squares: $(x-3)^2+(y+2)^2=12+9+4=25$. So $r^2=25$ and $r=5$.",
+          "skillCode": "geometry_trigonometry",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "student_produced_response",
+          "questionText": "The mean of 6 test scores is 82. After a seventh score is added, the mean of all 7 scores is 84. What is the seventh score?",
+          "correctAnswerText": "96",
+          "explanation": "The first six total $6\\times82=492$. All seven total $7\\times84=588$. The seventh score is $588-492=96$.",
+          "skillCode": "problem_solving_data_analysis",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "What is the solution to the equation $\\sqrt{x+14}=x+2$?",
+          "optionA": "-5",
+          "optionB": "5",
+          "optionC": "2",
+          "optionD": "-2",
+          "correctAnswer": "c",
+          "explanation": "Square both sides: $x+14=x^2+4x+4$, so $x^2+3x-10=0$ and $(x+5)(x-2)=0$. Check: $x=-5$ gives $3=-3$ (false, extraneous); $x=2$ gives $4=4$ (true). So $x=2$.",
+          "skillCode": "advanced_math",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "Of 200 students surveyed, 120 play a sport. Of the 120 who play a sport, 75 also play a musical instrument. Of the 80 who do not play a sport, 20 play a musical instrument. If one student who plays a musical instrument is chosen at random, what is the probability that this student also plays a sport?",
+          "optionA": "$\\frac{15}{19}$",
+          "optionB": "$\\frac{5}{8}$",
+          "optionC": "$\\frac{3}{8}$",
+          "optionD": "$\\frac{19}{40}$",
+          "correctAnswer": "a",
+          "explanation": "Students who play an instrument: $75+20=95$. Of these, 75 play a sport, so the probability is $\\frac{75}{95}=\\frac{15}{19}$.",
+          "skillCode": "problem_solving_data_analysis",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "student_produced_response",
+          "questionText": "If $x+y=7$, $xy=12$, and $x>y$, what is the value of $x$?",
+          "correctAnswerText": "4",
+          "explanation": "$x$ and $y$ are roots of $t^2-7t+12=0$, i.e. $(t-3)(t-4)=0$. The roots are 3 and 4, and $x>y$ so $x=4$. Check: $4+3=7$, $4\\cdot3=12$.",
+          "skillCode": "algebra",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "A bacteria culture starts with 500 cells, and the number of cells triples every 4 hours. How many cells are in the culture after 12 hours?",
+          "optionA": "1,500",
+          "optionB": "4,500",
+          "optionC": "6,000",
+          "optionD": "13,500",
+          "correctAnswer": "d",
+          "explanation": "12 hours is three 4-hour periods, so the count is $500\\times3^3=500\\times27=13{,}500$.",
+          "skillCode": "problem_solving_data_analysis",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "In the system of equations $2x+ky=8$ and $6x+9y=30$, $k$ is a constant. For which value of $k$ does the system have no solution?",
+          "optionA": "1",
+          "optionB": "3",
+          "optionC": "6",
+          "optionD": "9",
+          "correctAnswer": "b",
+          "explanation": "No solution means parallel, distinct lines. Multiply the first equation by 3: $6x+3ky=24$. Matching $y$-coefficients gives $3k=9$, so $k=3$. Then $24\\neq30$, so the lines are distinct and never meet.",
+          "skillCode": "algebra",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "student_produced_response",
+          "questionText": "A 30-60-90 triangle has a longer leg of length $6\\sqrt{3}$. What is the length of its hypotenuse?",
+          "correctAnswerText": "12",
+          "explanation": "Sides are in ratio $1:\\sqrt{3}:2$. The longer leg is $6\\sqrt{3}$, so the shorter leg is 6 and the hypotenuse is $2\\times6=12$.",
+          "skillCode": "geometry_trigonometry",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "The graph of $y=f(x)$ in the $xy$-plane is a parabola with vertex $(1,-4)$. The function $g$ is defined by $g(x)=-f(x+2)+5$. What are the coordinates of the vertex of the graph of $y=g(x)$?",
+          "optionA": "$(-1,1)$",
+          "optionB": "$(3,9)$",
+          "optionC": "$(-1,9)$",
+          "optionD": "$(3,1)$",
+          "correctAnswer": "c",
+          "explanation": "$f(x+2)$ shifts the graph 2 units left: vertex $x$ becomes $1-2=-1$. The negative reflects across the $x$-axis: $y=-4$ becomes $4$. Adding 5 gives $9$. Vertex: $(-1,9)$.",
+          "skillCode": "advanced_math",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "How many real solutions does the equation $\\frac{x}{x-3}=\\frac{3}{x-3}+2$ have?",
+          "optionA": "1",
+          "optionB": "2",
+          "optionC": "Infinitely many",
+          "optionD": "0",
+          "correctAnswer": "d",
+          "explanation": "Multiply by $x-3$ (with $x\\neq3$): $x=3+2(x-3)$, so $x=3$. But $x=3$ makes the denominators zero, so it is extraneous. There are no solutions.",
+          "skillCode": "advanced_math",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "A random sample of 400 voters in a city found that 52% favor a new transit measure. The margin of error for this estimate is 4.9 percentage points at a 95% confidence level. Which conclusion is best supported by these results?",
+          "optionA": "The percentage of all voters in the city who favor the measure could plausibly be anywhere from 47.1% to 56.9%.",
+          "optionB": "Exactly 52% of all voters in the city favor the measure.",
+          "optionC": "A majority of all voters in the city definitely favor the measure.",
+          "optionD": "Between 47.1% and 56.9% of the 400 sampled voters favor the measure.",
+          "correctAnswer": "a",
+          "explanation": "The interval is $52\\pm4.9$, i.e. 47.1% to 56.9%, and it describes plausible values for the whole population, not the sample. It includes values below 50%, so a majority is not certain.",
+          "skillCode": "problem_solving_data_analysis",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "student_produced_response",
+          "questionText": "For what value of $k$ does $2x^2+kx+8=0$ have exactly one real solution, if $k>0$?",
+          "correctAnswerText": "8",
+          "explanation": "Exactly one real solution means the discriminant is 0: $k^2-4(2)(8)=k^2-64=0$, so $k=\\pm8$. Since $k>0$, $k=8$.",
+          "skillCode": "advanced_math",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "If $\\sin(4k^\\circ)=\\cos(k^\\circ+20^\\circ)$, where $4k$ and $k+20$ are both acute angle measures, what is the value of $k$?",
+          "optionA": "7",
+          "optionB": "18",
+          "optionC": "14",
+          "optionD": "20",
+          "correctAnswer": "c",
+          "explanation": "Sine and cosine of complementary angles are equal, so $4k+(k+20)=90$. Then $5k=70$ and $k=14$. Check: $\\sin56^\\circ=\\cos34^\\circ$.",
+          "skillCode": "geometry_trigonometry",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "student_produced_response",
+          "questionText": "In the $xy$-plane, a circle has center $(2,-1)$ and passes through the point $(4,5)$. If the circle's equation is $(x-2)^2+(y+1)^2=r^2$, what is the value of $r^2$?",
+          "correctAnswerText": "40",
+          "explanation": "Substitute $(4,5)$: $r^2=(4-2)^2+(5+1)^2=4+36=40$.",
+          "skillCode": "geometry_trigonometry",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "student_produced_response",
+          "questionText": "If $2^{x+1}=8^{x-2}$, what is the value of $x$?",
+          "correctAnswerText": "7/2",
+          "explanation": "Write $8=2^3$, so $8^{x-2}=2^{3x-6}$. Equate exponents: $x+1=3x-6$, so $7=2x$ and $x=\\frac{7}{2}$ (or 3.5).",
+          "skillCode": "advanced_math",
+          "difficulty": "hard"
+        }
+      ]
+    },
+    {
+      "title": "English: Hard Module 1",
+      "subject": "english",
+      "description": "Hard reading and writing practice with dense passages, vocabulary, inference and grammar.",
+      "difficulty": "hard",
+      "status": "published",
+      "isLiveExam": false,
+      "passages": [
+        {
+          "title": "",
+          "passageText": "Historians of nineteenth-century theater face a peculiar difficulty: their subject was, by nature, ephemeral. Each performance existed only while it was being performed, and no recording was left behind. What survives is indirect evidence, such as playbills, ticket ledgers, prompt books, and the opinions of reviewers, many of whom wrote hastily and with obvious biases. Reconstructing how an actor delivered a single line therefore requires comparing scattered and often contradictory accounts, and the resulting portrait can never be more than a probable one."
+        },
+        {
+          "title": "",
+          "passageText": "Economists studying the effects of minimum-wage increases have reached conclusions that are, at best, equivocal. Some studies find that modest increases reduced employment among teenagers; others, comparing neighboring counties on opposite sides of a state border, detect no such decline. Because each approach rests on different assumptions about which workplaces are truly comparable, neither can claim to settle the question, and policymakers are left to weigh evidence that points in more than one direction."
+        },
+        {
+          "title": "",
+          "passageText": "When linguists reconstruct a proto-language, they rely on regular sound correspondences among its descendants. If words for \"father\" begin with p in several related languages but with f in others, the pattern suggests an ancestral sound that split in two directions. Yet one such pattern is rarely persuasive alone. Researchers therefore look for further regularities that corroborate the hypothesis, since a proposed sound change gains credibility only when it explains many unrelated words rather than a single coincidence."
+        },
+        {
+          "title": "",
+          "passageText": "In her study of municipal hearings, a sociologist noted that officials often responded to citizen testimony in a perfunctory manner, nodding as each speaker finished and moving on without asking a single question. This brisk courtesy, she argued, did more than save time: it signaled to residents that their participation was a mere formality, and attendance at later hearings fell sharply as a result."
+        },
+        {
+          "title": "",
+          "passageText": "Philosophers of science caution that a correlation, however striking, supports a causal claim only when rival explanations have been ruled out. A link between coffee drinking and heart disease, for instance, was long considered tenuous because heavy coffee drinkers disproportionately smoked, and smoking alone could account for the pattern. Only when researchers compared nonsmokers did the apparent connection dissolve."
+        },
+        {
+          "title": "",
+          "passageText": "Though several analysts predicted that the new trade agreement would devastate local textile mills, the mill owners themselves remained sanguine. They pointed to years of investment in automated looms and to long-term contracts with domestic buyers, arguing that their costs were low and their customers loyal enough that foreign competition would barely affect them. History proved their optimism only partly justified: two of the six mills closed within a decade."
+        },
+        {
+          "title": "",
+          "passageText": "The architect's early houses were notable for an austere style: bare concrete walls, narrow windows, and rooms stripped of any ornament. Critics who admired the severity of these designs were surprised when, late in her career, she began adding warm wood paneling and curved ceilings, though she insisted that the change reflected not a rejection of restraint but a refinement of it."
+        },
+        {
+          "title": "",
+          "passageText": "Many physicists around 1890 believed that the foundations of their discipline were secure and that only details remained to be filled in. Yet a few unexplained measurements, such as the failure to detect the ether and the odd spectrum of heated bodies, resisted every attempt at explanation. Within three decades, these small puzzles had become the starting points for relativity and quantum theory."
+        },
+        {
+          "title": "",
+          "passageText": "Economists have long debated whether tariffs protect jobs. Proponents point to factories that stayed open behind trade barriers. Yet such accounts count only visible gains: the higher prices paid by consumers and the retaliation faced by exporters, though spread thin across millions of people, rarely appear in the same story. In effect, a tariff's costs are diffuse and its benefits concentrated, which helps explain why it enjoys political support out of proportion to its economic merit."
+        },
+        {
+          "title": "",
+          "passageText": "Historians once treated the medieval guilds mainly as obstacles to economic growth, restricting entry and fixing prices. Recent studies of guild records, however, show that many guilds also funded apprenticeships, enforced quality standards, and insured members against ruin. These findings do not erase the older criticisms; rather, they suggest that guilds served competing purposes that varied by trade and by city."
+        },
+        {
+          "title": "",
+          "passageText": "Dr. Alder kept his clocks all slightly wrong, not by much, a minute here and three there, so that no visitor could ever accuse him of exactness. He called it a courtesy to the human condition. His wife, who had lived with the habit for thirty years, regarded it with the weary affection one reserves for a harmless vice."
+        },
+        {
+          "title": "",
+          "passageText": "Thomas Kuhn observed that scientists working within an established paradigm rarely test its foundations; instead, they treat anomalies as puzzles to be solved with the paradigm's own tools. Only when anomalies accumulate beyond its capacity to absorb them does a crisis arise, and even then researchers typically abandon the old framework only when a rival one is available. A paradigm, in other words, is discarded not simply when it is found faulty but when ______"
+        },
+        {
+          "title": "",
+          "passageText": "Economists distinguish between a good's price and its value to a particular buyer. Because a consumer is often willing to pay more than the market price, the difference, called consumer surplus, is a gain that never appears in sales figures. A streaming service that lowers its monthly fee might therefore raise total revenue only slightly while greatly increasing customers' welfare, suggesting that revenue alone ______"
+        },
+        {
+          "title": "",
+          "passageText": "The following is from an invented poem, \"Departure.\" The speaker has decided to leave her village.\n\nI packed the blue suitcase by lamplight,\nFolded each shirt as if folding were prayer;\nThe train is at six, and the road is wide,\nYet I keep re-reading the note on the stair."
+        },
+        {
+          "title": "",
+          "passageText": "Medieval chroniclers reported that the plague of 1348 killed up to two thirds of the population in some regions. Modern historians note, however, that chroniclers relied on rumor and on counts of clergy deaths, a group unusually exposed to the sick. One historian hypothesizes that the chroniclers' estimates were therefore systematically higher than the true death rates for the general population."
+        },
+        {
+          "title": "",
+          "passageText": "Linguists have long noted that speakers of languages that grammatically mark evidentiality, that is, whether the speaker witnessed an event or only heard of it, tend to distinguish firsthand reports from hearsay more carefully. Some scholars take this as proof that grammar shapes habits of thought. Others caution that the habit may come first: a community that values precision about sources may, over generations, develop grammar to express it. The correlation, then, ______"
+        },
+        {
+          "title": "",
+          "passageText": "Inflation is often described as a uniform rise in prices, but it rarely affects households evenly. Families that spend a large share of their income on food and fuel feel price increases acutely. ______ households holding substantial savings in assets such as property may find their wealth rising alongside prices."
+        },
+        {
+          "title": "",
+          "passageText": "The Antikythera mechanism, recovered from a Greek shipwreck, was long dismissed as a minor navigational instrument. In the twenty-first century, X-ray imaging revealed dozens of interlocking bronze gears inside it. ______ researchers now regard the device as an astronomical calculator of remarkable sophistication, capable of predicting eclipses and tracking lunar cycles."
+        },
+        {
+          "title": "",
+          "passageText": "Cubist painters fragmented objects into intersecting planes and abandoned single-point perspective in order to analyze form from many angles. ______ the Futurists in Italy were less interested in analyzing static form than in conveying speed, often repeating a single figure across a canvas to suggest motion."
+        },
+        {
+          "title": "",
+          "passageText": "Many people assume that a language with few speakers must be structurally simple. Research suggests otherwise: Navajo, spoken by fewer than 200,000 people, has verb forms of staggering complexity. ______ Mandarin, spoken by hundreds of millions, has almost no inflectional morphology."
+        },
+        {
+          "title": "",
+          "passageText": "Mireille Dufau trained as a chemist but turned to field botany in her thirties. Having spent a decade cataloguing alpine lichens, ______"
+        },
+        {
+          "title": "",
+          "passageText": "After the museum's director resigned amid controversy, the trustees appointed an independent committee. Its mandate was threefold: to audit the museum's finances, ______ and to recommend changes to its governance."
+        },
+        {
+          "title": "",
+          "passageText": "Glaciologists working in the Karakoram expected that rising temperatures would cause every glacier in the range to retreat. In one valley the glacier was predicted to shrink ______ repeated satellite surveys showed that it had advanced by nearly two kilometers."
+        },
+        {
+          "title": "",
+          "passageText": "A marine biologist reviewing decades of survey data identified three causes of the decline in reef fish populations ______ overfishing, warming waters, and coastal pollution."
+        },
+        {
+          "title": "",
+          "passageText": "Stored in a university archive, the collection of letters written by village women between 1890 and 1925, which scholars have studied for decades, ______ new details about daily life in the fishing community."
+        },
+        {
+          "title": "",
+          "passageText": "The survey team had been warned about the forecast, but its members still underestimated how quickly conditions would change. By the time they reached the ridge, the storm ______ the valley below."
+        },
+        {
+          "title": "",
+          "passageText": "Both teams measured soil acidity across the same fields, but the data in the second experiment were more reliable than ______ in the first, since the later team calibrated its instruments daily."
+        }
+      ],
+      "questions": [
+        {
+          "passageIndex": 0,
+          "questionType": "multiple_choice",
+          "questionText": "As used in the text, \"ephemeral\" most nearly means",
+          "optionA": "insignificant",
+          "optionB": "short-lived",
+          "optionC": "controversial",
+          "optionD": "elaborate",
+          "correctAnswer": "b",
+          "explanation": "Performances existed only while being performed, so the subject was short-lived.",
+          "skillCode": "vocab_in_context",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 1,
+          "questionType": "multiple_choice",
+          "questionText": "As used in the text, \"equivocal\" most nearly means",
+          "optionA": "forcefully stated",
+          "optionB": "deliberately misleading",
+          "optionC": "long outdated",
+          "optionD": "open to more than one interpretation",
+          "correctAnswer": "d",
+          "explanation": "The studies point in different directions and settle nothing, so the conclusions can be read more than one way.",
+          "skillCode": "vocab_in_context",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": 2,
+          "questionType": "multiple_choice",
+          "questionText": "As used in the text, \"corroborate\" most nearly means",
+          "optionA": "confirm",
+          "optionB": "contradict",
+          "optionC": "simplify",
+          "optionD": "predate",
+          "correctAnswer": "a",
+          "explanation": "Additional regularities that make the hypothesis more credible confirm it.",
+          "skillCode": "vocab_in_context",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": 3,
+          "questionType": "multiple_choice",
+          "questionText": "As used in the text, \"perfunctory\" most nearly means",
+          "optionA": "openly hostile",
+          "optionB": "exhaustively thorough",
+          "optionC": "done with little real engagement",
+          "optionD": "reluctantly given",
+          "correctAnswer": "c",
+          "explanation": "Nodding and moving on without questions shows minimal engagement; it signaled participation was a formality.",
+          "skillCode": "vocab_in_context",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": 4,
+          "questionType": "multiple_choice",
+          "questionText": "As used in the text, \"tenuous\" most nearly means",
+          "optionA": "widely publicized",
+          "optionB": "carefully measured",
+          "optionC": "weakly supported",
+          "optionD": "unexpectedly strong",
+          "correctAnswer": "c",
+          "explanation": "Because smoking could explain the pattern, the link had little firm support.",
+          "skillCode": "vocab_in_context",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": 5,
+          "questionType": "multiple_choice",
+          "questionText": "As used in the text, \"sanguine\" most nearly means",
+          "optionA": "confidently hopeful",
+          "optionB": "indifferent",
+          "optionC": "deeply anxious",
+          "optionD": "openly defiant",
+          "correctAnswer": "a",
+          "explanation": "The owners expected little harm and the text then calls it optimism, so sanguine means confidently hopeful.",
+          "skillCode": "vocab_in_context",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 6,
+          "questionType": "multiple_choice",
+          "questionText": "As used in the text, \"austere\" most nearly means",
+          "optionA": "hastily built",
+          "optionB": "fashionable",
+          "optionC": "inexpensive",
+          "optionD": "stark and unornamented",
+          "correctAnswer": "d",
+          "explanation": "Bare walls and no ornament describe a stark, unornamented style.",
+          "skillCode": "vocab_in_context",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 7,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice best states the main idea of the text?",
+          "optionA": "Physicists in 1890 had correctly identified all the foundations of physics.",
+          "optionB": "Minor unresolved anomalies can precede major scientific revolutions.",
+          "optionC": "The ether was eventually detected through improved measurements.",
+          "optionD": "Relativity and quantum theory were developed to defend older physics.",
+          "correctAnswer": "b",
+          "explanation": "The text shows that small puzzles later led to relativity and quantum theory.",
+          "skillCode": "information_and_ideas",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": 8,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice best describes the function of the second sentence in the overall structure of the text?",
+          "optionA": "It presents the kind of evidence tariff supporters typically cite.",
+          "optionB": "It refutes the claim that tariffs ever save jobs.",
+          "optionC": "It introduces a counterexample to the debate described in the first sentence.",
+          "optionD": "It explains why exporters retaliate against tariffs.",
+          "correctAnswer": "a",
+          "explanation": "The sentence reports what proponents point to; the text then argues this evidence is one-sided.",
+          "skillCode": "craft_and_structure",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": 9,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice best describes the overall structure of the text?",
+          "optionA": "It proposes a theory, tests it against guild records, and rejects it.",
+          "optionB": "It presents two opposing views and declares that the older one is correct.",
+          "optionC": "It lists several guild practices and ranks them by importance.",
+          "optionD": "It describes a traditional view, presents findings that complicate it, and offers a qualified conclusion.",
+          "correctAnswer": "d",
+          "explanation": "The text gives the old view, adds newer findings, then says both hold in different cases.",
+          "skillCode": "craft_and_structure",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": 10,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice best describes the wife's attitude toward Dr. Alder's habit?",
+          "optionA": "Bitter resentment",
+          "optionB": "Tolerant amusement",
+          "optionC": "Scholarly curiosity",
+          "optionD": "Anxious disapproval",
+          "correctAnswer": "b",
+          "explanation": "\"Weary affection\" for a \"harmless vice\" shows she tolerates it with some amusement.",
+          "skillCode": "craft_and_structure",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 11,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice most logically completes the text?",
+          "optionA": "its original defenders have all retired from research.",
+          "optionB": "every one of its puzzles has finally been solved.",
+          "optionC": "a more successful framework is available to take its place.",
+          "optionD": "a single experiment has contradicted one of its claims.",
+          "correctAnswer": "c",
+          "explanation": "Researchers abandon a framework only when a rival one is available.",
+          "skillCode": "inference",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": 12,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice most logically completes the text?",
+          "optionA": "is the most reliable measure of the benefit a market creates.",
+          "optionB": "cannot be calculated for streaming services.",
+          "optionC": "always rises whenever prices are lowered.",
+          "optionD": "is an incomplete measure of the benefit a market creates.",
+          "correctAnswer": "d",
+          "explanation": "Surplus is invisible in sales figures, so revenue alone understates benefit.",
+          "skillCode": "inference",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": 13,
+          "questionType": "multiple_choice",
+          "questionText": "Which quotation from the poem most effectively illustrates the claim that the speaker is reluctant to leave even though she has prepared to go?",
+          "optionA": "\"Yet I keep re-reading the note on the stair.\"",
+          "optionB": "\"I packed the blue suitcase by lamplight\"",
+          "optionC": "\"The train is at six, and the road is wide\"",
+          "optionD": "\"Folded each shirt as if folding were prayer\"",
+          "correctAnswer": "a",
+          "explanation": "Only the last line shows hesitation; the others describe preparation and the plan.",
+          "skillCode": "command_of_evidence",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": 14,
+          "questionType": "multiple_choice",
+          "questionText": "Which finding, if true, would most directly support the historian's hypothesis?",
+          "optionA": "The chroniclers wrote their accounts in Latin rather than in local languages.",
+          "optionB": "Burial registers kept by clergy were detailed and carefully maintained.",
+          "optionC": "Tax and land records from regions where chroniclers claimed two-thirds mortality show population declines of about one third.",
+          "optionD": "The plague returned several times in the decades after 1348.",
+          "correctAnswer": "c",
+          "explanation": "Independent records showing a smaller decline than claimed would show the estimates were too high.",
+          "skillCode": "command_of_evidence",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": 15,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice most logically completes the text?",
+          "optionA": "proves that grammar alone determines how people think.",
+          "optionB": "does not by itself show whether grammar or cultural habit is the cause.",
+          "optionC": "disproves any link between language and thought.",
+          "optionD": "applies only to languages that lack evidential marking.",
+          "correctAnswer": "b",
+          "explanation": "Two causal directions fit the correlation, so it cannot settle which one is right.",
+          "skillCode": "inference",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": 16,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice completes the text with the most logical transition?",
+          "optionA": "However,",
+          "optionB": "Therefore,",
+          "optionC": "Similarly,",
+          "optionD": "For example,",
+          "correctAnswer": "a",
+          "explanation": "The sentence shifts from households hurt by inflation to ones that may gain, a contrast.",
+          "skillCode": "transitions",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": 17,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice completes the text with the most logical transition?",
+          "optionA": "Nevertheless,",
+          "optionB": "Previously,",
+          "optionC": "Similarly,",
+          "optionD": "As a result,",
+          "correctAnswer": "d",
+          "explanation": "The new imaging evidence caused the changed view, so a result transition fits.",
+          "skillCode": "transitions",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 18,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice completes the text with the most logical transition?",
+          "optionA": "Therefore,",
+          "optionB": "For instance,",
+          "optionC": "In contrast,",
+          "optionD": "Likewise,",
+          "correctAnswer": "c",
+          "explanation": "The Futurists' aims differ from the Cubists', so a contrast is needed.",
+          "skillCode": "transitions",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": 19,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice completes the text with the most logical transition?",
+          "optionA": "Specifically,",
+          "optionB": "Conversely,",
+          "optionC": "Accordingly,",
+          "optionD": "In other words,",
+          "correctAnswer": "b",
+          "explanation": "A small language with complex grammar is paired with a large language with little inflection, the opposite case.",
+          "skillCode": "transitions",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": 20,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "optionA": "Dufau's final report described several species previously unknown to science.",
+          "optionB": "several species previously unknown to science were described in her final report.",
+          "optionC": "the final report by Dufau described several species previously unknown to science.",
+          "optionD": "Dufau described several species previously unknown to science in her final report.",
+          "correctAnswer": "d",
+          "explanation": "The opening phrase must modify the person who did the cataloguing, Dufau.",
+          "skillCode": "standard_english_conventions",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": 21,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "optionA": "to review its acquisition policy,",
+          "optionB": "reviewing its acquisition policy,",
+          "optionC": "a review of its acquisition policy,",
+          "optionD": "the acquisition policy needing review,",
+          "correctAnswer": "a",
+          "explanation": "The list needs parallel infinitive phrases: to audit, to review, to recommend.",
+          "skillCode": "grammar",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": 22,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "optionA": ", however,",
+          "optionB": " however,",
+          "optionC": "; however,",
+          "optionD": ": however,",
+          "correctAnswer": "c",
+          "explanation": "Two independent clauses joined by \"however\" need a semicolon before it and a comma after.",
+          "skillCode": "standard_english_conventions",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": 23,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "optionA": "; overfishing,",
+          "optionB": ": overfishing,",
+          "optionC": ", overfishing,",
+          "optionD": " overfishing,",
+          "correctAnswer": "b",
+          "explanation": "A colon after a complete clause introduces the list of causes; a semicolon needs a complete clause after it.",
+          "skillCode": "standard_english_conventions",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": 24,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "optionA": "continues to yield",
+          "optionB": "continue to yield",
+          "optionC": "are continuing to yield",
+          "optionD": "have yielded",
+          "correctAnswer": "a",
+          "explanation": "The singular subject \"collection\" takes a singular verb; the interrupting phrases do not change it.",
+          "skillCode": "grammar",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": 25,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "optionA": "has already engulfed",
+          "optionB": "already engulfs",
+          "optionC": "will already engulf",
+          "optionD": "had already engulfed",
+          "correctAnswer": "d",
+          "explanation": "The past perfect shows an action completed before another past action (reaching the ridge).",
+          "skillCode": "grammar",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 26,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "optionA": "that",
+          "optionB": "it",
+          "optionC": "those",
+          "optionD": "which",
+          "correctAnswer": "c",
+          "explanation": "\"Those\" matches the plural \"data\" being compared.",
+          "skillCode": "grammar",
+          "difficulty": "medium"
+        }
+      ]
+    },
+    {
+      "title": "Math: Hard Module 2",
+      "subject": "math",
+      "description": "Hard practice module on systems, quadratics, exponentials, polynomials, data, sectors and trigonometry.",
+      "difficulty": "hard",
+      "status": "published",
+      "isLiveExam": false,
+      "passages": [],
+      "questions": [
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "A theater sold 180 tickets for a matinee. Adult tickets cost $\\$12$ each and child tickets cost $\\$7$ each, and total ticket sales were $\\$1{,}810$. How many adult tickets were sold?",
+          "optionA": "70",
+          "optionB": "110",
+          "optionC": "100",
+          "optionD": "120",
+          "correctAnswer": "b",
+          "explanation": "Let $a$ be adults: $12a + 7(180-a) = 1810$, so $5a + 1260 = 1810$, $5a = 550$, $a = 110$. Check: 70 children gives $1320 + 490 = 1810$.",
+          "skillCode": "algebra",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "A teacher fit a line of best fit to data on hours studied ($x$) and exam score ($y$) for a class. The line is $\\hat{y} = 52 + 6.5x$. Which statement is the best interpretation of the number 6.5 in this context?",
+          "optionA": "A student who studies for 0 hours is predicted to score 6.5 points.",
+          "optionB": "The predicted exam score is 6.5 times the number of hours studied.",
+          "optionC": "For each additional hour studied, the predicted exam score increases by 6.5 percent.",
+          "optionD": "For each additional hour studied, the predicted exam score increases by 6.5 points.",
+          "correctAnswer": "d",
+          "explanation": "In $\\hat{y} = 52 + 6.5x$ the slope 6.5 is the predicted change in score (points) per one-hour increase in $x$. The intercept 52 is the prediction at 0 hours.",
+          "skillCode": "problem_solving_data_analysis",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "A circle has radius 12. A sector of the circle has a central angle of $150^\\circ$. What is the area of the sector?",
+          "optionA": "$60\\pi$",
+          "optionB": "$30\\pi$",
+          "optionC": "$72\\pi$",
+          "optionD": "$144\\pi$",
+          "correctAnswer": "a",
+          "explanation": "Area $= \\frac{150}{360}\\cdot \\pi \\cdot 12^2 = \\frac{5}{12}\\cdot 144\\pi = 60\\pi$.",
+          "skillCode": "geometry_trigonometry",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "student_produced_response",
+          "questionText": "The mean of five numbers is 14. When a sixth number is included, the mean of all six numbers is 15. What is the sixth number?",
+          "correctAnswerText": "20",
+          "explanation": "Sum of five $= 5 \\cdot 14 = 70$. Sum of six $= 6 \\cdot 15 = 90$. Sixth number $= 90 - 70 = 20$.",
+          "skillCode": "problem_solving_data_analysis",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "In the system of equations below, $k$ is a constant.\n$3x + 2y = 12$\n$kx + 6y = 20$\nIf the system has no solution, what is the value of $k$?",
+          "optionA": "3",
+          "optionB": "6",
+          "optionC": "9",
+          "optionD": "18",
+          "correctAnswer": "c",
+          "explanation": "No solution means parallel lines: equal slopes, different intercepts. Multiply the first equation by 3: $9x + 6y = 36$. So $k = 9$, and $20 \\ne 36$, so the lines are distinct and the system has no solution.",
+          "skillCode": "algebra",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "The function $f$ is defined by $f(x) = x^2 - 8x + 3$. What is the minimum value of $f(x)$?",
+          "optionA": "$-13$",
+          "optionB": "$-5$",
+          "optionC": "$-16$",
+          "optionD": "$19$",
+          "correctAnswer": "a",
+          "explanation": "Complete the square: $x^2 - 8x + 3 = (x-4)^2 - 16 + 3 = (x-4)^2 - 13$. The square is at least 0, so the minimum is $-13$ (at $x = 4$). Check: $f(4) = 16 - 32 + 3 = -13$.",
+          "skillCode": "advanced_math",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "student_produced_response",
+          "questionText": "In the equation $3(kx - 4) = 18x + 5$, $k$ is a constant. If the equation has no solution, what is the value of $k$?",
+          "correctAnswerText": "6",
+          "explanation": "Expand: $3kx - 12 = 18x + 5$. For no solution the $x$ coefficients must match: $3k = 18$, so $k = 6$. Then the equation says $-12 = 5$, which is false, so there is no solution.",
+          "skillCode": "algebra",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "For an acute angle measure, $\\sin(3k^\\circ) = \\cos(2k^\\circ + 10^\\circ)$, where $k$ is a positive constant. What is the value of $k$?",
+          "optionA": "10",
+          "optionB": "18",
+          "optionC": "16",
+          "optionD": "20",
+          "correctAnswer": "c",
+          "explanation": "Sine and cosine of complementary angles are equal, so $3k + (2k + 10) = 90$. Then $5k = 80$ and $k = 16$. Check: $\\sin 48^\\circ = \\cos 42^\\circ$.",
+          "skillCode": "geometry_trigonometry",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "A colony starts with 200 cells and triples in number every 4 days. Which function gives the number of cells $N$ after $d$ days?",
+          "optionA": "$N(d) = 200(3)^{4d}$",
+          "optionB": "$N(d) = 200\\left(\\tfrac{3}{4}\\right)^{d}$",
+          "optionC": "$N(d) = 200(4)^{d/3}$",
+          "optionD": "$N(d) = 200(3)^{d/4}$",
+          "correctAnswer": "d",
+          "explanation": "Tripling every 4 days means the factor 3 is applied once per 4 days, so the exponent is $d/4$. Check: $d = 4$ gives $200 \\cdot 3 = 600$.",
+          "skillCode": "advanced_math",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "The line of best fit for a data set relating hours studied $x$ to exam score $y$ is $\\hat{y} = 52 + 6.5x$. A student studied for 7 hours and scored 94. What is the residual for this student (actual score minus predicted score)?",
+          "optionA": "$3.5$",
+          "optionB": "$-3.5$",
+          "optionC": "$-1.5$",
+          "optionD": "$97.5$",
+          "correctAnswer": "b",
+          "explanation": "Predicted score $= 52 + 6.5(7) = 52 + 45.5 = 97.5$. Residual $= 94 - 97.5 = -3.5$.",
+          "skillCode": "problem_solving_data_analysis",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "In the system below, $a$ is a constant.\n$4x - 6y = 10$\n$ax + 9y = -15$\nIf the system has infinitely many solutions, what is the value of $a$?",
+          "optionA": "$-6$",
+          "optionB": "$-3$",
+          "optionC": "$6$",
+          "optionD": "$9$",
+          "correctAnswer": "a",
+          "explanation": "The second equation must be a multiple of the first. The $y$ coefficients: $9 = -6 \\cdot (-\\tfrac{3}{2})$. Multiply the first by $-\\tfrac{3}{2}$: $-6x + 9y = -15$. This matches the right side $-15$, so $a = -6$.",
+          "skillCode": "algebra",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "The polynomial $p(x) = x^3 - 4x^2 + kx + 12$, where $k$ is a constant, is divisible by $x - 3$. What is the value of $k$?",
+          "optionA": "$1$",
+          "optionB": "$-3$",
+          "optionC": "$-1$",
+          "optionD": "$3$",
+          "correctAnswer": "c",
+          "explanation": "By the factor theorem $p(3) = 0$: $27 - 36 + 3k + 12 = 0$, so $3 + 3k = 0$ and $k = -1$.",
+          "skillCode": "advanced_math",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "student_produced_response",
+          "questionText": "The function $f(x) = a \\cdot b^x$ has $b > 0$, $f(1) = 18$, and $f(3) = 162$. What is the value of $f(0)$?",
+          "correctAnswerText": "6",
+          "explanation": "$\\frac{f(3)}{f(1)} = b^2 = \\frac{162}{18} = 9$, so $b = 3$ (since $b>0$). Then $a \\cdot 3 = 18$ gives $a = 6$, and $f(0) = a = 6$.",
+          "skillCode": "advanced_math",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "A sector of a circle has a central angle of $120^\\circ$ and an area of $48\\pi$. What is the length of the arc of the sector?",
+          "optionA": "$4\\pi$",
+          "optionB": "$8\\pi$",
+          "optionC": "$12\\pi$",
+          "optionD": "$24\\pi$",
+          "correctAnswer": "b",
+          "explanation": "Area: $\\frac{120}{360}\\pi r^2 = \\frac{1}{3}\\pi r^2 = 48\\pi$, so $r^2 = 144$ and $r = 12$. Arc $= \\frac{1}{3}(2\\pi \\cdot 12) = 8\\pi$.",
+          "skillCode": "geometry_trigonometry",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "A survey asked 200 people whether they own a bike and whether they own a scooter. Of the 120 people who own a bike, 45 also own a scooter. Of the 80 people who do not own a bike, 20 own a scooter. Of the people who own a scooter, what fraction also own a bike?",
+          "optionA": "$\\frac{3}{8}$",
+          "optionB": "$\\frac{9}{40}$",
+          "optionC": "$\\frac{13}{40}$",
+          "optionD": "$\\frac{9}{13}$",
+          "correctAnswer": "d",
+          "explanation": "Scooter owners: $45 + 20 = 65$. Of these, 45 own a bike: $\\frac{45}{65} = \\frac{9}{13}$.",
+          "skillCode": "problem_solving_data_analysis",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "In the system below, $k$ is a constant.\n$2x + ky = 9$\n$6x + 12y = 20$\nFor which value of $k$ does the system have no solution?",
+          "optionA": "2",
+          "optionB": "3",
+          "optionC": "4",
+          "optionD": "6",
+          "correctAnswer": "c",
+          "explanation": "Parallel lines need proportional coefficients: $\\frac{2}{6} = \\frac{k}{12}$, so $k = 4$. Then $\\frac{9}{20} \\ne \\frac{1}{3}$, so the constants are not proportional and there is no solution.",
+          "skillCode": "algebra",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "Which expression is equivalent to $2x^2 + 12x + 7$?",
+          "optionA": "$2(x+3)^2 - 11$",
+          "optionB": "$2(x+3)^2 + 7$",
+          "optionC": "$2(x+3)^2 - 4$",
+          "optionD": "$2(x+6)^2 - 65$",
+          "correctAnswer": "a",
+          "explanation": "Factor 2 from the $x$ terms: $2(x^2 + 6x) + 7 = 2[(x+3)^2 - 9] + 7 = 2(x+3)^2 - 18 + 7 = 2(x+3)^2 - 11$.",
+          "skillCode": "advanced_math",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "multiple_choice",
+          "questionText": "A solid is made of a right circular cylinder with radius 3 and height 10, with a hemisphere of radius 3 attached to one circular base. What is the volume of the solid?",
+          "optionA": "$90\\pi$",
+          "optionB": "$126\\pi$",
+          "optionC": "$144\\pi$",
+          "optionD": "$108\\pi$",
+          "correctAnswer": "d",
+          "explanation": "Cylinder: $\\pi(3^2)(10) = 90\\pi$. Hemisphere: $\\frac{2}{3}\\pi(3^3) = 18\\pi$. Total $= 108\\pi$.",
+          "skillCode": "geometry_trigonometry",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "student_produced_response",
+          "questionText": "A pipe fills a tank at a constant rate of 12 liters per minute. The tank holds 4.5 cubic meters when full, and 1 cubic meter equals 1,000 liters. How many hours does it take to fill the empty tank? (Give the answer as a decimal.)",
+          "correctAnswerText": "6.25",
+          "explanation": "Volume $= 4.5 \\times 1000 = 4500$ liters. Time $= 4500 / 12 = 375$ minutes $= 375/60 = 6.25$ hours.",
+          "skillCode": "problem_solving_data_analysis",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "student_produced_response",
+          "questionText": "When $p(x) = x^3 + 3x^2 - x + 5$ is divided by $x + 2$, what is the remainder?",
+          "correctAnswerText": "11",
+          "explanation": "By the remainder theorem the remainder is $p(-2) = -8 + 12 + 2 + 5 = 11$.",
+          "skillCode": "advanced_math",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "student_produced_response",
+          "questionText": "In right triangle $ABC$, angle $C$ is the right angle, $AB = 50$, and $\\sin A = \\frac{7}{25}$. What is the length of $AC$?",
+          "correctAnswerText": "48",
+          "explanation": "$\\sin A = \\frac{BC}{AB}$, so $BC = 50 \\cdot \\frac{7}{25} = 14$. Then $AC = \\sqrt{50^2 - 14^2} = \\sqrt{2304} = 48$.",
+          "skillCode": "geometry_trigonometry",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": null,
+          "questionType": "student_produced_response",
+          "questionText": "In the system below, $p$ and $q$ are constants.\n$px + 4y = 16$\n$3x + 2y = q$\nThe system has infinitely many solutions and $p = 6$. What is the value of $q$?",
+          "correctAnswerText": "8",
+          "explanation": "With $p = 6$ the first equation is $6x + 4y = 16$. Doubling the second gives $6x + 4y = 2q$. The equations must be identical, so $2q = 16$ and $q = 8$.",
+          "skillCode": "algebra",
+          "difficulty": "hard"
+        }
+      ]
+    },
+    {
+      "title": "English: Hard Module 2",
+      "subject": "english",
+      "description": "Hard reading and writing module on astronomy, anthropology, law and ethics, and poetry.",
+      "difficulty": "hard",
+      "status": "published",
+      "isLiveExam": false,
+      "passages": [
+        {
+          "title": "",
+          "passageText": "Astronomers studying the faint halo of a distant galaxy found its stars to be surprisingly sparse, spread so thinly that a spacecraft crossing the region would pass tens of light-years between neighbors. Yet this diffuse envelope may hold most of the galaxy’s mass, a conclusion drawn not from what telescopes can see but from the way the visible stars orbit the center faster than their own gravity could account for."
+        },
+        {
+          "title": "",
+          "passageText": "The anthropologist’s account of the harvest festival is notable for its restraint. Rather than imposing a theory on the villagers’ rituals, she records their own explanations, even when these contradict one another, and resists the temptation to reconcile them. Critics have called the method unsatisfying, but admirers argue that her refusal to tidy the evidence is precisely what makes the ethnography trustworthy."
+        },
+        {
+          "title": "",
+          "passageText": "Legal scholars have long debated whether a statute’s meaning is fixed at the moment of its passage or evolves alongside the society it governs. Proponents of the former view argue that judges who stretch old language to cover new circumstances usurp the legislature’s role; their opponents counter that rigid readings can produce results the drafters themselves would have found absurd."
+        },
+        {
+          "title": "",
+          "passageText": "In the second stanza of the poem, the speaker describes a field after harvest as “gleaned to the bone,” a phrase typical of the poet’s austere diction. Nothing in the stanza is ornamental: each noun is concrete, each verb blunt, and the single metaphor, which compares stubble to cropped hair, is offered so quickly that readers may pass over it before registering how unsettling it is."
+        },
+        {
+          "title": "",
+          "passageText": "Because a comet’s tail always points away from the Sun, observers sometimes assume the tail trails behind the comet along its path. This is a misconception. As the comet recedes from the Sun, the tail actually leads the nucleus, pushed by the solar wind that streams outward regardless of the comet’s direction. The tail is thus less a wake than a banner flown in the Sun’s wind."
+        },
+        {
+          "title": "",
+          "passageText": "Archaeologists excavating the coastal mound were at first puzzled by the near absence of fish bones among the shell fragments, since the settlement’s position suggested a fishing economy. Analysis of residues on pottery later indicated that fish had been boiled until the bones dissolved, a practice that left the deposit silent about the very food that had mattered most to its makers."
+        },
+        {
+          "title": "",
+          "passageText": "The tribunal’s ruling was widely described as measured, a word its supporters intended as praise. The judges declined to announce a sweeping principle; instead they resolved the dispute narrowly, noting that the facts before them did not require more. Critics read this caution as evasion, but the opinion itself makes clear that the panel considered broader pronouncements premature rather than unwelcome."
+        },
+        {
+          "title": "",
+          "passageText": "Astronomers measuring the brightness of a distant star noticed that it dimmed by about one percent every 3.2 days, always for roughly two hours. A single planet crossing the star’s face would produce just such a regular, brief dimming. Stellar flares and starspots can also alter a star’s brightness, but these tend to vary irregularly in depth and timing. Because the dimming recurred with nearly identical depth and duration each time, the team concluded that ______"
+        },
+        {
+          "title": "",
+          "passageText": "Researchers comparing two neighboring villages found that residents of one built tall granaries on stilts while those of the other stored grain in underground pits. Both villages grew the same crops in similar soil. The stilted granaries stand on a floodplain that is inundated each spring, whereas the pit villagers live on a ridge where the ground drains well. These observations suggest that the difference in storage methods ______"
+        },
+        {
+          "title": "",
+          "passageText": "Philosopher Ines Calderón argues that a promise made under pressure binds the promiser or not depending not on how strong the pressure was but on whether it was illegitimate. A thief’s demand, she claims, creates no obligation to honor a promise to hand over money, whereas a landlord’s insistence that overdue rent be paid does create an obligation."
+        },
+        {
+          "title": "",
+          "passageText": "Critic Dalia Mercer contends that in the poet’s final volume, nature no longer comforts the speaker but instead stands indifferent to human loss. In the earlier volumes, she notes, the sea reliably returned what it had taken: boats, driftwood, even letters in bottles."
+        },
+        {
+          "title": "",
+          "passageText": "Ethicists reviewing a clinical trial noted that participants were told only that the study concerned sleep habits, not that researchers were also measuring how a placebo affected pain tolerance. The review board approved this partial disclosure because full disclosure would likely have changed participants’ responses, defeating the study’s purpose, and because the risk of harm was minimal. Had the procedure carried substantial risk, however, the board indicated that it would have required ______"
+        },
+        {
+          "title": "",
+          "passageText": "Early telescopes could resolve only the brightest features of Saturn’s rings, which led seventeenth-century astronomers to describe them as a single solid disc. ______ improved lenses in the following centuries revealed dark gaps and then thousands of narrow ringlets, showing that the structure is far more intricate than first believed."
+        },
+        {
+          "title": "",
+          "passageText": "The anthropologist had expected the fishing community to honor the person with the largest catch, since the community depends so heavily on the sea. ______ the elders praised the fisher who shared most generously, regardless of the size of his haul, and they spoke of the biggest catches with mild suspicion."
+        },
+        {
+          "title": "",
+          "passageText": "The court held that the city’s ordinance was too vague to enforce, since residents could not tell which conduct it actually forbade. ______ the council has begun drafting a replacement that lists each prohibited act explicitly and sets out the penalty for every one."
+        },
+        {
+          "title": "",
+          "passageText": "The poem’s opening lines seem to celebrate a quiet domestic evening, with images of lamplight, warm bread, and a table set for two. ______ the closing couplet turns the same images toward loss: the lamp burns low, the bread goes uneaten, and the second chair stands empty."
+        },
+        {
+          "title": "",
+          "passageText": "Galileo’s notebooks from January 1610 record his nightly sketches of Jupiter and the small points of light beside it. Plotting the positions of the four points across several nights, ______"
+        },
+        {
+          "title": "",
+          "passageText": "The collection of oral histories, recorded by anthropologists in dozens of highland villages over four decades, ______ stored in a university archive, where scholars can request access to the transcripts but not to the original tapes, which are too fragile to handle."
+        },
+        {
+          "title": "",
+          "passageText": "The senator’s staff and the committee’s lawyers disagreed for weeks over the wording of the bill. After the staff drafted a revision that spelled out the exceptions, ______"
+        },
+        {
+          "title": "",
+          "passageText": "Lunar scientists have identified three features that make the Moon’s south pole an attractive site for a permanent base ______ craters in permanent shadow that may hold water ice, ridges nearby that receive nearly constant sunlight, and a stable line of sight for communication with Earth."
+        },
+        {
+          "title": "",
+          "passageText": "By the time the committee published its report in 2019, the archaeologists ______ the site for eleven seasons, uncovering walls, hearths, and a cache of carved bone tools that suggested the settlement was far older than anyone had assumed."
+        },
+        {
+          "title": "",
+          "passageText": "Three justices dissented from the ruling, but the ______ reasoning differed sharply from one another’s: one objected to the court’s jurisdiction, another to its reading of the statute, and the third to the remedy the majority ordered."
+        },
+        {
+          "title": "",
+          "passageText": "Hydrologists who have monitored the river for thirty years report that it narrows during droughts, floods after heavy storms, and ______ in every decade of the study, a pattern they attribute to upstream farming."
+        },
+        {
+          "title": "",
+          "passageText": "In “Salt Ledger,” the speaker inventories the objects left in a drowned village: a kettle, a school bell, a single boot. The inventory is delivered in a flat, bookkeeping tone that withholds the speaker’s grief. Only the final line, which asks who will be left to count the inventory itself, lets feeling break through."
+        },
+        {
+          "title": "",
+          "passageText": "For decades, astronomers assumed that the rings of Saturn were as old as the planet itself. Recent measurements of how much dust has gathered on the ring particles, however, suggest that the rings may be only a few hundred million years old, young enough that dinosaurs may have walked beneath a ringless Saturn. Researchers caution that the rings may look clean for reasons other than age, and the question remains open."
+        },
+        {
+          "title": "",
+          "passageText": "Many early ethnographers treated gift exchange as a primitive form of trade. Yet in the villages she studied, Lena Okafor found that gifts were never haggled over and were deliberately returned late, since an immediate repayment would have ended the relationship. Gift exchange, she argues, is therefore better understood as a means of keeping people bound to one another than as a transaction."
+        },
+        {
+          "title": "",
+          "passageText": "Under the proportionality principle, which many constitutional courts apply, a law that limits a right is permissible only if it pursues a legitimate aim, is suited to achieving that aim, and goes no further than necessary. A ban on all street protest to prevent traffic jams, for instance, would likely fail the last test, since regulating the time and place of protests would ease congestion while leaving most of the right intact."
+        }
+      ],
+      "questions": [
+        {
+          "passageIndex": 0,
+          "questionType": "multiple_choice",
+          "questionText": "As used in the text, “diffuse” most nearly means",
+          "optionA": "hard to understand",
+          "optionB": "thinly spread out",
+          "optionC": "wordy and repetitive",
+          "optionD": "unusually bright",
+          "correctAnswer": "b",
+          "explanation": "The halo is described as thin and widely scattered, so “diffuse” means thinly spread out.",
+          "skillCode": "vocab_in_context",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 1,
+          "questionType": "multiple_choice",
+          "questionText": "As used in the text, “reconcile” most nearly means",
+          "optionA": "make friendly again",
+          "optionB": "bring into agreement",
+          "optionC": "accept reluctantly",
+          "optionD": "record in order",
+          "correctAnswer": "b",
+          "explanation": "She does not try to make contradictory explanations fit together, so “reconcile” means bring into agreement.",
+          "skillCode": "vocab_in_context",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": 2,
+          "questionType": "multiple_choice",
+          "questionText": "As used in the text, “usurp” most nearly means",
+          "optionA": "gradually weaken",
+          "optionB": "improperly take over",
+          "optionC": "openly criticize",
+          "optionD": "carefully imitate",
+          "correctAnswer": "b",
+          "explanation": "Judges are accused of taking over a role that belongs to the legislature, so “usurp” means improperly take over.",
+          "skillCode": "vocab_in_context",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": 3,
+          "questionType": "multiple_choice",
+          "questionText": "As used in the text, “austere” most nearly means",
+          "optionA": "overly elaborate",
+          "optionB": "severely plain",
+          "optionC": "old-fashioned",
+          "optionD": "pleasantly musical",
+          "correctAnswer": "b",
+          "explanation": "The text says nothing is ornamental and words are blunt, so “auster” means severely plain.",
+          "skillCode": "vocab_in_context",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": 4,
+          "questionType": "multiple_choice",
+          "questionText": "As used in the text, “flown” most nearly means",
+          "optionA": "piloted",
+          "optionB": "displayed",
+          "optionC": "escaped",
+          "optionD": "traveled swiftly",
+          "correctAnswer": "b",
+          "explanation": "A banner that is flown is displayed in the wind, so “displayed” fits.",
+          "skillCode": "vocab_in_context",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 5,
+          "questionType": "multiple_choice",
+          "questionText": "As used in the text, “silent” most nearly means",
+          "optionA": "free of noise",
+          "optionB": "unwilling to cooperate",
+          "optionC": "peacefully abandoned",
+          "optionD": "lacking evidence",
+          "correctAnswer": "d",
+          "explanation": "The deposit gave no physical evidence of fish, so “silent” means lacking evidence.",
+          "skillCode": "vocab_in_context",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 6,
+          "questionType": "multiple_choice",
+          "questionText": "As used in the text, “measured” most nearly means",
+          "optionA": "carefully restrained",
+          "optionB": "precisely calculated",
+          "optionC": "unusually slow",
+          "optionD": "of average quality",
+          "correctAnswer": "a",
+          "explanation": "The ruling is praised for caution and narrowness, so “measured” means carefully restrained.",
+          "skillCode": "vocab_in_context",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 7,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice most logically completes the text?",
+          "optionA": "the star must be dimmer than other stars of its type.",
+          "optionB": "flares and starspots can never change a star’s brightness.",
+          "optionC": "an orbiting planet is a more likely cause of the dimming than flares or starspots.",
+          "optionD": "a planet can be detected only if the dimming exceeds one percent.",
+          "correctAnswer": "c",
+          "explanation": "Regular, identical dips fit a transiting planet better than irregular flares or spots.",
+          "skillCode": "inference",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": 8,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice most logically completes the text?",
+          "optionA": "reflects local conditions rather than a difference in what the villages grow.",
+          "optionB": "results from disagreement over which crops to plant.",
+          "optionC": "shows that pits are a more advanced technology than stilts.",
+          "optionD": "proves that flooding is the only concern of either village.",
+          "correctAnswer": "a",
+          "explanation": "Same crops, different terrain and drainage: the methods track local conditions.",
+          "skillCode": "inference",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": 9,
+          "questionType": "multiple_choice",
+          "questionText": "Which situation, if described accurately, would best illustrate Calderón’s distinction?",
+          "optionA": "A tenant who promises to pay overdue rent under threat of eviction is released from the promise, but a shopkeeper who promises money to a thief is bound by it.",
+          "optionB": "A shopkeeper who promises money to a thief with a knife is released from the promise, but a tenant who promises to pay overdue rent under threat of eviction is bound by it.",
+          "optionC": "Both a shopkeeper pressed by a thief and a tenant pressed by a landlord are bound, because each freely chose to speak.",
+          "optionD": "Both a shopkeeper pressed by a thief and a tenant pressed by a landlord are released, because each felt strong pressure.",
+          "correctAnswer": "b",
+          "explanation": "Only the illegitimate pressure (the thief) cancels the promise; the landlord’s legitimate demand does not.",
+          "skillCode": "command_of_evidence",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": 10,
+          "questionType": "multiple_choice",
+          "questionText": "Which quotation from the poet’s final volume would most directly support Mercer’s claim?",
+          "optionA": "“The harbor lights wink like old friends at the pier.”",
+          "optionB": "“The tide returns each evening bearing what it borrowed.”",
+          "optionC": "“Morning rinses the shore of all yesterday’s grief.”",
+          "optionD": "“The sea keeps what it takes and offers no reason.”",
+          "correctAnswer": "d",
+          "explanation": "Only the first quotation shows nature keeping losses without comfort or reason.",
+          "skillCode": "command_of_evidence",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": 11,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice most logically completes the text?",
+          "optionA": "complete disclosure to participants even if that compromised the study’s design.",
+          "optionB": "participants to be paid more for taking part.",
+          "optionC": "the study to concentrate only on sleep habits.",
+          "optionD": "no change, since disclosure was already adequate.",
+          "correctAnswer": "a",
+          "explanation": "The approval depended on minimal risk; with substantial risk, full disclosure would override design concerns.",
+          "skillCode": "inference",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": 12,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice completes the text with the most logical transition?",
+          "optionA": "However,",
+          "optionB": "Similarly,",
+          "optionC": "For example,",
+          "optionD": "Therefore,",
+          "correctAnswer": "a",
+          "explanation": "Later findings contradict the early view, so a contrast transition fits.",
+          "skillCode": "transitions",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 13,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice completes the text with the most logical transition?",
+          "optionA": "Likewise,",
+          "optionB": "Instead,",
+          "optionC": "Consequently,",
+          "optionD": "Thus,",
+          "correctAnswer": "b",
+          "explanation": "The elders did the opposite of what was expected, so “Instead” fits.",
+          "skillCode": "transitions",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 14,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice completes the text with the most logical transition?",
+          "optionA": "Accordingly,",
+          "optionB": "Nevertheless,",
+          "optionC": "For instance,",
+          "optionD": "In contrast,",
+          "correctAnswer": "a",
+          "explanation": "The council drafts a new law because of the ruling, a result relationship.",
+          "skillCode": "transitions",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 15,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice completes the text with the most logical transition?",
+          "optionA": "Moreover,",
+          "optionB": "Specifically,",
+          "optionC": "Yet,",
+          "optionD": "Similarly,",
+          "correctAnswer": "c",
+          "explanation": "The ending reverses the mood of the opening, so a contrast word fits.",
+          "skillCode": "transitions",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": 16,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "optionA": "the conclusion that they were moons orbiting the planet became unavoidable.",
+          "optionB": "it was evident that they were moons orbiting the planet.",
+          "optionC": "Galileo concluded that they were moons orbiting the planet.",
+          "optionD": "their motion convinced him that they were moons orbiting the planet.",
+          "correctAnswer": "c",
+          "explanation": "The opening modifier needs Galileo, the one plotting, as the subject; the other choices dangle it.",
+          "skillCode": "grammar",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": 17,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "optionA": "are",
+          "optionB": "have been",
+          "optionC": "were",
+          "optionD": "is",
+          "correctAnswer": "d",
+          "explanation": "The subject is the singular “collection,” not “histories” or “villages,” so the verb is “is.”",
+          "skillCode": "standard_english_conventions",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": 18,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "optionA": "the lawyers approved the revision without further changes.",
+          "optionB": "they approved it without further changes.",
+          "optionC": "it was approved by them without further changes.",
+          "optionD": "approval came from them without further changes.",
+          "correctAnswer": "a",
+          "explanation": "“They” could refer to the staff or the lawyers; naming the lawyers removes the ambiguity.",
+          "skillCode": "grammar",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": 19,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "optionA": ":",
+          "optionB": ";",
+          "optionC": ",",
+          "optionD": " that are",
+          "correctAnswer": "a",
+          "explanation": "A colon follows a complete clause to introduce a list that explains it.",
+          "skillCode": "standard_english_conventions",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 20,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "optionA": "have excavated",
+          "optionB": "would excavate",
+          "optionC": "had excavated",
+          "optionD": "excavate",
+          "correctAnswer": "c",
+          "explanation": "The excavation was completed before a past event (the report), so the past perfect is needed.",
+          "skillCode": "grammar",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 21,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "optionA": "dissenter’s",
+          "optionB": "dissenters",
+          "optionC": "dissenters’",
+          "optionD": "dissenters’s",
+          "correctAnswer": "c",
+          "explanation": "The reasoning belongs to several dissenters, so the plural possessive “dissenters’” is needed.",
+          "skillCode": "standard_english_conventions",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": 22,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "optionA": "is carrying more sediment",
+          "optionB": "a greater amount of sediment",
+          "optionC": "more sediment is carried",
+          "optionD": "carries more sediment",
+          "correctAnswer": "d",
+          "explanation": "The list needs parallel verbs: narrows, floods, carries.",
+          "skillCode": "standard_english_conventions",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": 23,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice best describes the function of the final line in the poem?",
+          "optionA": "It summarizes the objects named earlier in the poem.",
+          "optionB": "It introduces a new setting unrelated to the village.",
+          "optionC": "It reveals that the speaker’s inventory is inaccurate.",
+          "optionD": "It shifts from detached listing to an expression of emotion that the earlier tone had held back.",
+          "correctAnswer": "d",
+          "explanation": "The passage says the flat tone hides grief until the last line lets feeling through.",
+          "skillCode": "craft_and_structure",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": 24,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice best states the main idea of the text?",
+          "optionA": "Saturn’s rings are definitely younger than the dinosaurs.",
+          "optionB": "Astronomers have always agreed that the rings are as old as Saturn.",
+          "optionC": "Dust on ring particles is the only way to estimate a ring’s age.",
+          "optionD": "New measurements hint that Saturn’s rings may be much younger than long assumed, though the matter is unsettled.",
+          "correctAnswer": "d",
+          "explanation": "The text gives a new, younger estimate but ends by noting the question remains open.",
+          "skillCode": "information_and_ideas",
+          "difficulty": "medium"
+        },
+        {
+          "passageIndex": 25,
+          "questionType": "multiple_choice",
+          "questionText": "Which choice best describes the overall structure of the text?",
+          "optionA": "It states a hypothesis, tests it with an experiment, and rejects it.",
+          "optionB": "It describes a ritual, then lists several rival explanations without choosing one.",
+          "optionC": "It presents an earlier view, offers contrary fieldwork evidence, and states a researcher’s resulting interpretation.",
+          "optionD": "It traces the history of trade from ancient to modern times.",
+          "correctAnswer": "c",
+          "explanation": "The text moves from the early view to Okafor’s observations to her conclusion.",
+          "skillCode": "craft_and_structure",
+          "difficulty": "hard"
+        },
+        {
+          "passageIndex": 26,
+          "questionType": "multiple_choice",
+          "questionText": "According to the text, why would a total ban on street protest likely fail the proportionality principle?",
+          "optionA": "Preventing traffic jams is not a legitimate aim for any law.",
+          "optionB": "A ban would not reduce congestion in any way.",
+          "optionC": "Less restrictive measures could address traffic congestion without removing the right almost entirely.",
+          "optionD": "Courts apply the principle only to laws about protest.",
+          "correctAnswer": "c",
+          "explanation": "The text says time-and-place rules would solve the problem while keeping most of the right, so a ban goes further than necessary.",
+          "skillCode": "information_and_ideas",
+          "difficulty": "hard"
+        }
+      ]
+    }
+  ]
+}

@@ -6,8 +6,8 @@ import { PoweredBy } from '@/shared/ui/PoweredBy';
 /** A small centred card for the pages that have no session (opening SAT, signed out). */
 export function AuthCard({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <main className="min-h-screen bg-paper flex flex-col items-center justify-center px-4">
-      <div className="w-full max-w-md rounded-2xl border border-ink/10 bg-white p-7 flex flex-col gap-4 shadow-sm">
+    <main className="min-h-screen flex flex-col items-center justify-center px-4">
+      <div className="w-full max-w-md rounded-2xl border border-ink/10 bg-card p-7 flex flex-col gap-4 shadow-sm">
         <h1 className="m-0 font-display text-2xl font-bold tracking-[-0.03em] text-ink">{title}</h1>
         {children}
       </div>

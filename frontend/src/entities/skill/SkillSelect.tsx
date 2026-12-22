@@ -39,7 +39,7 @@ export function CompetencySelect({
       value={value ?? ''}
       disabled={disabled || isLoading}
       onChange={(e) => onChange(e.target.value || null)}
-      className={classes('w-full h-10 px-3 border border-border rounded-[10px] bg-white text-ink text-sm outline-none', className)}
+      className={classes('w-full h-10 px-3 border border-border rounded-[10px] bg-card text-ink text-sm outline-none', className)}
     >
       <option value="">{isLoading ? 'Loading topics…' : '— Untagged'}</option>
       {domains.map((domain) => (

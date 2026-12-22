@@ -62,7 +62,7 @@ function ToastItem({ toast }: { toast: Toast }) {
       <button
         onClick={() => dismiss(toast.id)}
         aria-label="Dismiss"
-        className="bg-white/[.12] text-white w-7 h-7 rounded-full cursor-pointer text-base leading-none shrink-0"
+        className="bg-card/[.12] text-white w-7 h-7 rounded-full cursor-pointer text-base leading-none shrink-0"
       >×</button>
     </div>
   );

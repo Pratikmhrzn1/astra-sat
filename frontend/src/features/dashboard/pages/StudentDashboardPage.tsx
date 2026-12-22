@@ -61,8 +61,8 @@ export default function LearnerHome() {
     const isMathExam = e.subject === 'math';
     const score = renderAssessmentScore(e.scaledScore, e.score, e.totalQuestions);
     const color = scoreHue(e.scaledScore, SEGMENT_MAX);
-    const iconBg = isMock ? 'rgba(226,86,43,0.10)' : isMathExam ? 'rgba(37,99,168,0.10)' : 'rgba(46,125,90,0.10)';
-    const iconColor = isMock ? '#E2562B' : isMathExam ? '#2563A8' : '#2E7D5A';
+    const iconBg = isMock ? 'rgba(59,74,148,0.10)' : isMathExam ? 'rgba(37,99,168,0.10)' : 'rgba(46,125,90,0.10)';
+    const iconColor = isMock ? '#3b4a94' : isMathExam ? '#2563A8' : '#2E7D5A';
     const iconChar = isMock ? 'M' : isMathExam ? '∑' : 'A';
     return { e, score, color, iconBg, iconColor, iconChar };
   });
@@ -94,7 +94,7 @@ export default function LearnerHome() {
           </h1>
           <button
             onClick={() => navigate('/student/mock-test')}
-            className="h-10 sm:h-[46px] px-[18px] bg-accent-text text-white rounded-full text-[13.5px] sm:text-[14.5px] font-semibold cursor-pointer shadow-[0_2px_10px_rgba(226,86,43,0.26)] shrink-0"
+            className="h-10 sm:h-[46px] px-[18px] bg-accent-text text-white rounded-full text-[13.5px] sm:text-[14.5px] font-semibold cursor-pointer shadow-[0_2px_10px_rgba(59,74,148,0.26)] shrink-0"
           >
             <span className="sm:hidden">Full mock test</span>
             <span className="hidden sm:inline">Start full mock test</span>
@@ -104,7 +104,7 @@ export default function LearnerHome() {
 
       {/* Hero — estimated score */}
       <div className="bg-ink rounded-3xl px-5 py-6 sm:px-9 sm:py-8 mb-4 relative overflow-hidden block sm:grid sm:grid-cols-[auto_1px_1fr_auto] gap-9 items-center">
-        <div className="absolute -right-20 -top-20 w-[260px] h-[260px] rounded-full bg-[radial-gradient(circle,rgba(226,86,43,0.16),transparent_70%)]" />
+        <div className="absolute -right-20 -top-20 w-[260px] h-[260px] rounded-full bg-[radial-gradient(circle,rgba(59,74,148,0.16),transparent_70%)]" />
 
         {/* Score */}
         <div className="relative mb-5 sm:mb-0">
@@ -146,7 +146,7 @@ export default function LearnerHome() {
         </div>
 
         {/* Divider — desktop only */}
-        <div className="hidden sm:block w-px h-[120px] bg-white/[.12]" />
+        <div className="hidden sm:block w-px h-[120px] bg-card/[.12]" />
 
         {/* Section bars */}
         <div className="flex flex-col gap-4 relative mb-5 sm:mb-0">
@@ -159,7 +159,7 @@ export default function LearnerHome() {
                 <span className="text-[13px] font-semibold text-white/70">{label}</span>
                 <span className="font-display font-semibold text-[22px] text-white">{value ?? NO_RESULT}</span>
               </div>
-              <div className="h-[5px] bg-white/10 rounded-full">
+              <div className="h-[5px] bg-card/10 rounded-full">
                 {/* width is data-driven, so it stays inline */}
                 <div className={classes('h-[5px] rounded-full', bar)} style={{ width: `${((value ?? 0) / SEGMENT_MAX) * 100}%` }} />
               </div>
@@ -169,8 +169,8 @@ export default function LearnerHome() {
 
         {/* Practice buttons */}
         <div className="relative flex flex-row sm:flex-col gap-2.5">
-          {btn('Practice Math', 'bg-white/10 text-white border border-white/[.16]', () => navigate('/student/exams'))}
-          {btn('Practice R&W', 'bg-white/10 text-white border border-white/[.16]', () => navigate('/student/exams'))}
+          {btn('Practice Math', 'bg-card/10 text-white border border-white/[.16]', () => navigate('/student/exams'))}
+          {btn('Practice R&W', 'bg-card/10 text-white border border-white/[.16]', () => navigate('/student/exams'))}
         </div>
       </div>
 
@@ -180,7 +180,7 @@ export default function LearnerHome() {
           { value: completedExams.length || 0, suffix: '', label: 'Tests completed', color: 'text-accent-text' },
           { value: accuracy, suffix: '%', label: 'Avg accuracy', color: 'text-green-sat' },
         ].map(({ value, suffix, label, color }) => (
-          <div key={label} className="bg-white border border-border rounded-[14px] px-3.5 py-4 sm:px-6 sm:py-[22px] shadow-stat">
+          <div key={label} className="bg-card border border-border rounded-[14px] px-3.5 py-4 sm:px-6 sm:py-[22px] shadow-stat">
             <div className={classes('font-display font-semibold text-[34px] sm:text-[46px] leading-none', color)}>{value}{suffix}</div>
             <div className="text-[10px] sm:text-[11px] font-bold tracking-[0.08em] uppercase text-muted mt-1.5">{label}</div>
           </div>
@@ -196,7 +196,7 @@ export default function LearnerHome() {
             <span onClick={() => navigate('/student/results')} className="text-[13px] text-accent-text font-semibold cursor-pointer">View all →</span>
           </div>
           {recentTests.length === 0 ? (
-            <div className="bg-white border border-border rounded-[14px] px-6 py-8 text-center text-muted text-sm">
+            <div className="bg-card border border-border rounded-[14px] px-6 py-8 text-center text-muted text-sm">
               No completed tests yet. Start practicing!
             </div>
           ) : (

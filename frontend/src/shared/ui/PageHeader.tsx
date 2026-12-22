@@ -27,7 +27,7 @@ export function ScreenMasthead({
 /** Pill tab / filter: solid ink when selected. */
 export const pillStyle = (active: boolean, className?: string): string => classes(
   'px-[18px] py-2 rounded-full text-[13.5px] font-semibold cursor-pointer border',
-  active ? 'border-ink bg-ink text-white' : 'border-field bg-white text-ink',
+  active ? 'border-ink bg-ink text-white' : 'border-field bg-card text-ink',
   className,
 );
 

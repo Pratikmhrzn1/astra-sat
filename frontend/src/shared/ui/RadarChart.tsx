@@ -101,12 +101,12 @@ export function RadarGraph({
     <div className="relative w-full">
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full block" role="img" aria-label={described}>
         {RINGS.map((fraction) => (
-          <polygon key={fraction} points={ring(fraction)} fill="none" stroke="#EEEBE5" strokeWidth={1} />
+          <polygon key={fraction} points={ring(fraction)} fill="none" stroke="#eee3cd" strokeWidth={1} />
         ))}
 
         {axes.map((axis, i) => {
           const [x, y] = pointAt(i, 1);
-          return <line key={axis.code} x1={cx} y1={cy} x2={x} y2={y} stroke="#EEEBE5" strokeWidth={1} />;
+          return <line key={axis.code} x1={cx} y1={cy} x2={x} y2={y} stroke="#eee3cd" strokeWidth={1} />;
         })}
 
         {shape && (
@@ -138,7 +138,7 @@ export function RadarGraph({
               cy={y}
               r={reported ? 4 : 3.5}
               fill={reported ? color : '#FFFFFF'}
-              stroke={reported ? '#FFFFFF' : '#C8C4BC'}
+              stroke={reported ? '#FFFFFF' : '#bfb094'}
               strokeWidth={reported ? 2 : 1.5}
               className="motion-reduce:transition-none"
               style={{

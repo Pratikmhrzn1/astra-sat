@@ -22,7 +22,7 @@ export const Field = React.forwardRef<HTMLInputElement, InputProps>(
           id={inputId}
           {...props}
           className={classes(
-            'w-full h-11 px-3.5 border rounded-xl text-[15px] bg-white text-ink placeholder-ink/30 outline-none transition-[border-color,box-shadow] duration-150 focus:ring-4 focus:ring-ember/15',
+            'w-full h-11 px-3.5 border rounded-xl text-[15px] bg-card text-ink placeholder-ink/30 outline-none transition-[border-color,box-shadow] duration-150 focus:ring-4 focus:ring-ember/15',
             error ? 'border-red-400 focus:ring-red-300' : 'border-border focus:border-ember',
             className
           )}
@@ -55,7 +55,7 @@ export const TextField = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
           id={inputId}
           {...props}
           className={classes(
-            'w-full px-3.5 py-3 border rounded-xl text-[15px] bg-white text-ink placeholder-ink/30 outline-none transition-[border-color,box-shadow] duration-150 focus:ring-4 focus:ring-ember/15 resize-vertical min-h-[80px]',
+            'w-full px-3.5 py-3 border rounded-xl text-[15px] bg-card text-ink placeholder-ink/30 outline-none transition-[border-color,box-shadow] duration-150 focus:ring-4 focus:ring-ember/15 resize-vertical min-h-[80px]',
             error ? 'border-red-400' : 'border-border focus:border-ember',
             className
           )}
@@ -89,7 +89,7 @@ export const Chooser = React.forwardRef<HTMLSelectElement, SelectProps>(
           id={inputId}
           {...props}
           className={classes(
-            'w-full h-11 px-3.5 border rounded-xl text-[15px] bg-white text-ink outline-none transition-[border-color,box-shadow] duration-150 focus:ring-4 focus:ring-ember/15 cursor-pointer',
+            'w-full h-11 px-3.5 border rounded-xl text-[15px] bg-card text-ink outline-none transition-[border-color,box-shadow] duration-150 focus:ring-4 focus:ring-ember/15 cursor-pointer',
             error ? 'border-red-400' : 'border-border focus:border-ember',
             className
           )}

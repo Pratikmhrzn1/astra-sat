@@ -21,13 +21,13 @@ export function PlayerFooter({
   const first = index === 0;
 
   return (
-    <div className="h-16 sm:h-[70px] shrink-0 bg-white border-t border-border flex items-center justify-between px-3 sm:px-6 gap-2">
+    <div className="h-16 sm:h-[70px] shrink-0 bg-card border-t border-border flex items-center justify-between px-3 sm:px-6 gap-2">
       <button
         onClick={onToggleNav}
         aria-expanded={navOpen}
         className={classes(
           'flex items-center gap-1.5 border border-field rounded-[10px] px-2.5 sm:px-4 text-xs sm:text-[13.5px] font-semibold cursor-pointer text-ink whitespace-nowrap h-10 sm:h-[42px] shrink-0',
-          navOpen ? 'bg-sunken' : 'bg-white',
+          navOpen ? 'bg-sunken' : 'bg-card',
         )}
       >
         <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -42,7 +42,7 @@ export function PlayerFooter({
         <button
           onClick={onBack}
           disabled={first}
-          className={classes(pill, 'border border-field', first ? 'bg-[#EDEAE4] text-[#B0ACA4] cursor-default' : 'bg-white text-ink cursor-pointer')}
+          className={classes(pill, 'border border-field', first ? 'bg-[#EDEAE4] text-[#B0ACA4] cursor-default' : 'bg-card text-ink cursor-pointer')}
         >
           <span className="sm:hidden">←</span>
           <span className="hidden sm:inline">← Back</span>
@@ -50,7 +50,7 @@ export function PlayerFooter({
         {action.kind === 'next' ? (
           <button
             onClick={action.onClick}
-            className={classes(pill, 'cursor-pointer', action.answered ? 'bg-accent-text text-white' : 'border border-field bg-white text-stone')}
+            className={classes(pill, 'cursor-pointer', action.answered ? 'bg-accent-text text-white' : 'border border-field bg-card text-stone')}
           >{action.answered ? 'Next →' : 'Skip →'}</button>
         ) : (
           <button

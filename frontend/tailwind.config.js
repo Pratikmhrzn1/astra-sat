@@ -22,33 +22,33 @@ export default {
     extend: {
       colors: {
         /* --- Ink & surfaces ----------------------------------------- */
-        ink: '#0B0B0E',
-        paper: '#FAF9F6',
-        card: '#FFFFFF',
+        ink: '#2a2433',
+        paper: '#faf4e8',
+        card: '#fffdf8',
         /* Recessed ground: segmented controls, table heads, empty wells. */
-        sunken: '#F2F0EC',
-        'sunken-2': '#F0EDE7',
+        sunken: '#f3ead8',
+        'sunken-2': '#efe4cd',
         /* Text greys as solid-alpha ink, so they sit right on any surface.
          * muted (.58) is the secondary line; subtle (.64) body copy on cards;
          * body (.7) labels. .65 in the old inline styles folds into subtle. */
-        muted: 'rgba(11,11,14,0.58)',
-        subtle: 'rgba(11,11,14,0.64)',
-        body: 'rgba(11,11,14,0.7)',
-        stone: '#6F6B64',
+        muted: 'rgba(42,36,51,0.58)',
+        subtle: 'rgba(42,36,51,0.64)',
+        body: 'rgba(42,36,51,0.7)',
+        stone: '#6f6478',
 
         /* --- Lines -------------------------------------------------- */
-        border: '#E7E4DE',
-        'border-soft': '#EEEBE5',
-        'border-strong': '#D8D4CC',
+        border: '#e6dac3',
+        'border-soft': '#eee3cd',
+        'border-strong': '#d6c8a9',
         /* Form-field edge: darker than a card border so inputs read as inputs. */
-        field: '#C8C4BC',
+        field: '#bfb094',
 
         /* --- Brand -------------------------------------------------- */
-        ember: '#E2562B',
-        'ember-dark': '#C94A22',
+        ember: '#3b4a94',
+        'ember-dark': '#2f3c7a',
         /* Accent as text or behind white text (4.9:1) — mirrors --accent-text. */
-        'accent-text': '#C4471F',
-        'accent-disabled': '#E89070',
+        'accent-text': '#3b4a94',
+        'accent-disabled': '#9aa3d0',
         gold: '#B8893E',
         'gold-dark': '#8A6020',
 
@@ -66,16 +66,16 @@ export default {
       },
       boxShadow: {
         /* Elevation scale, mirrored by --shadow-* in index.css. */
-        sm: '0 1px 2px rgba(11,11,14,0.04), 0 1px 3px rgba(11,11,14,0.04)',
-        md: '0 2px 6px rgba(11,11,14,0.04), 0 8px 24px rgba(11,11,14,0.06)',
-        lg: '0 4px 12px rgba(11,11,14,0.06), 0 24px 64px rgba(11,11,14,0.16)',
+        sm: '0 1px 2px rgba(42,36,51,0.04), 0 1px 3px rgba(42,36,51,0.04)',
+        md: '0 2px 6px rgba(42,36,51,0.04), 0 8px 24px rgba(42,36,51,0.06)',
+        lg: '0 4px 12px rgba(42,36,51,0.06), 0 24px 64px rgba(42,36,51,0.16)',
         /* Resting card, and the lift it gets under a pointer. */
-        card: '0 1px 3px rgba(11,11,14,0.04)',
-        'card-hover': '0 6px 20px rgba(11,11,14,0.09)',
-        stat: '0 1px 3px rgba(11,11,14,0.05)',
-        panel: '0 2px 12px rgba(11,11,14,0.06)',
+        card: '0 1px 3px rgba(42,36,51,0.04)',
+        'card-hover': '0 6px 20px rgba(42,36,51,0.09)',
+        stat: '0 1px 3px rgba(42,36,51,0.05)',
+        panel: '0 2px 12px rgba(42,36,51,0.06)',
         /* Primary (accent) buttons. */
-        accent: '0 2px 10px rgba(226,86,43,0.28)',
+        accent: '0 2px 10px rgba(59,74,148,0.28)',
         toast: '0 8px 32px rgba(0,0,0,0.22)',
         brand: 'inset 0 -1px 0 rgba(0,0,0,0.12)',
       },

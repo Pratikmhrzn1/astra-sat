@@ -34,4 +34,4 @@ export function PreferencesRow({ title, desc, control, stack }: { title: string;
 }
 
 export const settingsCaptionClass = 'block text-[13px] font-semibold text-subtle mb-[7px]';
-export const settingsFieldClass = 'h-[38px] px-3 border border-field rounded-[10px] text-sm bg-white';
+export const settingsFieldClass = 'h-[38px] px-3 border border-field rounded-[10px] text-sm bg-card';

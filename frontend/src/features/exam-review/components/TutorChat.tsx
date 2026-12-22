@@ -21,7 +21,7 @@ export function TutorTutor({
   const canSend = !!input.trim() && !loading;
 
   return (
-    <div className="fixed bottom-0 inset-x-0 h-[52vh] sm:h-[380px] bg-white border-t border-border shadow-[0_-8px_32px_rgba(11,11,14,0.12)] flex flex-col z-[44] animate-[chatSlideUp_0.2s_ease-out]">
+    <div className="fixed bottom-0 inset-x-0 h-[52vh] sm:h-[380px] bg-card border-t border-border shadow-[0_-8px_32px_rgba(42,36,51,0.12)] flex flex-col z-[44] animate-[chatSlideUp_0.2s_ease-out]">
       <div className="h-12 shrink-0 flex items-center justify-between px-5 border-b border-[#F0ECE4]">
         <div className="flex items-center gap-2">
           <div className="w-2 h-2 rounded-full bg-teal-sat shrink-0" />

@@ -20,7 +20,7 @@ const BASE = classes(
 
 const VARIANTS: Record<ControlVariant, string> = {
   primary: 'bg-accent-text hover:bg-[#AE3E1B] text-white shadow-[0_1px_2px_rgba(196,71,31,0.25)] focus-visible:ring-accent-text/50',
-  secondary: 'bg-white hover:bg-[#F5F3EF] text-ink border border-border focus-visible:ring-ink/20',
+  secondary: 'bg-card hover:bg-[#F5F3EF] text-ink border border-border focus-visible:ring-ink/20',
   danger: 'bg-danger hover:bg-[#A93226] text-white focus-visible:ring-danger/50',
   ghost: 'text-ink/[.62] hover:text-ink hover:bg-ink/5 focus-visible:ring-ink/20',
   /** Outlined but recessive: a secondary action beside a primary one, e.g. "Open paper". */
@@ -59,7 +59,7 @@ export const iconControlStyle = (tone: 'edit' | 'danger' = 'edit', className?: s
 );
 
 /** Accent pill with an icon: the page-level "create" action. */
-export const accentControlStyle = 'flex items-center gap-2 h-[42px] px-[18px] bg-accent-text text-white rounded-full text-sm font-semibold cursor-pointer shadow-[0_2px_10px_rgba(226,86,43,0.26)] shrink-0';
+export const accentControlStyle = 'flex items-center gap-2 h-[42px] px-[18px] bg-accent-text text-white rounded-full text-sm font-semibold cursor-pointer shadow-[0_2px_10px_rgba(59,74,148,0.26)] shrink-0';
 
 /**
  * The platform's pill button. Pressing scales it on pointer-down (see the

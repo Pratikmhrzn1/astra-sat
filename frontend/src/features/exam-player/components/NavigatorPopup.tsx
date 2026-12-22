@@ -21,7 +21,7 @@ export function CompassOverlay({
     <div
       className={classes(
         'nav-pop fixed left-1/2 -translate-x-1/2 bottom-[78px] sm:bottom-[84px] w-[calc(100vw-28px)] sm:w-[min(560px,90vw)]',
-        'bg-white border border-border rounded-2xl shadow-[0_16px_48px_rgba(11,11,14,0.18)] p-3.5 sm:p-5 z-[45] max-h-[60vh] sm:max-h-[70vh] flex flex-col',
+        'bg-card border border-border rounded-2xl shadow-[0_16px_48px_rgba(42,36,51,0.18)] p-3.5 sm:p-5 z-[45] max-h-[60vh] sm:max-h-[70vh] flex flex-col',
       )}
       role="dialog"
       aria-label="Question navigator"
@@ -30,7 +30,7 @@ export function CompassOverlay({
         <span className="text-[13px] font-bold">Navigator</span>
         <div className="flex gap-2 sm:gap-3.5 text-[10px] text-subtle">
           <span className={legend}><span className={classes(swatch, 'bg-ink')} />Done</span>
-          <span className={legend}><span className={classes(swatch, 'bg-white border border-field')} />Unseen</span>
+          <span className={legend}><span className={classes(swatch, 'bg-card border border-field')} />Unseen</span>
           <span className={legend}><span className={classes(swatch, 'bg-ember')} />Flagged</span>
         </div>
       </div>
@@ -45,7 +45,7 @@ export function CompassOverlay({
                 className={classes(
                   'h-9 sm:h-11 rounded-lg font-semibold text-xs sm:text-sm cursor-pointer',
                   cur ? 'border-2 border-ember' : 'border border-field',
-                  fl ? 'bg-ember text-white' : ans ? 'bg-ink text-white' : 'bg-white text-[#8C8880]',
+                  fl ? 'bg-ember text-white' : ans ? 'bg-ink text-white' : 'bg-card text-[#8C8880]',
                 )}
               >{qi + 1}</button>
             );

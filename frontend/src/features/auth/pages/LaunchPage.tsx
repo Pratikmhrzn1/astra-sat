@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import { launch, useSessionVault } from '@/features/auth';
 import { fetchApiError } from '@/shared/api/http';
+import { applyBranding, brandFromLaunchToken } from '@/shared/lib/branding';
 import { AuthCard, ReturnToAstra } from './AuthCard';
 
 /**
@@ -22,6 +23,7 @@ export default function LaunchPage() {
       setError('This link is incomplete. Open SAT again from Astra.');
       return;
     }
+    applyBranding(brandFromLaunchToken(token));
     launch(token)
       .then((reply) => login(reply.user, reply.accessToken))
       .catch((err: unknown) => setError(fetchApiError(err)));

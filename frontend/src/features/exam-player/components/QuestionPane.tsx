@@ -64,7 +64,7 @@ export const ItemPane = forwardRef<HTMLDivElement, {
                 onChange={(e) => onSelect(e.target.value)}
                 placeholder="Enter your answer…"
                 className={classes(
-                  'w-full max-w-[280px] h-[52px] px-4 rounded-xl text-lg font-mono bg-white text-ink outline-none',
+                  'w-full max-w-[280px] h-[52px] px-4 rounded-xl text-lg font-mono bg-card text-ink outline-none',
                   selected ? 'border-[1.5px] border-ember' : 'border border-field',
                 )}
               />
@@ -88,7 +88,7 @@ export const ItemPane = forwardRef<HTMLDivElement, {
                       className={classes(
                         'flex-1 flex items-center gap-3.5 text-left px-[18px] py-[15px] rounded-xl cursor-pointer',
                         'transition-[background-color,border-color,opacity,transform] duration-150 ease-in-out',
-                        isSelected ? 'bg-ember/[.06] border-[1.5px] border-ember' : 'bg-white border border-field',
+                        isSelected ? 'bg-ember/[.06] border-[1.5px] border-ember' : 'bg-card border border-field',
                         isElim && 'opacity-40',
                       )}
                     >
@@ -107,7 +107,7 @@ export const ItemPane = forwardRef<HTMLDivElement, {
                       onClick={() => onToggleElim(key)}
                       className={classes(
                         'w-11 shrink-0 rounded-[10px] border border-border cursor-pointer text-[11px] font-bold tracking-[0.02em] line-through',
-                        isElim ? 'bg-ink/[.04] text-accent-text' : 'bg-white text-stone',
+                        isElim ? 'bg-ink/[.04] text-accent-text' : 'bg-card text-stone',
                       )}
                     >ABC</button>
                   </div>

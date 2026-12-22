@@ -45,7 +45,7 @@ export function SummaryPane({ narrative, failed, onRetry, retrying }: {
   if (!nc) return null;
 
   return (
-    <div className="bg-white border border-border rounded-3xl px-5 py-6 sm:px-8 sm:py-7 mb-6 shadow-panel">
+    <div className="bg-card border border-border rounded-3xl px-5 py-6 sm:px-8 sm:py-7 mb-6 shadow-panel">
       <div className="flex flex-col sm:flex-row items-start justify-between gap-4 mb-[18px]">
         <div className="flex-1">
           <div className="text-[10.5px] font-bold tracking-[0.1em] uppercase text-accent-text mb-1.5">Pattern diagnosis</div>

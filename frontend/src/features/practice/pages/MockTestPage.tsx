@@ -97,7 +97,7 @@ export default function TrialRunView() {
         onClick={() => startMutation.mutate()}
         disabled={startMutation.isPending}
         className={classes(
-          'h-12 sm:h-[52px] px-8 w-full sm:w-auto text-white rounded-full text-[15px] sm:text-[15.5px] font-semibold shadow-[0_4px_14px_rgba(226,86,43,0.3)] transition-[background-color,transform] duration-150',
+          'h-12 sm:h-[52px] px-8 w-full sm:w-auto text-white rounded-full text-[15px] sm:text-[15.5px] font-semibold shadow-[0_4px_14px_rgba(59,74,148,0.3)] transition-[background-color,transform] duration-150',
           startMutation.isPending ? 'bg-accent-disabled cursor-default' : 'bg-accent-text cursor-pointer hover:bg-ember-dark hover:-translate-y-px',
         )}
       >

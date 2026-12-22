@@ -42,7 +42,7 @@ export function Dialog({ isOpen, onClose, title, children, size = 'md', footer }
         aria-modal="true"
         aria-label={title}
         className={classes(
-          'modal-panel relative bg-white rounded-[20px] shadow-[0_4px_12px_rgba(11,11,14,0.06),0_24px_64px_rgba(11,11,14,0.18)] w-full flex flex-col max-h-[90vh]',
+          'modal-panel relative bg-card rounded-[20px] shadow-[0_4px_12px_rgba(42,36,51,0.06),0_24px_64px_rgba(42,36,51,0.18)] w-full flex flex-col max-h-[90vh]',
           {
             'max-w-sm': size === 'sm',
             'max-w-lg': size === 'md',

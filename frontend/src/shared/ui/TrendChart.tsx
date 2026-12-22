@@ -81,13 +81,13 @@ export function SeriesGraph({
 
         {ticks.map((t) => (
           <g key={t}>
-            <line x1={PAD.left} x2={W - PAD.right} y1={yAt(t)} y2={yAt(t)} stroke="#EEEBE5" strokeWidth={1} />
-            <text x={PAD.left - 8} y={yAt(t) + 4} textAnchor="end" fontSize={10.5} fill="rgba(11,11,14,0.35)" fontFamily="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace">{t}</text>
+            <line x1={PAD.left} x2={W - PAD.right} y1={yAt(t)} y2={yAt(t)} stroke="#eee3cd" strokeWidth={1} />
+            <text x={PAD.left - 8} y={yAt(t) + 4} textAnchor="end" fontSize={10.5} fill="rgba(42,36,51,0.35)" fontFamily="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace">{t}</text>
           </g>
         ))}
 
         {hover && (
-          <line x1={hover.x} x2={hover.x} y1={PAD.top} y2={PAD.top + innerH} stroke="rgba(11,11,14,0.18)" strokeWidth={1} />
+          <line x1={hover.x} x2={hover.x} y1={PAD.top} y2={PAD.top + innerH} stroke="rgba(42,36,51,0.18)" strokeWidth={1} />
         )}
 
         {plotted.map((s) => {

@@ -54,7 +54,7 @@ export default function Advance() {
       )}
 
       {!hasAnything ? (
-        <div className="bg-white border border-border rounded-2xl px-6 py-12 text-center">
+        <div className="bg-card border border-border rounded-2xl px-6 py-12 text-center">
           <div className="font-display font-semibold text-[26px] text-subtle mb-1.5">
             Nothing to show yet
           </div>

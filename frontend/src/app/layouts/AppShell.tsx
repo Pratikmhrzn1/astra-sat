@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { signOut as endSession, useBilling, useSessionVault } from '@/features/auth';
 import { PoweredBy } from '@/shared/ui/PoweredBy';
+import { applyBranding } from '@/shared/lib/branding';
 import { Tray } from '@/shared/ui';
 import { classes } from '@/shared/lib/utils';
 
@@ -91,15 +92,11 @@ const MoreIcon = (
 /** The institution's own name and logo, so students see whose platform this is. */
 function InstitutionBrand() {
   const org = useSessionVault((s) => s.user?.institution);
+  useEffect(() => applyBranding(org), [org]);
   if (!org) return null;
-  return (
-    <>
-      {org.logoUrl
-        ? <img src={org.logoUrl} alt="" className="w-7 h-7 rounded-[7px] object-contain bg-white shrink-0" />
-        : <LogoGlyph />}
-      <span className="shell-label font-display text-[17px] font-bold tracking-[-0.03em] text-ink truncate">{org.name}</span>
-    </>
-  );
+  return org.logoUrl
+    ? <img src={org.logoUrl} alt={org.name} className="w-7 h-7 rounded-[7px] object-contain bg-card shrink-0" />
+    : <span className="w-7 h-7 rounded-[7px] bg-ember text-white flex items-center justify-center font-bold shrink-0">{org.name[0]}</span>;
 }
 
 /** Tells the student when the institution's wallet is running out. The institution tops it up on Astra. */
@@ -118,14 +115,6 @@ function BillingNotice() {
         ? 'New practice, mocks and AI help are paused: your institution\'s balance or your weekly limit has been reached. You can still review your results and mistakes. Please tell your institute.'
         : 'Your institution is running low on balance. Please let them know.'}
     </p>
-  );
-}
-
-export function LogoGlyph() {
-  return (
-    <div className="w-6 h-6 rounded-[7px] bg-ember shrink-0 flex items-center justify-center shadow-brand">
-      <div className="w-[9px] h-[9px] rounded-[2.5px] bg-white" />
-    </div>
   );
 }
 
@@ -173,7 +162,7 @@ export default function RootFrame({
   }, [menuOpen]);
 
   return (
-    <div className="min-h-screen bg-paper">
+    <div className="min-h-screen">
       {/* ── Sidebar / rail ─────────────────────────────────────────────── */}
       <nav className="shell-sidebar" aria-label="Main">
         <div className="flex items-center gap-3.5 h-16 px-[26px] shrink-0">
@@ -257,9 +246,11 @@ export default function RootFrame({
         </div>
       </nav>
 
-      <main ref={mainRef} className="scrollarea shell-main">
+      <main ref={mainRef} className="scrollarea shell-main flex flex-col">
         <BillingNotice />
-        <Outlet />
+        <div className="flex-1">
+          <Outlet />
+        </div>
         <PoweredBy />
       </main>
 

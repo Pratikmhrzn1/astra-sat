@@ -10,14 +10,14 @@ import { classes } from '@/shared/lib/utils';
 
 /** Tall auth-page field (login, register, password reset). */
 export const fieldStyle = (hasError = false, className?: string): string => classes(
-  'w-full h-[46px] px-[15px] border rounded-xl text-[15px] bg-white outline-none',
+  'w-full h-[46px] px-[15px] border rounded-xl text-[15px] bg-card outline-none',
   hasError ? 'border-error-field' : 'border-field',
   className,
 );
 
 /** In-app field: settings, modals, teacher and admin forms. */
 export const fieldInputStyle = (hasError = false, className?: string): string => classes(
-  'w-full px-[13px] py-[11px] border rounded-xl text-[15px] leading-[1.45] bg-white outline-none',
+  'w-full px-[13px] py-[11px] border rounded-xl text-[15px] leading-[1.45] bg-card outline-none',
   hasError ? 'border-error-field' : 'border-border',
   className,
 );
@@ -36,6 +36,6 @@ export const segmentClusterClass = 'flex gap-0.5 p-0.5 rounded-[10px] bg-ink/[.0
 export const segmentStyle = (selected: boolean): string => classes(
   'flex-1 h-8 rounded-lg text-[13px] text-ink cursor-pointer',
   selected
-    ? 'bg-white font-semibold shadow-[0_1px_3px_rgba(11,11,14,0.12),0_0_0_0.5px_rgba(11,11,14,0.04)]'
+    ? 'bg-card font-semibold shadow-[0_1px_3px_rgba(42,36,51,0.12),0_0_0_0.5px_rgba(42,36,51,0.04)]'
     : 'bg-transparent font-medium',
 );

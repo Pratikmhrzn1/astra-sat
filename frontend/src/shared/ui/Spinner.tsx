@@ -30,7 +30,7 @@ export function InlineSpinner() {
 
 export function ScreenLoader() {
   return (
-    <div className="min-h-screen bg-paper flex items-center justify-center">
+    <div className="min-h-screen flex items-center justify-center">
       <div className="flex flex-col items-center gap-4">
         <Loader className="w-10 h-10 text-accent-text" />
         <p className="text-muted text-sm">Loading…</p>

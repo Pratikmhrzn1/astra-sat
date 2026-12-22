@@ -203,7 +203,7 @@ export function Tray({ open, onClose, label, children }: SheetProps) {
       <div ref={scrimRef} className="fixed inset-0 z-[48] bg-ink/[.32]" style={{ opacity: 0 }} onClick={onClose} />
       <div
         ref={sheetRef}
-        className="material fixed inset-x-0 bottom-0 z-[49] max-h-[88dvh] overflow-hidden touch-none outline-none will-change-transform bg-[var(--material-thick)] rounded-t-[20px] shadow-[0_-8px_40px_rgba(11,11,14,0.14)] pb-[var(--safe-bottom)]"
+        className="material fixed inset-x-0 bottom-0 z-[49] max-h-[88dvh] overflow-hidden touch-none outline-none will-change-transform bg-[var(--material-thick)] rounded-t-[20px] shadow-[0_-8px_40px_rgba(42,36,51,0.14)] pb-[var(--safe-bottom)]"
         role="dialog"
         aria-modal="true"
         aria-label={label}

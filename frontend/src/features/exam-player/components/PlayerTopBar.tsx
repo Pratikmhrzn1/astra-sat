@@ -7,12 +7,12 @@ const OfflineIcon = ({ size }: { size: number }) => (
 );
 
 const FlagIcon = ({ flagged }: { flagged: boolean }) => (
-  <svg viewBox="0 0 24 24" width="15" height="15" fill={flagged ? '#E2562B' : 'none'} stroke={flagged ? '#E2562B' : 'currentColor'} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+  <svg viewBox="0 0 24 24" width="15" height="15" fill={flagged ? '#3b4a94' : 'none'} stroke={flagged ? '#3b4a94' : 'currentColor'} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
     <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/>
   </svg>
 );
 
-const outlined = 'border bg-white rounded-full cursor-pointer text-ink';
+const outlined = 'border bg-card rounded-full cursor-pointer text-ink';
 
 /**
  * The player's top bar: exit, where you are, the clock, flag and finish.
@@ -43,7 +43,7 @@ export function PlayerHeader({
   return (
     <>
       {/* Phones */}
-      <div className="sm:hidden h-14 shrink-0 bg-white border-b border-border flex items-center justify-between px-3.5 gap-2">
+      <div className="sm:hidden h-14 shrink-0 bg-card border-b border-border flex items-center justify-between px-3.5 gap-2">
         <button onClick={onExit} aria-label="Exit test" className={classes(outlined, 'border-field px-3 py-[7px] text-sm font-bold shrink-0 leading-none')}>←</button>
         <div className="text-center flex-1 min-w-0">
           <div className="text-[10px] font-bold tracking-[0.08em] uppercase text-muted">
@@ -62,7 +62,7 @@ export function PlayerHeader({
             onClick={onToggleFlag}
             aria-label={flagged ? 'Remove flag' : 'Flag for review'}
             aria-pressed={flagged}
-            className={classes('w-[38px] h-[38px] flex items-center justify-center border rounded-full cursor-pointer p-0', flagTone, flagged ? '' : 'bg-white')}
+            className={classes('w-[38px] h-[38px] flex items-center justify-center border rounded-full cursor-pointer p-0', flagTone, flagged ? '' : 'bg-card')}
           >
             <FlagIcon flagged={flagged} />
           </button>
@@ -70,7 +70,7 @@ export function PlayerHeader({
       </div>
 
       {/* Wider screens */}
-      <div className="hidden sm:flex h-[62px] shrink-0 bg-white border-b border-border items-center justify-between px-6">
+      <div className="hidden sm:flex h-[62px] shrink-0 bg-card border-b border-border items-center justify-between px-6">
         <div className="flex items-center gap-[18px]">
           <button onClick={onExit} className={classes(outlined, 'border-field flex items-center gap-[7px] px-3.5 py-[7px] text-[13px] font-semibold')}>← Exit</button>
           <div>
@@ -104,7 +104,7 @@ export function PlayerHeader({
             onClick={onToggleFlag}
             aria-label={flagged ? 'Remove flag' : 'Flag for review'}
             aria-pressed={flagged}
-            className={classes('flex items-center gap-[7px] border rounded-full px-3.5 py-[7px] text-[13px] font-semibold cursor-pointer', flagTone, flagged ? 'text-accent-text' : 'bg-white text-ink')}
+            className={classes('flex items-center gap-[7px] border rounded-full px-3.5 py-[7px] text-[13px] font-semibold cursor-pointer', flagTone, flagged ? 'text-accent-text' : 'bg-card text-ink')}
           >
             <FlagIcon flagged={flagged} />
             {flagged ? 'Flagged' : 'Flag'}

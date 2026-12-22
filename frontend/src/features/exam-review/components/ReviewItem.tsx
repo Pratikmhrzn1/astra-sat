@@ -19,7 +19,7 @@ const CONFIDENCE_CHIPS: { value: Certainty; label: string }[] = [
 
 const toggleBtn = (active: boolean, tone: 'ember' | 'teal') => classes(
   'flex items-center gap-1.5 h-9 px-3.5 rounded-full text-[13px] font-semibold cursor-pointer border',
-  !active && 'border-field bg-white text-ink',
+  !active && 'border-field bg-card text-ink',
   active && tone === 'ember' && 'border-ember bg-ember/[.06] text-accent-text',
   active && tone === 'teal' && 'border-teal-sat bg-teal-sat/[.07] text-teal-sat',
 );
@@ -129,7 +129,7 @@ export function AppraisalItem({
                           onClick={() => onPending({ ...aiPending, confidence: chip.value })}
                           className={classes(
                             'px-4 py-2 rounded-full text-[13px] font-semibold cursor-pointer transition-all duration-150',
-                            active ? 'border-[1.5px] border-ink bg-ink text-white' : 'border border-field bg-white text-stone',
+                            active ? 'border-[1.5px] border-ink bg-ink text-white' : 'border border-field bg-card text-stone',
                           )}
                         >
                           {chip.label}
@@ -142,7 +142,7 @@ export function AppraisalItem({
                     value={aiPending.reasoning}
                     onChange={(e) => onPending({ ...aiPending, reasoning: e.target.value })}
                     placeholder="Anything else? (optional)"
-                    className="w-full h-10 px-3.5 border border-border rounded-[10px] text-[13.5px] bg-white text-ink outline-none mb-3"
+                    className="w-full h-10 px-3.5 border border-border rounded-[10px] text-[13.5px] bg-card text-ink outline-none mb-3"
                   />
                   <button
                     onClick={onGetGuidance}

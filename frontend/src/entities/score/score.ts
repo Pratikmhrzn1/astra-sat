@@ -75,7 +75,7 @@ export function renderAssessmentScore(
  * without any of them changing meaning.
  */
 export function scoreHue(score: number | null | undefined, max: number = SEGMENT_MAX): string {
-  if (score === null || score === undefined) return 'rgba(11,11,14,0.4)';
+  if (score === null || score === undefined) return 'rgba(42,36,51,0.4)';
   const fraction = score / max;
   if (fraction >= 0.85) return '#1A6B3C';
   if (fraction >= 0.775) return '#2E7D5A';

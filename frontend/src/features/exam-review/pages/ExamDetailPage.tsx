@@ -13,6 +13,9 @@ import { SummaryPane } from '@/features/exam-review/components/NarrativePanel';
 import { AppraisalItem, type TutorPending, type AiOutcome } from '@/features/exam-review/components/ReviewItem';
 import { TutorTutor, type TutorNoteView } from '@/features/exam-review/components/TutorChat';
 
+// The score box is dark, so an unscored practice set needs a light colour (scoreHue's grey is for light cards)
+const HERO_NO_SCORE = 'rgba(255,255,255,0.85)';
+
 const heroLabel = 'text-[11px] font-bold tracking-[0.12em] uppercase text-white/50';
 const heroScore = 'font-display font-semibold text-[60px] sm:text-[88px] leading-[0.95] tracking-[-0.03em]';
 const heroOutOf = 'font-display font-semibold text-[22px] sm:text-[30px] text-white/50 mb-1.5 sm:mb-2.5';
@@ -187,7 +190,7 @@ export default function AssessmentDetail() {
     return (
       <div className="text-center pt-16">
         <p className="text-danger mb-4">Failed to load results.</p>
-        <button onClick={() => navigate(-1)} className="h-10 px-5 border border-field rounded-full bg-white cursor-pointer">Go back</button>
+        <button onClick={() => navigate(-1)} className="h-10 px-5 border border-field rounded-full bg-card cursor-pointer">Go back</button>
       </div>
     );
   }
@@ -294,13 +297,13 @@ export default function AssessmentDetail() {
 
       {/* Hero */}
       <div className="pop bg-ink rounded-3xl px-5 py-[22px] sm:px-9 sm:py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 sm:gap-9 mb-5 relative overflow-hidden">
-        <div className="absolute -left-[60px] -bottom-20 w-60 h-60 rounded-full bg-[radial-gradient(circle,rgba(226,86,43,0.16),transparent_70%)]" />
+        <div className="absolute -left-[60px] -bottom-20 w-60 h-60 rounded-full bg-[radial-gradient(circle,rgba(59,74,148,0.16),transparent_70%)]" />
         <div className="relative">
           {isMockCombined ? (
             <>
               <div className={heroLabel}>{ESTIMATED_CAPTION} total score</div>
               <div className="flex items-end gap-3.5 mt-1 whitespace-nowrap">
-                <div className={heroScore} style={{ color: scoreHue(totalScore1600, COMPOSITE_CEILING) }}>{renderScore(totalScore1600)}</div>
+                <div className={heroScore} style={{ color: totalScore1600 == null ? HERO_NO_SCORE : scoreHue(totalScore1600, COMPOSITE_CEILING) }}>{renderScore(totalScore1600)}</div>
                 <div className={heroOutOf}>/ 1600</div>
               </div>
               <div className="flex gap-3 mt-2 flex-wrap text-[13px] text-white/50">
@@ -313,7 +316,7 @@ export default function AssessmentDetail() {
             <>
               <div className={heroLabel}>{ESTIMATED_CAPTION} section score</div>
               <div className="flex items-end gap-3.5 mt-1 whitespace-nowrap">
-                <div className={heroScore} style={{ color: headlineColor }}>{renderAssessmentScore(exam.scaledScore, exam.score, exam.totalQuestions)}</div>
+                <div className={heroScore} style={{ color: exam.scaledScore === null ? HERO_NO_SCORE : headlineColor }}>{renderAssessmentScore(exam.scaledScore, exam.score, exam.totalQuestions)}</div>
                 <div className={heroOutOf}>{exam.scaledScore === null ? '' : '/ 800'}</div>
               </div>
               <div className="text-[13px] mt-2 text-white/50">{correct} of {results.length} correct</div>
@@ -446,8 +449,8 @@ export default function AssessmentDetail() {
 
       {/* Actions */}
       <div className="flex flex-col sm:flex-row gap-3 mt-[30px]">
-        <button onClick={() => navigate('/student/results')} className="h-12 px-[26px] bg-white text-ink border border-field rounded-full text-[15px] font-semibold cursor-pointer w-full sm:w-auto">View all results</button>
-        <button onClick={() => navigate('/student/dashboard')} className="h-12 px-[26px] bg-accent-text text-white rounded-full text-[15px] font-semibold cursor-pointer shadow-[0_2px_10px_rgba(226,86,43,0.26)] w-full sm:w-auto">Back to dashboard</button>
+        <button onClick={() => navigate('/student/results')} className="h-12 px-[26px] bg-card text-ink border border-field rounded-full text-[15px] font-semibold cursor-pointer w-full sm:w-auto">View all results</button>
+        <button onClick={() => navigate('/student/dashboard')} className="h-12 px-[26px] bg-accent-text text-white rounded-full text-[15px] font-semibold cursor-pointer shadow-[0_2px_10px_rgba(59,74,148,0.26)] w-full sm:w-auto">Back to dashboard</button>
       </div>
 
       {/* Chat panel — fixed bottom, practice and mock exams */}

@@ -130,7 +130,7 @@ export function MisstepBankList() {
                   <button
                     onClick={() => { setError(''); practiceMutation.mutate({ skillCode: rows[0].skillCode ?? undefined }); }}
                     disabled={practiceMutation.isPending}
-                    className="ml-auto h-8 px-3.5 border border-border rounded-full bg-white text-[12.5px] font-semibold cursor-pointer text-ink"
+                    className="ml-auto h-8 px-3.5 border border-border rounded-full bg-card text-[12.5px] font-semibold cursor-pointer text-ink"
                   >Practise these</button>
                 )}
               </div>

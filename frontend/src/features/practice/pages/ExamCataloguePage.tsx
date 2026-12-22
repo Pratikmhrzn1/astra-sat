@@ -151,7 +151,7 @@ export default function AssessmentCatalogue() {
             onClick={() => switchSubject(s)}
             className={classes(
               'px-3 py-[9px] sm:px-[18px] sm:py-2 rounded-[9px] text-[13px] sm:text-[13.5px] font-semibold cursor-pointer text-center transition-[background-color,color] duration-150',
-              subject === s ? 'bg-white text-ink shadow-[0_1px_4px_rgba(11,11,14,0.1)]' : 'bg-transparent text-muted',
+              subject === s ? 'bg-card text-ink shadow-[0_1px_4px_rgba(42,36,51,0.1)]' : 'bg-transparent text-muted',
             )}
           >
             <span className="sm:hidden">{short}</span>
@@ -187,7 +187,7 @@ export default function AssessmentCatalogue() {
               <select
                 value={topicCount}
                 onChange={(e) => setTopicCount(Number(e.target.value))}
-                className="h-[26px] px-1.5 border border-border rounded-lg bg-white text-[11.5px] cursor-pointer"
+                className="h-[26px] px-1.5 border border-border rounded-lg bg-card text-[11.5px] cursor-pointer"
               >
                 {[5, 10, 15, 20].map((n) => <option key={n} value={n}>{n} Qs</option>)}
               </select>
@@ -251,7 +251,7 @@ export default function AssessmentCatalogue() {
           onClick={toggleTimer}
           className={classes(
             'flex items-center gap-2 px-3.5 py-2 rounded-[10px] cursor-pointer border',
-            timerEnabled ? 'border-ember bg-ember/[.06] text-accent-text' : 'border-field bg-white text-stone',
+            timerEnabled ? 'border-ember bg-ember/[.06] text-accent-text' : 'border-field bg-card text-stone',
           )}
         >
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -259,7 +259,7 @@ export default function AssessmentCatalogue() {
           </svg>
           <span className="text-[13px] font-semibold">Timer: {timerEnabled ? 'On' : 'Off'}</span>
           <div className={classes('w-[34px] h-[18px] rounded-full relative shrink-0 transition-colors duration-200', timerEnabled ? 'bg-ember' : 'bg-[#D0CCC6]')}>
-            <div className={classes('absolute top-0.5 w-3.5 h-3.5 rounded-full bg-white shadow-[0_1px_3px_rgba(0,0,0,0.2)] transition-[left] duration-200', timerEnabled ? 'left-[18px]' : 'left-0.5')} />
+            <div className={classes('absolute top-0.5 w-3.5 h-3.5 rounded-full bg-card shadow-[0_1px_3px_rgba(0,0,0,0.2)] transition-[left] duration-200', timerEnabled ? 'left-[18px]' : 'left-0.5')} />
           </div>
         </button>
       </div>
