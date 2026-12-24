@@ -106,10 +106,11 @@ export async function reportCharges(): Promise<void> {
       .limit(100);
     if (!ai.length && !tests.length) return heartbeat(settings.monitoring.heartbeatUrl);
 
+    // meta refuses more than 100 at once, so the rest go next time. Tests first: meta stops at an AI call it cannot price yet.
     const events = [
-      ...ai.map(({ e, studentId }) => ({ id: e.id, studentId, kind: 'ai' as const, feature: e.feature, costUsd: Number(e.providerCostUsd) })),
       ...tests.map(({ e, studentId }) => ({ id: e.id, studentId, kind: e.kind })),
-    ];
+      ...ai.map(({ e, studentId }) => ({ id: e.id, studentId, kind: 'ai' as const, feature: e.feature, costUsd: Number(e.providerCostUsd) })),
+    ].slice(0, 100);
     const res = await fetch(`${settings.meta.url}/api/internal/charges`, {
       method: 'POST',
       headers: {

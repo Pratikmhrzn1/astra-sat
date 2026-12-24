@@ -272,6 +272,17 @@ describe('reporting to astra-meta', () => {
     expect(chargesSeen).toHaveLength(0);
   });
 
+  it('sends at most 100 at a time, which is all meta accepts', async () => {
+    const [account] = await database.select().from(accountsTable).where(eq(accountsTable.metaStudentId, s.metaStudentId));
+    const row = { userId: account!.id, feature: 'chat', status: 'ok' as const, provider: 'openrouter', model: 'test', providerCostUsd: '0.001' };
+    await database.insert(aiUsageEventsTable).values(Array.from({ length: 100 }, () => row));
+    await database.insert(testEventsTable).values({ userId: account!.id, kind: 'practice_section', refId: crypto.randomUUID() });
+    await reportCharges();
+    await reportCharges();
+    expect(chargesSeen.map((c) => c.events.length)).toEqual([100, 1]);
+    expect(chargesSeen[0]!.events[0]!.kind).toBe('practice_section');
+  });
+
   it('keeps everything and tries again when meta does not acknowledge', async () => {
     const practice = await openPractice('English practice');
     await submit(practice.exam.id, allA(practice.questions));
