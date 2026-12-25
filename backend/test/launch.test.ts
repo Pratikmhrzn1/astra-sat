@@ -47,6 +47,14 @@ describe('launch from astra-meta', () => {
     expect(await database.select().from(accountsTable)).toHaveLength(0);
   });
 
+  it('signs out whoever used this browser before, even when the new link fails', async () => {
+    const first = await signIn();
+    metaAnswer({ allowed: true, reason: 'ok' });
+    const res = await api().post('/api/auth/launch').set(FETCH).set('Cookie', first.cookie).send({ token: 'x'.repeat(40) });
+    expect(res.status).toBe(401);
+    expect((await api().post('/api/auth/refresh').set(FETCH).set('Cookie', first.cookie)).status).toBe(401);
+  });
+
   it('needs the fetch header, and the API needs a session', async () => {
     expect((await api().post('/api/auth/launch').send({ token: launchToken() })).status).toBe(403);
     expect((await api().get('/api/student/exams')).status).toBe(401);
@@ -81,6 +89,25 @@ describe('renewing a session', () => {
     vi.restoreAllMocks();
     resetWorld();
     expect((await api().post('/api/auth/refresh').set(FETCH).set('Cookie', s.cookie)).status).toBe(401);
+  });
+
+  it('ends a session started before the password was changed, and only that', async () => {
+    const answer = (changed: number) =>
+      metaAnswer({
+        allowed: true,
+        reason: 'ok',
+        student: { id: randomUUID(), name: 'Asha', email: 'asha@example.test' },
+        organization: { id: randomUUID(), slug: 'demo', name: 'Demo', logoUrl: null },
+        passwordChangedAt: new Date(changed).toISOString(),
+      });
+    const before = await signIn();
+    answer(Date.now() - 60_000);
+    expect((await api().post('/api/auth/refresh').set(FETCH).set('Cookie', before.cookie)).status).toBe(200);
+    const after = await signIn();
+    answer(Date.now() + 5_000);
+    const res = await api().post('/api/auth/refresh').set(FETCH).set('Cookie', after.cookie);
+    expect(res.status).toBe(403);
+    expect(res.body.error).toMatch(/password was changed/);
   });
 
   it('carries on for a while when meta cannot be reached', async () => {

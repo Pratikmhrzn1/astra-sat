@@ -7,6 +7,8 @@ export interface MetaCheck {
   student?: { id: string; name: string; email: string };
   organization?: { id: string; slug: string; name: string; logoUrl: string | null };
   accessEndsAt?: string | null;
+  /** Sessions started before this are over */
+  passwordChangedAt?: string | null;
   /** The institution's wallet: ok, low (warn only) or halted (no AI and no new tests) */
   billing?: 'ok' | 'low' | 'halted';
 }

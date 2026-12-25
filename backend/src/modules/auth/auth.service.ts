@@ -1,5 +1,5 @@
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
-import { and, eq, isNull, lt } from 'drizzle-orm';
+import { and, eq, isNull, lt, min } from 'drizzle-orm';
 import { database } from '../../core/db';
 import { accountsTable, refreshTokensTable, usedLaunchTokensTable, type AccountRow } from '../../core/db/schema';
 import { settings } from '../../core/config/env';
@@ -84,6 +84,15 @@ async function issueSession(user: AccountRow, client: ClientInfo, familyId: stri
   };
 }
 
+/** When this login began: the first token of its family. */
+async function startedAt(familyId: string) {
+  const [row] = await database
+    .select({ at: min(refreshTokensTable.createdAt) })
+    .from(refreshTokensTable)
+    .where(eq(refreshTokensTable.familyId, familyId));
+  return row?.at ?? new Date(0);
+}
+
 async function endSession(familyId: string) {
   await database
     .update(refreshTokensTable)
@@ -165,6 +174,9 @@ export async function refresh(refreshToken: string | undefined, client: ClientIn
     await endSession(current.familyId);
     const reason = check.reason === 'ok' ? 'not_found' : check.reason;
     throw notPermitted(MESSAGES[reason]);
+  } else if (check.passwordChangedAt && (await startedAt(current.familyId)) < new Date(check.passwordChangedAt)) {
+    await endSession(current.familyId);
+    throw notPermitted('Your password was changed. Open SAT again from Astra.');
   }
 
   let fresh = user;

@@ -55,8 +55,14 @@ accountRoutes.post(
   '/launch',
   limit(20),
   wrapAsync(async (req, res) => {
+    // Shared computers: whoever was signed in on this browser is signed out first, even if the new link fails
+    await auth.logout(readCookie(req));
     const { token } = launchRules.parse(req.body);
-    sendSession(res, await auth.launch(token, clientInfo(req)));
+    const session = await auth.launch(token, clientInfo(req)).catch((err: unknown) => {
+      res.clearCookie(REFRESH_COOKIE, cookieOptions);
+      throw err;
+    });
+    sendSession(res, session);
   }),
 );
 

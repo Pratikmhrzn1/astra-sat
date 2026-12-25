@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
-import { useSessionVault } from '@/features/auth';
+import { signOut as endSession, useSessionVault } from '@/features/auth';
 import { fetchProfile as getStudentProfile, editLearnerDossier as updateStudentProfile } from '@/features/progress';
 import { fetchApiError } from '@/shared/api/http';
 import { ScreenMasthead, Switch, screenStyle } from '@/shared/ui';
@@ -84,7 +84,7 @@ export default function LearnerSettings() {
     localStorage.setItem('sat-font-pref', String(next));
   };
 
-  const handleSignOut = () => { logout(); navigate('/signed-out', { replace: true }); };
+  const handleSignOut = () => { void endSession().catch(() => {}); logout(); navigate('/signed-out', { replace: true }); };
 
   const initials = user?.name.split(' ').map((w) => w[0]).slice(0, 2).join('') ?? '?';
 
