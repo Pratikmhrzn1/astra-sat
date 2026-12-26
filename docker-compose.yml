@@ -1,5 +1,6 @@
 # Production stack for SAT: Postgres, the API, and nginx serving the web app.
 # Put Caddy (or any proxy) in front and send the SAT address to the `web` service.
+# With that proxy in front, set TRUST_PROXY=2 in backend/.env.
 #   cp .env.example .env && cp backend/.env.example backend/.env   (fill both in)
 #   docker compose up -d --build
 services:

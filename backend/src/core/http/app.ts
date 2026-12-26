@@ -17,9 +17,8 @@ import { errorResponder, unmatchedRouteHandler } from './middleware/error';
 export function buildApp(apiRoutes: Router, importRoutes?: Router): Express {
   const app = express();
 
-  // Behind nginx/Render: trust one proxy hop so req.ip and `secure` reflect the
-  // original request rather than the proxy's connection.
-  app.set('trust proxy', 1);
+  // So req.ip and `secure` reflect the original request rather than a proxy's connection (see TRUST_PROXY)
+  app.set('trust proxy', settings.http.trustProxy);
   app.disable('x-powered-by');
 
   app.use(helmet());

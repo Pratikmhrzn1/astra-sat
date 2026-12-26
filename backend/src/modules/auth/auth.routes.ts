@@ -53,7 +53,8 @@ accountRoutes.get('/config', (_req, res) => void res.json({ metaUrl: settings.me
 
 accountRoutes.post(
   '/launch',
-  limit(20),
+  // by address, so high enough for a whole class opening SAT at once
+  limit(200),
   wrapAsync(async (req, res) => {
     // Shared computers: whoever was signed in on this browser is signed out first, even if the new link fails
     await auth.logout(readCookie(req));
@@ -68,7 +69,7 @@ accountRoutes.post(
 
 accountRoutes.post(
   '/refresh',
-  limit(60),
+  limit(300),
   wrapAsync(async (req, res) => {
     try {
       sendSession(res, await auth.refresh(readCookie(req), clientInfo(req)));

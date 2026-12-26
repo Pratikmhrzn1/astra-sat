@@ -49,6 +49,9 @@ const envSchema = z.object({
   HEARTBEAT_URL: optionalString,
   // Minutes SAT keeps working when meta cannot be reached
   META_GRACE_MINUTES: z.coerce.number().int().min(0).default(60),
+  // How many proxies stand in front of this API: 1 for the web container alone, 2 with another (Caddy) before it.
+  // Too low and every student seems to come from one address; too high and a student can fake theirs.
+  TRUST_PROXY: z.coerce.number().int().min(0).default(1),
 
   // Lets the team load questions from astra-editor (npm run import). Empty: the import endpoint is off.
   IMPORT_API_KEY: optionalString,
@@ -111,6 +114,7 @@ export const settings = {
     publicBaseUrl: raw.PUBLIC_BASE_URL,
     cookieSecure: raw.COOKIE_SECURE ?? isProduction,
     jsonBodyLimit: '5mb',
+    trustProxy: raw.TRUST_PROXY,
   },
 
   uploads: {
