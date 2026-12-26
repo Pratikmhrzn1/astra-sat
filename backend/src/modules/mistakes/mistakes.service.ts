@@ -1,5 +1,5 @@
 import { and, eq, inArray, isNotNull, isNull, sql } from 'drizzle-orm';
-import { database } from '../../core/db';
+import { database, type DbHandle, type DbTransaction } from '../../core/db';
 import {
   assessmentAnswersTable,
   misstepsTable,
@@ -36,8 +36,8 @@ type GradedAnswer = { answerId: string; questionId: string; isCorrect: boolean |
  * step also writes `isCorrect`, but submit regrades everything, so recording here
  * cannot disagree with the score the student was shown.
  */
-export async function registerMisstepsForAssessment(examId: string, studentId: string): Promise<void> {
-  const graded: GradedAnswer[] = await database
+export async function registerMisstepsForAssessment(examId: string, studentId: string, db: DbHandle | DbTransaction = database): Promise<void> {
+  const graded: GradedAnswer[] = await db
     .select({
       answerId: assessmentAnswersTable.id,
       questionId: assessmentAnswersTable.questionId,
@@ -50,7 +50,7 @@ export async function registerMisstepsForAssessment(examId: string, studentId: s
   const correct = graded.filter((answer) => answer.isCorrect === true);
 
   if (missed.length > 0) {
-    await database
+    await db
       .insert(misstepsTable)
       .values(
         missed.map((answer) => ({
@@ -73,7 +73,7 @@ export async function registerMisstepsForAssessment(examId: string, studentId: s
   }
 
   if (correct.length > 0) {
-    await database
+    await db
       .update(misstepsTable)
       .set({ resolvedAt: new Date() })
       .where(

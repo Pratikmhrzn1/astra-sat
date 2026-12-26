@@ -1,5 +1,5 @@
 import { desc, eq, and, inArray, isNull, or, sql } from 'drizzle-orm';
-import { database } from '../../core/db';
+import { database, type DbHandle, type DbTransaction } from '../../core/db';
 import { assessmentsTable, mockRunsTable, questionSetsTable } from '../../core/db/schema';
 import { invalidRequest, missing } from '../../core/errors';
 import {
@@ -280,8 +280,8 @@ export interface MockChain {
  * live exams are created with the same `mock_english` / `mock_math` types but
  * have no `mock_tests` row, so the type alone cannot tell them apart.
  */
-export async function loadMockContextForAssessment(examId: string): Promise<MockChain | null> {
-  const [mockTest] = await database
+export async function loadMockContextForAssessment(examId: string, db: DbHandle | DbTransaction = database): Promise<MockChain | null> {
+  const [mockTest] = await db
     .select()
     .from(mockRunsTable)
     .where(
@@ -295,7 +295,7 @@ export async function loadMockContextForAssessment(examId: string): Promise<Mock
     .limit(1);
   if (!mockTest) return null;
 
-  return { mockTest, modules: await loadModules(mockTest) };
+  return { mockTest, modules: await loadModules(mockTest, db) };
 }
 
 const MODULE_SLOTS = [
@@ -305,13 +305,13 @@ const MODULE_SLOTS = [
   { column: 'mathM2ExamId', subject: 'math', module: 2 },
 ] as const;
 
-async function loadModules(mockTest: typeof mockRunsTable.$inferSelect): Promise<MockSlot[]> {
+async function loadModules(mockTest: typeof mockRunsTable.$inferSelect, db: DbHandle | DbTransaction): Promise<MockSlot[]> {
   const ids = MODULE_SLOTS.map((slot) => mockTest[slot.column]).filter(
     (id): id is string => id !== null,
   );
   if (ids.length === 0) return [];
 
-  const rows = await database
+  const rows = await db
     .select({
       id: assessmentsTable.id,
       status: assessmentsTable.status,
@@ -358,8 +358,8 @@ async function loadModules(mockTest: typeof mockRunsTable.$inferSelect): Promise
  * Idempotent: the write is guarded on `status = 'in_progress'`, so a double
  * submit or a retry cannot rescore a mock that is already closed.
  */
-export async function sealMockWhenComplete(examId: string): Promise<void> {
-  const context = await loadMockContextForAssessment(examId);
+export async function sealMockWhenComplete(examId: string, db: DbHandle | DbTransaction = database): Promise<void> {
+  const context = await loadMockContextForAssessment(examId, db);
   if (!context) return;
 
   const { mockTest, modules } = context;
@@ -370,7 +370,7 @@ export async function sealMockWhenComplete(examId: string): Promise<void> {
   const rwScore = scaleSection(modules.filter((m) => m.subject === 'english'));
   const mathScore = scaleSection(modules.filter((m) => m.subject === 'math'));
 
-  await database
+  await db
     .update(mockRunsTable)
     .set({
       rwScore,

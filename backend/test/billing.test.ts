@@ -1,4 +1,4 @@
-import { eq } from 'drizzle-orm';
+import { eq, sql } from 'drizzle-orm';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { database } from '../src/core/db';
 import { accountsTable, aiUsageEventsTable, assessmentsTable, mockRunsTable, testEventsTable } from '../src/core/db/schema';
@@ -100,6 +100,42 @@ describe('what a practice set costs', () => {
   it('a set that is never finished is free', async () => {
     await openPractice('English practice');
     expect(await events()).toHaveLength(0);
+  });
+});
+
+describe('a submit that fails half way', () => {
+  it('changes nothing, and can be sent again', async () => {
+    const { exam, questions } = await openPractice('English practice');
+    // the charge is the last thing saved: make it fail
+    await database.execute(sql`CREATE OR REPLACE FUNCTION zz_fail() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN RAISE EXCEPTION 'boom'; END $$`);
+    await database.execute(sql`CREATE TRIGGER zz_fail BEFORE INSERT ON ${testEventsTable} FOR EACH ROW EXECUTE FUNCTION zz_fail()`);
+    try {
+      expect((await submit(exam.id, allA(questions))).status).toBe(500);
+    } finally {
+      await database.execute(sql`DROP TRIGGER zz_fail ON ${testEventsTable}`);
+      await database.execute(sql`DROP FUNCTION zz_fail()`);
+    }
+    const [row] = await database.select().from(assessmentsTable).where(eq(assessmentsTable.id, exam.id));
+    expect(row).toMatchObject({ status: 'in_progress', score: null });
+
+    expect((await submit(exam.id, allA(questions))).status).toBe(200);
+    expect(await events()).toHaveLength(1);
+  });
+
+  it('two modules handed in together still finish the mock', async () => {
+    const start = await api().post('/api/student/mock-tests').set(authed(s));
+    const { mockTest, englishExam, mathExam, englishQuestions, mathQuestions } = start.body;
+    const second = async (examId: string, questions: { id: string; questionType: string }[]) => {
+      expect((await submit(examId, allA(questions))).status).toBe(200);
+      const next = await api().post(`/api/student/mock-tests/${mockTest.id}/next-module`).set(authed(s)).send({ submittedExamId: examId });
+      return { id: next.body.m2ExamId as string, questions: next.body.m2Questions };
+    };
+    const english = await second(englishExam.id, englishQuestions);
+    const math = await second(mathExam.id, mathQuestions);
+    const both = await Promise.all([submit(english.id, allA(english.questions)), submit(math.id, allA(math.questions))]);
+    expect(both.map((r) => r.status)).toEqual([200, 200]);
+    const [run] = await database.select().from(mockRunsTable).where(eq(mockRunsTable.id, mockTest.id));
+    expect(run!.status).toBe('completed');
   });
 });
 

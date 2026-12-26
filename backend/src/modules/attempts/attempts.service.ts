@@ -1,6 +1,6 @@
 import { and, eq, lt, sql } from 'drizzle-orm';
 import { database } from '../../core/db';
-import { assessmentAnswersTable, assessmentsTable, questionSetsTable, questionsTable } from '../../core/db/schema';
+import { assessmentAnswersTable, assessmentsTable, questionSetsTable, questionsTable, mockRunsTable } from '../../core/db/schema';
 import { invalidRequest, stateConflict, isServiceError, missing } from '../../core/errors';
 import {
   DEADLINE_LENIENCY_SECONDS,
@@ -245,18 +245,6 @@ export async function commitAssessment(
   }));
   const score = graded.filter((row) => row.isCorrect).length;
 
-  if (graded.length > 0) {
-    const rows = graded.map(
-      (row) => sql`(${row.answerId}::uuid, ${row.isCorrect}::boolean, ${row.answeredAt}::timestamp)`,
-    );
-    await database.execute(sql`
-      UPDATE exam_answers AS ea
-      SET is_correct = v.is_correct, answered_at = v.answered_at
-      FROM (VALUES ${sql.join(rows, sql`, `)}) AS v(id, is_correct, answered_at)
-      WHERE ea.id = v.id
-    `);
-  }
-
   // A mock module is not a section — half of one — so it never carries a scaled
   // score of its own; the mock's own row gets the two section scores once all
   // four modules are in.
@@ -275,41 +263,59 @@ export async function commitAssessment(
     (timeSpentSeconds !== undefined && liveCap !== null ? Math.min(timeSpentSeconds, liveCap) : timeSpentSeconds) ??
     exam.timeSpentSeconds;
 
-  const [updated] = await database
-    .update(assessmentsTable)
-    .set({
-      status: 'completed',
-      score,
-      scaledScore,
-      completedAt: new Date(),
-      timeSpentSeconds: resolvedTimeSpent,
-    })
-    // Only an exam still in progress closes. A student's submit and an expiry
-    // close racing each other would otherwise both grade it and both write
-    // mistakes; the loser is refused here.
-    .where(and(eq(assessmentsTable.id, exam.id), eq(assessmentsTable.status, 'in_progress')))
-    .returning();
-  if (!updated) throw invalidRequest('Exam already completed');
+  // All or nothing: if anything here fails the exam stays open and can be submitted again, so a score or a charge
+  // is never lost half way. Every query inside goes through `tx`.
+  const updated = await database.transaction(async (tx) => {
+    // Modules of one mock take turns, so the one that finishes it sees all the others and writes the total
+    if (mockContext) {
+      await tx.select({ id: mockRunsTable.id }).from(mockRunsTable).where(eq(mockRunsTable.id, mockContext.mockTest.id)).for('update');
+    }
 
-  // On the critical path on purpose: the student goes straight to a results page
-  // that reports the mock total, so it must be written before the response
-  // rather than behind it like the AI work below. It re-reads the mock because
-  // the lookup above ran before this module was marked completed.
-  if (mockContext) await mock.sealMockWhenComplete(exam.id);
+    const [closed] = await tx
+      .update(assessmentsTable)
+      .set({
+        status: 'completed',
+        score,
+        scaledScore,
+        completedAt: new Date(),
+        timeSpentSeconds: resolvedTimeSpent,
+      })
+      // Only an exam still in progress closes. A student's submit and an expiry
+      // close racing each other would otherwise both grade it and both write
+      // mistakes; the loser is refused here.
+      .where(and(eq(assessmentsTable.id, exam.id), eq(assessmentsTable.status, 'in_progress')))
+      .returning();
+    if (!closed) throw invalidRequest('Exam already completed');
 
-  // Every wrong answer joins the mistake bank, and every right one clears an
-  // open entry — except in a live exam, whose results stay hidden until the
-  // teacher releases them. Filling the bank at submit would tell that student
-  // which questions they had missed before the teacher had released anything,
-  // so those are recorded on release instead.
-  await mistakes.registerMisstepsForAssessment(exam.id, studentId);
+    if (graded.length > 0) {
+      const rows = graded.map(
+        (row) => sql`(${row.answerId}::uuid, ${row.isCorrect}::boolean, ${row.answeredAt}::timestamp)`,
+      );
+      await tx.execute(sql`
+        UPDATE exam_answers AS ea
+        SET is_correct = v.is_correct, answered_at = v.answered_at
+        FROM (VALUES ${sql.join(rows, sql`, `)}) AS v(id, is_correct, answered_at)
+        WHERE ea.id = v.id
+      `);
+    }
 
-  // A finished practice set is paid for from the price list, once. A mock is paid for once too, from its first module
-  // with an answer, so stopping halfway is not free. Nothing answered means nothing to charge.
-  if (graded.some((row) => row.answeredAt)) {
-    if (mockContext) await recordTestEvent(studentId, 'mock_exam', mockContext.mockTest.id);
-    else if (exam.type === 'individual') await recordTestEvent(studentId, 'practice_section', exam.id);
-  }
+    // The student goes straight to a results page that reports the mock total, so
+    // it is written here rather than behind the response like the AI work below.
+    if (mockContext) await mock.sealMockWhenComplete(exam.id, tx);
+
+    // Every wrong answer joins the mistake bank, and every right one clears an
+    // open entry.
+    await mistakes.registerMisstepsForAssessment(exam.id, studentId, tx);
+
+    // A finished practice set is paid for from the price list, once. A mock is paid for once too, from its first module
+    // with an answer, so stopping halfway is not free. Nothing answered means nothing to charge.
+    if (graded.some((row) => row.answeredAt)) {
+      if (mockContext) await recordTestEvent(studentId, 'mock_exam', mockContext.mockTest.id, tx);
+      else if (exam.type === 'individual') await recordTestEvent(studentId, 'practice_section', exam.id, tx);
+    }
+
+    return closed;
+  });
 
   // Created before responding so the client always has a row to poll.
   const narrativeId = await narrative.addPendingNarrative(exam.id);
