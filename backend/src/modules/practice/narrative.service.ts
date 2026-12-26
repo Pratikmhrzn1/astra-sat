@@ -1,4 +1,4 @@
-import { eq, sql } from 'drizzle-orm';
+import { and, eq, isNotNull, lt, or, sql } from 'drizzle-orm';
 import { database } from '../../core/db';
 import { competencyAccuracy } from '../analytics';
 import { assessmentAnswersTable, assessmentsTable, mockSummariesTable, questionSetsTable, questionsTable } from '../../core/db/schema';
@@ -31,30 +31,51 @@ export function narrativesAvailable(): boolean {
   return isModelReady('narrative');
 }
 
+/** A blank exam has nothing to analyse, so it never costs an AI call. */
+async function hasAnswers(examId: string): Promise<boolean> {
+  const [row] = await database
+    .select({ id: assessmentAnswersTable.id })
+    .from(assessmentAnswersTable)
+    .where(and(eq(assessmentAnswersTable.examId, examId), isNotNull(assessmentAnswersTable.answeredAt)))
+    .limit(1);
+  return !!row;
+}
+
 export async function addPendingNarrative(examId: string): Promise<string | null> {
-  if (!narrativesAvailable()) return null;
+  if (!narrativesAvailable() || !(await hasAnswers(examId))) return null;
   const [row] = await database.insert(mockSummariesTable).values({ examId }).returning({ id: mockSummariesTable.id });
   return row.id;
 }
 
-/** Resets an existing narrative to `pending`, or creates one. Used by retry. */
-export async function clearNarrative(examId: string): Promise<string> {
-  const [existing] = await database
-    .select({ id: mockSummariesTable.id })
-    .from(mockSummariesTable)
-    .where(eq(mockSummariesTable.examId, examId))
-    .limit(1);
+/**
+ * For retry: puts a `failed` summary back to `pending`, or creates a missing one. Every run is a paid AI call, so a
+ * finished summary, or one still being written, is left alone (null). `pending` for over two minutes means the run was
+ * lost, so that can be retried too. The single conditional update lets only one of two clicks through.
+ */
+export async function clearNarrative(examId: string): Promise<string | null> {
+  if (!(await hasAnswers(examId))) return null;
 
-  if (!existing) {
-    const [row] = await database.insert(mockSummariesTable).values({ examId }).returning({ id: mockSummariesTable.id });
-    return row.id;
-  }
+  const [created] = await database
+    .insert(mockSummariesTable)
+    .values({ examId })
+    .onConflictDoNothing()
+    .returning({ id: mockSummariesTable.id });
+  if (created) return created.id;
 
-  await database
+  const [reset] = await database
     .update(mockSummariesTable)
-    .set({ status: 'pending', content: {}, modelUsed: '', latencyMs: null, costUsd: null })
-    .where(eq(mockSummariesTable.id, existing.id));
-  return existing.id;
+    .set({ status: 'pending', content: {}, modelUsed: '', latencyMs: null, costUsd: null, createdAt: sql`now()` })
+    .where(
+      and(
+        eq(mockSummariesTable.examId, examId),
+        or(
+          eq(mockSummariesTable.status, 'failed'),
+          and(eq(mockSummariesTable.status, 'pending'), lt(mockSummariesTable.createdAt, sql`now() - interval '2 minutes'`)),
+        ),
+      ),
+    )
+    .returning({ id: mockSummariesTable.id });
+  return reset?.id ?? null;
 }
 
 export async function loadNarrative(examId: string) {

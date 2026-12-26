@@ -114,7 +114,7 @@ describe('what a mock costs', () => {
     };
     await sitModule(englishExam.id, englishQuestions);
     await sitModule(mathExam.id, mathQuestions);
-    expect(await events()).toHaveLength(0); // modules alone cost nothing
+    expect(await events()).toHaveLength(1); // the mock is paid for from its first answered module
     if (!finishAll) return mockTest.id as string;
     for (const exam of [englishExam, mathExam]) {
       const next = await api().post(`/api/student/mock-tests/${mockTest.id}/next-module`).set(authed(s)).send({ submittedExamId: exam.id });
@@ -124,7 +124,7 @@ describe('what a mock costs', () => {
     return mockTest.id as string;
   }
 
-  it('a finished mock is charged once, when its last module is submitted', async () => {
+  it('a finished mock is charged once', async () => {
     const id = await playMock({ finishAll: true });
     const rows = await events();
     expect(rows).toHaveLength(1);
@@ -133,8 +133,17 @@ describe('what a mock costs', () => {
     expect(rows.some((r) => r.kind === 'practice_section')).toBe(false);
   });
 
-  it('a mock that is left half way costs nothing', async () => {
-    await playMock({ finishAll: false });
+  it('a mock that is left half way is charged too', async () => {
+    const id = await playMock({ finishAll: false });
+    const rows = await events();
+    expect(rows).toHaveLength(1);
+    expect(rows[0]).toMatchObject({ kind: 'mock_exam', refId: id });
+  });
+
+  it('a module handed in empty costs nothing', async () => {
+    const start = await api().post('/api/student/mock-tests').set(authed(s)).expect(201);
+    await api().get(`/api/student/exams/${start.body.englishExam.id}?open=1`).set(authed(s)).expect(200);
+    expect((await submit(start.body.englishExam.id)).status).toBe(200);
     expect(await events()).toHaveLength(0);
   });
 });
@@ -237,6 +246,14 @@ describe('AI calls are written down', () => {
     aiReplies = [{ content: '{"narrative":"ok"}', cost: 0.0006 }];
     await submit(practice.exam.id, allA(practice.questions));
     await vi.waitFor(async () => expect((await aiEvents()).map((r) => r.feature)).toEqual(['narrative']));
+  });
+
+  it('a blank set starts no narrative', async () => {
+    Object.assign(settings.ai.models, { narrative: 'openai/gpt-4o-mini' });
+    const practice = await openPractice('English practice');
+    expect((await submit(practice.exam.id)).status).toBe(200);
+    const res = await api().get(`/api/student/exams/${practice.exam.id}/narrative`).set(authed(s));
+    expect(res.status).toBe(404);
   });
 
   it('with no balance the narrative waits instead of spending', async () => {

@@ -135,7 +135,8 @@ sittingsStudentRoutes.post(
 
     const { narrativeId, exam } = await exams.reRunNarrative(req.params.examId, sessionUserId(req));
     res.json({ ok: true });
-    narrative.produceNarrativeInBackground(exam.id, narrativeId, exam);
+    // null: there was nothing to redo, and the page will read what is there
+    if (narrativeId) narrative.produceNarrativeInBackground(exam.id, narrativeId, exam);
   }),
 );
 

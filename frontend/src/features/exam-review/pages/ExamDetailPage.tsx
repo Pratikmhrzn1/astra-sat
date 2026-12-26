@@ -348,8 +348,8 @@ export default function AssessmentDetail() {
         </div>
       )}
 
-      {/* Performance narrative */}
-      {aiEnabled && (
+      {/* Performance narrative: a blank exam has none */}
+      {aiEnabled && results.some((r) => r.selectedAnswer || r.selectedAnswerText?.trim()) && (
         <SummaryPane
           narrative={narrativeData}
           failed={narrativeError || (pollCountRef.current >= 10 && narrativeData?.status === 'pending')}

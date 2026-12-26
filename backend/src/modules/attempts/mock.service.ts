@@ -10,7 +10,6 @@ import {
   toSectionResult,
   toCompositeResult,
 } from '../exams';
-import { recordTestEvent } from '../billing';
 
 /**
  * Adaptive mock tests.
@@ -371,7 +370,7 @@ export async function sealMockWhenComplete(examId: string): Promise<void> {
   const rwScore = scaleSection(modules.filter((m) => m.subject === 'english'));
   const mathScore = scaleSection(modules.filter((m) => m.subject === 'math'));
 
-  const sealed = await database
+  await database
     .update(mockRunsTable)
     .set({
       rwScore,
@@ -380,18 +379,7 @@ export async function sealMockWhenComplete(examId: string): Promise<void> {
       status: 'completed',
       completedAt: new Date(),
     })
-    .where(and(eq(mockRunsTable.id, mockTest.id), eq(mockRunsTable.status, 'in_progress')))
-    .returning({ id: mockRunsTable.id });
-
-  // A finished mock is paid for from the price list, once (one row per mock). A mock with no answer at all is free.
-  if (sealed.length > 0) {
-    const answered = await database.execute(sql`
-      SELECT 1 FROM exam_answers WHERE answered_at IS NOT NULL AND exam_id IN (
-        ${mockTest.englishExamId}, ${mockTest.englishM2ExamId}, ${mockTest.mathExamId}, ${mockTest.mathM2ExamId}
-      ) LIMIT 1
-    `);
-    if (answered.rows.length > 0) await recordTestEvent(mockTest.studentId, 'mock_exam', mockTest.id);
-  }
+    .where(and(eq(mockRunsTable.id, mockTest.id), eq(mockRunsTable.status, 'in_progress')));
 }
 
 /** Raw totals across a section's two modules, scaled against its adaptive path. */

@@ -304,10 +304,11 @@ export async function commitAssessment(
   // so those are recorded on release instead.
   await mistakes.registerMisstepsForAssessment(exam.id, studentId);
 
-  // A finished practice set is paid for from the price list, once. A mock is charged when its last module is
-  // submitted (see mock.service sealMockWhenComplete). Nothing answered means nothing to charge.
-  if (exam.type === 'individual' && graded.some((row) => row.answeredAt)) {
-    await recordTestEvent(studentId, 'practice_section', exam.id);
+  // A finished practice set is paid for from the price list, once. A mock is paid for once too, from its first module
+  // with an answer, so stopping halfway is not free. Nothing answered means nothing to charge.
+  if (graded.some((row) => row.answeredAt)) {
+    if (mockContext) await recordTestEvent(studentId, 'mock_exam', mockContext.mockTest.id);
+    else if (exam.type === 'individual') await recordTestEvent(studentId, 'practice_section', exam.id);
   }
 
   // Created before responding so the client always has a row to poll.
