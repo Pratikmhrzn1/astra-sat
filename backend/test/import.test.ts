@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { and, eq, isNotNull } from 'drizzle-orm';
@@ -104,6 +105,65 @@ describe('loading questions from astra-editor', () => {
     expect((await api().post('/api/import/content').set('X-Import-Key', 'wrong').send(sampleFile())).status).toBe(401);
     const s = await signIn();
     expect((await api().post('/api/import/content').set(authed(s)).send(sampleFile())).status).toBe(401);
+  });
+});
+
+describe('sets taken back in the editor', () => {
+  const titles = async (s: Awaited<ReturnType<typeof signIn>>) =>
+    ((await api().get('/api/student/question-sets').set(authed(s))).body as { title: string }[]).map((c) => c.title);
+
+  /** The file the editor sends when "English practice" is no longer published. */
+  async function withoutEnglish() {
+    const id = (await database.select().from(questionSetsTable)).find((x) => x.title === 'English practice')!.id;
+    const file = sampleFile();
+    file.sets.shift();
+    return { id, body: { ...file, unpublished: [id, randomUUID()] } };
+  }
+
+  /** The same sets with their ids, so they can be sent again. */
+  async function publishedFile() {
+    await post(sampleFile());
+    const s = await signIn();
+    return { s, ...(await withoutEnglish()) };
+  }
+
+  it('are hidden from students, and come back when published again', async () => {
+    const { s, id, body } = await publishedFile();
+    expect((await post(body, '?dryRun=1')).status).toBe(200);
+    expect(await titles(s)).toContain('English practice');
+
+    const res = await post(body);
+    expect(res.status).toBe(201);
+    expect(res.body.data).toMatchObject({ updated: 1, problems: [] });
+    expect(await titles(s)).not.toContain('English practice');
+    await api().post('/api/student/exams').set(authed(s)).send({ setId: id }).expect(404);
+    await api().post('/api/student/exams/topic').set(authed(s)).send({ subject: 'english', skillCode: 'inference', count: 5 }).expect(400);
+
+    await post(sampleFile());
+    expect(await titles(s)).toContain('English practice');
+  });
+
+  it('can be sent with no published set at all', async () => {
+    const { s, id } = await publishedFile();
+    const res = await post({ format: 'astra-sat', version: 1, sets: [], unpublished: [id] });
+    expect(res.status).toBe(201);
+    expect(await titles(s)).not.toContain('English practice');
+  });
+
+  it('leave an exam already started working, and drop out of the mistake bank', async () => {
+    const { s, id, body } = await publishedFile();
+    const open = (await api().post('/api/student/exams').set(authed(s)).send({ setId: id }).expect(201)).body;
+    const done = (await api().post('/api/student/exams').set(authed(s)).send({ setId: id }).expect(201)).body;
+    const wrong = [{ questionId: done.questions[0].id, selectedAnswer: 'b' }];
+    await api().post(`/api/student/exams/${done.exam.id}/submit`).set(authed(s)).send({ answers: wrong }).expect(200);
+
+    await post(body);
+    await api().get(`/api/student/exams/${open.exam.id}`).set(authed(s)).expect(200);
+    await api().post(`/api/student/exams/${open.exam.id}/submit`).set(authed(s)).send({ answers: wrong }).expect(200);
+    await api().get(`/api/student/exams/${done.exam.id}/results`).set(authed(s)).expect(200);
+    expect((await api().get('/api/student/mistakes').set(authed(s))).body).toEqual([]);
+    expect((await api().get('/api/student/mistakes/summary').set(authed(s))).body).toEqual([]);
+    await api().post('/api/student/mistakes/practice').set(authed(s)).send({}).expect(400);
   });
 });
 

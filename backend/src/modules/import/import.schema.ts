@@ -70,6 +70,8 @@ export type FileSet = z.output<typeof setSchema>;
 export const fileSchema = z.object({
   format: z.literal(SAT_FORMAT),
   version: z.literal(1),
-  sets: z.array(setSchema).min(1).max(2000),
-});
+  sets: z.array(setSchema).max(2000),
+  // Sets that are draft or archived in the editor: hidden from students if they are here
+  unpublished: z.array(z.string().uuid()).max(10000).default([]),
+}).refine((f) => f.sets.length > 0 || f.unpublished.length > 0, { message: 'has no sets', path: ['sets'] });
 export type SatFile = z.output<typeof fileSchema>;

@@ -74,6 +74,16 @@ export async function importContent(raw: unknown, { dryRun }: { dryRun: boolean 
         const result = await upsertSet(tx, set);
         report[result] += 1;
       }
+      // Archived, so every list of things to start leaves them out; exams already taken stay readable, and sending
+      // the set again as published brings it back
+      if (parsed.data.unpublished.length) {
+        const hidden = await tx
+          .update(questionSetsTable)
+          .set({ archivedAt: new Date(), updatedAt: new Date() })
+          .where(and(inArray(questionSetsTable.id, parsed.data.unpublished), isNull(questionSetsTable.archivedAt)))
+          .returning({ id: questionSetsTable.id });
+        report.updated += hidden.length;
+      }
       // A dry run does everything, counts what would change, and then undoes it
       if (dryRun) throw new Rollback();
     });

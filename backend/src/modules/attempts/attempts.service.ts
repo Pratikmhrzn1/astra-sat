@@ -45,12 +45,12 @@ export async function openAssessment(studentId: string, { setId, type }: StartAs
  * Loads an exam for the player, plus the mock it belongs to (if any) so the
  * client can chain from one section to the next without a second round trip.
  */
-export async function fetchAssessment(examId: string, studentId: string, { open = false }: { open?: boolean } = {}) {
+export async function fetchAssessment(examId: string, studentId: string) {
   let exam = await repo.loadOwnedAssessment(examId, studentId);
   if (!exam) throw missing('Exam not found');
 
-  // Opening starts a mock module's clock; any read closes an expired exam.
-  const deadline = await settleDeadline(exam, { open });
+  // Reading a mock module's questions starts its clock; any read closes an expired exam.
+  const deadline = await settleDeadline(exam);
   if (exam.status === 'in_progress' && isBeyondLeniency(deadline)) {
     await closeExpiredAssessment(exam.id, studentId);
     exam = (await repo.loadOwnedAssessment(examId, studentId))!;
@@ -99,7 +99,7 @@ export async function fetchAssessment(examId: string, studentId: string, { open 
      * a new tab lost its place in the adaptive chain.
      */
     mockSection: slot ? (`${slot.subject}_m${slot.module}` as const) : null,
-    /** When this attempt ends, or null if untimed / not yet opened. The client counts down to this. */
+    /** When this attempt ends, or null if untimed. The client counts down to this. */
     deadlineAt: deadline ? deadline.toISOString() : null,
     /** Lets the client correct for a wrong device clock. */
     serverNow: new Date().toISOString(),
@@ -131,7 +131,7 @@ export async function closeExpiredAssessment(examId: string, studentId: string):
 export async function closeWhenExpired(examId: string, studentId: string): Promise<void> {
   const exam = await repo.loadOwnedAssessment(examId, studentId);
   if (!exam || exam.status !== 'in_progress') return;
-  if (isBeyondLeniency(await settleDeadline(exam, { open: false }))) await closeExpiredAssessment(examId, studentId);
+  if (isBeyondLeniency(await settleDeadline(exam))) await closeExpiredAssessment(examId, studentId);
 }
 
 /**
@@ -154,7 +154,7 @@ export async function storeAnswers(
 
   // Past the deadline (plus grace) nothing more is accepted: the exam is graded
   // on what was saved in time, and this late write is refused.
-  const deadline = await settleDeadline(exam, { open: false });
+  const deadline = await settleDeadline(exam);
   if (isBeyondLeniency(deadline)) {
     await closeExpiredAssessment(examId, studentId);
     throw stateConflict('Time is up — this section has been submitted.');
@@ -255,7 +255,7 @@ export async function commitAssessment(
 
   // Timed by its own limit: computed from the deadline. A live section (timed by
   // its session) keeps the client figure, capped at the time it could have had.
-  const deadline = await settleDeadline(exam, { open: false });
+  const deadline = await settleDeadline(exam);
   const fromServer = serverElapsedSeconds(exam, deadline);
   const liveCap = deadline ? Math.max(0, Math.round((deadline.getTime() - exam.startedAt.getTime()) / 1000)) : null;
   const resolvedTimeSpent =
@@ -360,7 +360,12 @@ export async function fetchResults(examId: string, studentId: string) {
   return {
     exam,
     set: set[0] ?? null,
-    results,
+    // A blank is neither right nor wrong on the report, and its answer key is not given away
+    results: results.map((row) =>
+      isAnswered(row.selectedAnswer, row.selectedAnswerText)
+        ? row
+        : { ...row, isCorrect: null, correctAnswer: null, correctAnswerText: null, explanation: null },
+    ),
     mock: mockContext
       ? {
           id: mockContext.mockTest.id,

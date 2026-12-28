@@ -47,8 +47,6 @@ export async function acknowledgeAnswer(
   examId: string,
   questionId: string,
   payload: {
-    selectedAnswer?: string | null;
-    selectedAnswerText?: string | null;
     confidence: 'sure' | 'eliminated' | 'guessed';
     reasoning?: string;
   },

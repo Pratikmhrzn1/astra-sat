@@ -1,8 +1,6 @@
 import { z } from 'zod';
 
 export const confirmAnswerRules = z.object({
-  selectedAnswer: z.enum(['a', 'b', 'c', 'd']).nullable().optional(),
-  selectedAnswerText: z.string().max(200).nullable().optional(),
   confidence: z.enum(['sure', 'eliminated', 'guessed']),
   reasoning: z.string().max(1000).optional(),
 });

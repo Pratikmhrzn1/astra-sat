@@ -1,17 +1,18 @@
 import { and, eq } from 'drizzle-orm';
 import { database } from '../../core/db';
-import { chatMessagesTable, chatSessionsTable, assessmentsTable, passagesTable, questionSetsTable, questionsTable } from '../../core/db/schema';
+import { chatMessagesTable, chatSessionsTable, assessmentsTable, assessmentAnswersTable, passagesTable, questionSetsTable, questionsTable } from '../../core/db/schema';
 import { invalidRequest, missing, rateLimited } from '../../core/errors';
-import { tutorBudget, requestChatReply } from '../ai';
+import { isAnswered } from '../exams';
+import { tutorBudget, chatDailyBudget, requestChatReply } from '../ai';
 import type { ChatPayload } from './practice.schemas';
 
 /**
- * The doubt-solving tutor, available while reviewing a practice exam.
+ * The doubt-solving tutor, for a practice exam or a submitted mock module.
  *
  * Scope is enforced in three places, because a general-purpose chatbot attached
  * to a school account is a liability: a keyword guard answers obvious off-topic
  * asks with no model call at all, the system prompt constrains the subject, and
- * sessions are tied to a practice exam the student owns.
+ * sessions are tied to an exam the student owns.
  */
 
 const OFF_TOPIC_KEYWORDS = ['essay', 'homework', 'physics', 'chemistry', 'history essay', 'college application'];
@@ -62,6 +63,13 @@ export async function dispatchMessage(studentId: string, input: ChatPayload): Pr
     return { sessionId: sessionId ?? null, assistantMessage: OFF_TOPIC_REPLY };
   }
 
+  const today = chatDailyBudget.consume(studentId, 1);
+  if (!today.allowed) {
+    throw rateLimited('You have used all your tutor messages for today. Please try again tomorrow.', {
+      retryAfterSeconds: today.retryAfterSeconds,
+    });
+  }
+
   const budget = tutorBudget.consume(studentId, 1);
   if (!budget.allowed) {
     throw rateLimited(
@@ -107,7 +115,7 @@ export async function dispatchMessage(studentId: string, input: ChatPayload): Pr
 /**
  * Finds or creates the session for this conversation.
  *
- * There is one session per practice attempt, so a student moving between
+ * There is one session per exam, so a student moving between
  * questions keeps their context instead of restarting; the session's
  * `questionId` follows them, which is what keeps the system prompt aimed at
  * whatever they are looking at now.
@@ -123,23 +131,18 @@ async function resolveSession(
       .where(and(eq(chatSessionsTable.id, sessionId), eq(chatSessionsTable.studentId, studentId)))
       .limit(1);
     if (!session) throw missing('Session not found');
+    await assertMayAsk(studentId, session.examId, questionId ?? session.questionId);
     return retargetQuestion(session, questionId);
   }
 
   if (!examId) throw invalidRequest('examId required to start a new chat session');
-
-  const [exam] = await database
-    .select({ id: assessmentsTable.id })
-    .from(assessmentsTable)
-    .where(and(eq(assessmentsTable.id, examId), eq(assessmentsTable.studentId, studentId), eq(assessmentsTable.type, 'individual')))
-    .limit(1);
-  if (!exam) throw missing('Exam not found or not a practice session');
 
   const [existing] = await database
     .select()
     .from(chatSessionsTable)
     .where(and(eq(chatSessionsTable.examId, examId), eq(chatSessionsTable.studentId, studentId)))
     .limit(1);
+  await assertMayAsk(studentId, examId, questionId ?? existing?.questionId ?? null);
   if (existing) return retargetQuestion(existing, questionId);
 
   const [created] = await database
@@ -147,6 +150,30 @@ async function resolveSession(
     .values({ examId, studentId, questionId: questionId ?? null })
     .returning();
   return created;
+}
+
+/**
+ * A practice exam is open to the tutor. A mock module only once it is handed in, and only about a question the
+ * student answered: the tutor would otherwise solve the test, or give away the answer to a blank.
+ */
+async function assertMayAsk(studentId: string, examId: string, questionId: string | null) {
+  const [exam] = await database
+    .select({ type: assessmentsTable.type, status: assessmentsTable.status })
+    .from(assessmentsTable)
+    .where(and(eq(assessmentsTable.id, examId), eq(assessmentsTable.studentId, studentId)))
+    .limit(1);
+  if (!exam) throw missing('Exam not found');
+  if (exam.type === 'individual') return;
+  if (exam.status !== 'completed') throw invalidRequest('Submit the exam first to ask the tutor');
+
+  const [answer] = questionId
+    ? await database
+        .select({ selectedAnswer: assessmentAnswersTable.selectedAnswer, selectedAnswerText: assessmentAnswersTable.selectedAnswerText })
+        .from(assessmentAnswersTable)
+        .where(and(eq(assessmentAnswersTable.examId, examId), eq(assessmentAnswersTable.questionId, questionId)))
+        .limit(1)
+    : [];
+  if (!answer || !isAnswered(answer.selectedAnswer, answer.selectedAnswerText)) throw invalidRequest('You did not answer this question');
 }
 
 async function retargetQuestion(session: typeof chatSessionsTable.$inferSelect, questionId?: string) {

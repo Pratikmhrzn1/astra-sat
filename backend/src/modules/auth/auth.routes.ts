@@ -5,7 +5,7 @@ import { z } from 'zod';
 import { settings } from '../../core/config/env';
 import { wrapAsync } from '../../core/http/async-handler';
 import { requireSession, sessionUserId } from '../../core/http/middleware/auth';
-import { notAuthenticated, notPermitted } from '../../core/errors';
+import { ServiceError, notAuthenticated, notPermitted, stateConflict } from '../../core/errors';
 import * as auth from './auth.service';
 
 const REFRESH_COOKIE = 'sat_refresh';
@@ -74,9 +74,12 @@ accountRoutes.post(
     try {
       sendSession(res, await auth.refresh(readCookie(req), clientInfo(req)));
     } catch (err) {
-      // A token another tab just rotated is kept; anything else means the cookie is no use any more
-      if (!(err instanceof auth.StaleRefreshTokenError)) res.clearCookie(REFRESH_COOKIE, cookieOptions);
-      if (err instanceof auth.StaleRefreshTokenError) throw notAuthenticated(err.message);
+      // Another tab renewed a moment ago: the browser already has the new cookie, so try again
+      if (err instanceof auth.StaleRefreshTokenError) throw stateConflict(err.message);
+      // Only a login that is really over loses its cookie, not one that hit a database or Astra fault
+      if (err instanceof ServiceError && (err.kind === 'unauthorized' || err.kind === 'forbidden')) {
+        res.clearCookie(REFRESH_COOKIE, cookieOptions);
+      }
       throw err;
     }
   }),

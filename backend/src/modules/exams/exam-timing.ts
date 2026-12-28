@@ -13,9 +13,10 @@ import { assessmentsTable } from '../../core/db/schema';
  * Two kinds of exam:
  *
  *  - **Mock modules** get the real test's limits — 32 minutes for Reading and
- *    Writing, 35 for Math. The deadline is stamped when the module is first
- *    *opened*, not when it is created: Math Module 1 is created when the mock
- *    starts but taken an hour later.
+ *    Writing, 35 for Math. The deadline is stamped the first time the module's
+ *    questions are read (or an answer saved), not when it is created: Math
+ *    Module 1 is created when the mock starts but taken an hour later. Nothing
+ *    else hands the questions out, so the clock cannot be skipped.
  *  - **Practice** is untimed on the server. Its optional countdown is a
  *    convenience, and those scores count as self-study.
  *
@@ -47,15 +48,12 @@ async function isMockModule(examId: string): Promise<boolean> {
 }
 
 /**
- * The exam's deadline, or null if it is untimed or not yet started.
+ * The exam's deadline, or null if it is untimed.
  *
- * Persists what it works out, once: a mock module's deadline is stamped on first open. The stamp is a
- * conditional UPDATE, so two tabs opening the same module at once agree on one
- * deadline. Pass `open: false` for any read that is not the student actually
- * sitting down to the exam — the player pre-fetches the next section, and that
- * must not start its clock.
+ * Persists what it works out, once: a mock module's deadline is stamped the first time this is called for it.
+ * The stamp is a conditional UPDATE, so two tabs opening the same module at once agree on one deadline.
  */
-export async function settleDeadline(exam: ExamRow, { open }: { open: boolean }): Promise<Date | null> {
+export async function settleDeadline(exam: ExamRow): Promise<Date | null> {
   if (exam.deadlineAt) return exam.deadlineAt;
   if (exam.status !== 'in_progress') return null;
 
@@ -65,7 +63,7 @@ export async function settleDeadline(exam: ExamRow, { open }: { open: boolean })
     limit = moduleCapFor(exam.type);
     await database.update(assessmentsTable).set({ timeLimitSeconds: limit }).where(eq(assessmentsTable.id, exam.id));
   }
-  if (limit === null || !open) return null;
+  if (limit === null) return null;
 
   await database
     .update(assessmentsTable)

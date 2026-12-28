@@ -17,6 +17,7 @@ import type { FeedbackOutcome, FeedbackInput, FeedbackKind } from './ai.types';
  * consumes nothing.
  */
 export const tutorBudget = new FixedWindowBudget(settings.ai.rateLimit.calls, settings.ai.rateLimit.windowMs);
+export const chatDailyBudget = new FixedWindowBudget(settings.ai.chat.perDay, 24 * 60 * 60 * 1000);
 
 const BUILDERS: Record<FeedbackKind, (ctx: FeedbackInput) => PromptSpec> = {
   reasoning_checkpoint: composeReasoningCheckpoint,

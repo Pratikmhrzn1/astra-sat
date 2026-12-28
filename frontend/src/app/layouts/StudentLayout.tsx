@@ -1,4 +1,6 @@
+import { useQuery } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
+import { fetchConfig } from '@/features/auth/api';
 import RootFrame, { type FrameMenuItem } from './AppShell';
 
 const NAV: FrameMenuItem[] = [
@@ -57,14 +59,27 @@ const SettingsIcon = (
   </svg>
 );
 
+const ReportIcon = (
+  <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d="M5 21V4M5 4h11l-2 4 2 4H5"/>
+  </svg>
+);
+
 export default function LearnerLayout() {
   const navigate = useNavigate();
+  // the report form lives on Astra
+  const { data: config } = useQuery({ queryKey: ['config'], queryFn: fetchConfig, meta: { handlesError: true } });
 
   return (
     <RootFrame
       nav={NAV}
       tabPaths={['/student/dashboard', '/student/exams', '/student/mock-test', '/student/results']}
       profileSubtitle="Account"
+      utilityAction={config && {
+        label: 'Report a problem',
+        icon: ReportIcon,
+        onClick: () => window.open(new URL('/report?exam=sat', config.metaUrl), '_blank', 'noopener'),
+      }}
       menuActions={[{ label: 'Account settings', icon: SettingsIcon, onClick: () => navigate('/student/settings') }]}
     />
   );

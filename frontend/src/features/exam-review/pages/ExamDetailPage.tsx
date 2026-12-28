@@ -1,3 +1,5 @@
+import { isAxiosError } from 'axios';
+import { fetchApiError } from '@/shared/api/http';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useQueries, useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
@@ -174,8 +176,8 @@ export default function AssessmentDetail() {
       const result = await dispatchChatMessage({ sessionId: chatSessionId ?? undefined, userMessage: msg, examId: activeExamId, questionId: chatQuestionId });
       if (!chatSessionId) setChatSessionId(result.sessionId);
       setChatMessages((prev) => [...prev, { role: 'assistant', content: result.assistantMessage }]);
-    } catch {
-      setChatError("Couldn't reach the tutor right now — try again in a moment.");
+    } catch (err) {
+      setChatError(isAxiosError(err) && err.response?.status === 429 ? fetchApiError(err) : "Couldn't reach the tutor right now — try again in a moment.");
       setChatMessages((prev) => prev.slice(0, -1));
     } finally {
       setChatLoading(false);
@@ -281,6 +283,8 @@ export default function AssessmentDetail() {
         onPending={(next) => setAiPending((p) => ({ ...p, [qId]: next }))}
         aiLoading={!!aiLoading[qId]}
         onGetGuidance={() => handleAiGuidance(qId)}
+        // on a mock the tutor only takes questions the student answered
+        canAsk={isPractice || r.isCorrect !== null}
         chatActive={chatQuestionId === qId}
         onToggleChat={() => setChatQuestionId(chatQuestionId === qId ? null : qId)}
       />

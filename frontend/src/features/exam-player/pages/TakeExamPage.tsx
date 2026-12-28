@@ -116,15 +116,14 @@ export default function TakeAssessment() {
 
   const { data, isLoading, isError, error: loadError, refetch } = useQuery({
     queryKey: ['student', 'exam', examId],
-    // The player opening the exam is what starts a timed module's clock.
-    queryFn: () => fetchAssessment(examId!, { open: true }),
+    queryFn: () => fetchAssessment(examId!),
     enabled: !!examId,
     meta: { handlesError: true },
   });
 
-  // Capture where the Math section starts; pre-fetch it so the English→Math
-  // transition is instant; also clear any overlay once new exam data has arrived
-  // (for the regular submit path).
+  // Capture where the Math section starts; also clear any overlay once new exam
+  // data has arrived (for the regular submit path). The next section is not
+  // fetched ahead: reading it would start its clock.
   useEffect(() => {
     if (!data) return;
     // A cached read of the previous exam can land before the new one's; ignore it.
@@ -145,19 +144,11 @@ export default function TakeAssessment() {
     const chainTarget = data.mathExamId ?? locationState?.mathExamId ?? null;
     mathExamIdRef.current =
       !mockSectionRef.current && data.exam.type === 'mock_english' && chainTarget !== examId ? chainTarget : null;
-    if (data.mathExamId && data.mathExamId !== examId) {
-      queryClient.prefetchQuery({
-        queryKey: ['student', 'exam', data.mathExamId],
-        queryFn: () => fetchAssessment(data.mathExamId!),
-        // A failed warm-up is harmless: the section loads normally when opened.
-        meta: { handlesError: true },
-      });
-    }
     if (transitioningRef.current) {
       transitioningRef.current = false;
       setTransitioning(false);
     }
-  }, [data, queryClient]);
+  }, [data]);
 
   // After data loads: set up the clock, then restore answers once per exam.
   useEffect(() => {
@@ -173,9 +164,8 @@ export default function TakeAssessment() {
       setTimerEnabled(true);
       timerEnabledRef.current = true;
     } else if (data.exam.type !== 'individual') {
-      // Timed section whose deadline is not known yet (a pre-fetched read); the
-      // refetch that opens it supplies one. Live exams without one fall back to
-      // the session start the lobby passed along.
+      // A timed section without a server deadline: live exams fall back to the
+      // session start the lobby passed along.
       setTimerEnabled(true);
       timerEnabledRef.current = true;
       if (isLiveExam && locationState?.sectionStartedAt) {
@@ -311,7 +301,7 @@ export default function TakeAssessment() {
     submitMutation.mutate();
   };
 
-  // Mock English → Math: navigate instantly (Math data is pre-fetched), submit Section 1 in background.
+  // Mock English → Math: navigate at once, submit Section 1 in background.
   // Uses refs so this is safe to call from inside timer callbacks.
   const handleNextSection = useCallback(() => {
     const mathId = mathExamIdRef.current;

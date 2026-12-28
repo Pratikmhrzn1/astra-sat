@@ -8,7 +8,7 @@ import {
   competenciesTable,
 } from '../../core/db/schema';
 import { invalidRequest } from '../../core/errors';
-import { buildAssessmentWithSheet } from '../exams';
+import { buildAssessmentWithSheet, isAnswered } from '../exams';
 import type { MisstepPracticePayload } from './mistakes.schemas';
 
 /**
@@ -89,6 +89,9 @@ export async function registerMisstepsForAssessment(examId: string, studentId: s
   }
 }
 
+/** Sets taken back in the editor (archived or draft) drop out of the bank until they are published again. */
+const setIsPublished = and(isNull(questionSetsTable.archivedAt), eq(questionSetsTable.isDraft, false))!;
+
 export interface MisstepFilters {
   subject?: 'english' | 'math';
   skillCode?: string;
@@ -98,19 +101,18 @@ export interface MisstepFilters {
 /**
  * The bank itself.
  *
- * The correct answer and explanation are included: these questions come from
- * exams the student has already completed and reviewed, so withholding them here
- * would hide something they have already been shown — and a worklist you cannot
- * learn from is just a list of failures.
+ * The correct answer and explanation are included for questions the student
+ * answered: those come from exams already completed and reviewed, and a worklist
+ * you cannot learn from is just a list of failures.
  */
 export async function collectMissteps(studentId: string, filters: MisstepFilters) {
-  const conditions = [eq(misstepsTable.studentId, studentId)];
+  const conditions = [eq(misstepsTable.studentId, studentId), setIsPublished];
   if (filters.subject) conditions.push(eq(questionSetsTable.subject, filters.subject));
   if (filters.skillCode) conditions.push(eq(questionsTable.skillCode, filters.skillCode));
   if (filters.status === 'open') conditions.push(isNull(misstepsTable.resolvedAt));
   if (filters.status === 'resolved') conditions.push(isNotNull(misstepsTable.resolvedAt));
 
-  return database
+  const rows = await database
     .select({
       questionId: questionsTable.id,
       questionType: questionsTable.questionType,
@@ -150,6 +152,11 @@ export async function collectMissteps(studentId: string, filters: MisstepFilters
     .leftJoin(assessmentAnswersTable, eq(misstepsTable.examAnswerId, assessmentAnswersTable.id))
     .where(and(...conditions))
     .orderBy(sql`${misstepsTable.missCount} DESC, ${misstepsTable.lastMissedAt} DESC`);
+
+  // Left blank: the question stays in the bank to practise, without its answer key
+  return rows.map((row) =>
+    isAnswered(row.selectedAnswer, row.selectedAnswerText) ? row : { ...row, correctAnswer: null, correctAnswerText: null, explanation: null },
+  );
 }
 
 /** Open counts per domain, for the summary strip above the list. */
@@ -164,7 +171,7 @@ export async function fetchMisstepSummary(studentId: string) {
     .innerJoin(questionsTable, eq(misstepsTable.questionId, questionsTable.id))
     .innerJoin(questionSetsTable, eq(questionsTable.setId, questionSetsTable.id))
     .leftJoin(competenciesTable, eq(questionsTable.skillCode, competenciesTable.code))
-    .where(and(eq(misstepsTable.studentId, studentId), isNull(misstepsTable.resolvedAt)))
+    .where(and(eq(misstepsTable.studentId, studentId), isNull(misstepsTable.resolvedAt), setIsPublished))
     .groupBy(sql`COALESCE(${competenciesTable.parentCode}, ${competenciesTable.code})`, questionSetsTable.subject)
     .orderBy(sql`count(*) DESC`);
 }
@@ -181,7 +188,7 @@ export async function fetchMisstepSummary(studentId: string) {
  * than building a bespoke quiz.
  */
 export async function openMisstepPractice(studentId: string, input: MisstepPracticePayload) {
-  const conditions = [eq(misstepsTable.studentId, studentId), isNull(misstepsTable.resolvedAt)];
+  const conditions = [eq(misstepsTable.studentId, studentId), isNull(misstepsTable.resolvedAt), setIsPublished];
   if (input.subject) conditions.push(eq(questionSetsTable.subject, input.subject));
   if (input.skillCode) conditions.push(eq(questionsTable.skillCode, input.skillCode));
 

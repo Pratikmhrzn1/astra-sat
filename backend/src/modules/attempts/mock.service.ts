@@ -82,7 +82,8 @@ async function createSectionExam(studentId: string, setId: string, subject: Subj
     timeLimitSeconds: MOCK_MODULE_CAP_SECONDS[subject],
   });
 
-  return { exam, questions: repo.withPublicImageLinks(questionRows) };
+  // The questions are not returned: they are read through the exam, which starts its clock
+  return { exam };
 }
 
 export async function openMockTest(studentId: string) {
@@ -99,13 +100,7 @@ export async function openMockTest(studentId: string) {
     .values({ studentId, englishExamId: english.exam.id, mathExamId: math.exam.id })
     .returning();
 
-  return {
-    mockTest,
-    englishExam: english.exam,
-    mathExam: math.exam,
-    englishQuestions: english.questions,
-    mathQuestions: math.questions,
-  };
+  return { mockTest, englishExam: english.exam, mathExam: math.exam };
 }
 
 /**
@@ -130,10 +125,7 @@ export async function openNextModule(studentId: string, mockTestId: string, subm
   const existingM2Id = isEnglish ? mockTest.englishM2ExamId : mockTest.mathM2ExamId;
   if (existingM2Id) {
     const [existing] = await database.select().from(assessmentsTable).where(eq(assessmentsTable.id, existingM2Id)).limit(1);
-    if (existing) {
-      const questionRows = await repo.loadQuestionsForAssessment(existing.id);
-      return { m2ExamId: existingM2Id, m2Questions: repo.withPublicImageLinks(questionRows) };
-    }
+    if (existing) return { m2ExamId: existingM2Id };
   }
 
   const module1 = await repo.loadOwnedAssessment(submittedExamId, studentId);
@@ -199,10 +191,8 @@ export async function openNextModule(studentId: string, mockTestId: string, subm
     const [current] = await database.select().from(mockRunsTable).where(eq(mockRunsTable.id, mockTestId)).limit(1);
     const winningM2Id = current && (isEnglish ? current.englishM2ExamId : current.mathM2ExamId);
     if (winningM2Id) {
-      const winningQuestions = await repo.loadQuestionsForAssessment(winningM2Id);
       return {
         m2ExamId: winningM2Id,
-        m2Questions: repo.withPublicImageLinks(winningQuestions),
         m2Difficulty: difficulty,
         percentage: Math.round(ratio * 100),
       };
@@ -211,7 +201,6 @@ export async function openNextModule(studentId: string, mockTestId: string, subm
 
   return {
     m2ExamId: module2.id,
-    m2Questions: repo.withPublicImageLinks(questionRows),
     m2Difficulty: difficulty,
     percentage: Math.round(ratio * 100),
   };

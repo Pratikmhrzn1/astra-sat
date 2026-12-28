@@ -31,7 +31,7 @@ export function AnswerAppraisal({ r }: { r: ItemWithAnswer }) {
           <span className="text-subtle">Your answer </span>
           <strong className={tone}>{picked === null ? 'Not answered' : show(picked)}</strong>
         </span>
-        {outcome !== 'right' && (
+        {outcome !== 'right' && correct !== null && (
           <span>
             <span className="text-subtle">Correct answer </span>
             <strong className="text-green-dark">{show(correct)}</strong>

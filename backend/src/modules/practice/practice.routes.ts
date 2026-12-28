@@ -21,7 +21,7 @@ export const drillsStudentRoutes = Router();
 
 drillsStudentRoutes.use(requireSession, requireAccountRole(['student']));
 
-/** Practice confirm: grades the answer and returns the AI feedback. Needs wallet balance. */
+/** AI feedback on one answered question of a submitted exam. Needs wallet balance. */
 drillsStudentRoutes.post(
   '/exams/:examId/questions/:questionId/confirm',
   requireBalance,

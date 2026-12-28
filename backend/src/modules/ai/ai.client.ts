@@ -88,6 +88,7 @@ async function tracked(
   model: string,
   messages: OpenAI.ChatCompletionMessageParam[],
   readable: (text: string) => boolean = () => true,
+  maxTokens?: number,
 ) {
   const base = { userId: ctx.userId, feature: ctx.feature, provider: 'openrouter', model };
   let response: OpenAI.ChatCompletion;
@@ -96,6 +97,7 @@ async function tracked(
       model,
       messages,
       usage: { include: true },
+      max_tokens: maxTokens,
     } as CompletionBody);
   } catch (err) {
     await recordAiUsage({ ...base, status: 'failed', error: (err instanceof Error ? err.message : String(err)).slice(0, 300) });
@@ -192,6 +194,7 @@ export async function requestChatReply(
   ctx: CallContext,
 ): Promise<{ content: string; modelUsed: string }> {
   const model = resolveModel('chat');
-  const result = await tracked(ctx, model, [{ role: 'system', content: systemPrompt }, ...history]);
+  const messages: OpenAI.ChatCompletionMessageParam[] = [{ role: 'system', content: systemPrompt }, ...history];
+  const result = await tracked(ctx, model, messages, undefined, settings.ai.chat.maxReplyTokens);
   return { content: result.text.trim(), modelUsed: result.modelUsed };
 }

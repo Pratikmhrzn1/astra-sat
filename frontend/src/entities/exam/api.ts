@@ -132,7 +132,8 @@ export async function openAssessment(setId: string): Promise<{ exam: Assessment;
 
 export type TrialSegment = 'english_m1' | 'english_m2' | 'math_m1' | 'math_m2';
 
-export async function fetchAssessment(examId: string, { open = false }: { open?: boolean } = {}): Promise<{
+/** Reading a mock module starts its clock on the server, so only the player calls this. */
+export async function fetchAssessment(examId: string): Promise<{
   exam: Assessment;
   questions: Item[];
   answers: { questionId: string; selectedAnswer: string | null; selectedAnswerText: string | null }[];
@@ -144,14 +145,12 @@ export async function fetchAssessment(examId: string, { open = false }: { open?:
   subject: 'english' | 'math' | null;
   /** Which module of its mock this exam is; null outside a mock. */
   mockSection: TrialSegment | null;
-  /** Server deadline for this attempt; null when untimed or not yet opened. */
+  /** Server deadline for this attempt; null when untimed. */
   deadlineAt: string | null;
   /** The server's clock at response time, to correct a wrong device clock. */
   serverNow: string;
 }> {
-  // `open` is the player actually starting the exam — it starts a mock module's
-  // clock on the server. Pre-fetches must leave it off.
-  const { data } = await apiTransport.get(`/student/exams/${examId}`, { params: open ? { open: 1 } : undefined });
+  const { data } = await apiTransport.get(`/student/exams/${examId}`);
   return data;
 }
 
@@ -211,8 +210,6 @@ export async function openMockTest(): Promise<{
   mockTest: TrialTest;
   englishExam: Assessment;
   mathExam: Assessment;
-  englishQuestions: Item[];
-  mathQuestions: Item[];
 }> {
   const { data } = await apiTransport.post('/student/mock-tests');
   return data;
@@ -234,7 +231,6 @@ export async function fetchMockTest(mockTestId: string): Promise<{
 
 export async function nextSlot(mockTestId: string, submittedExamId: string): Promise<{
   m2ExamId: string;
-  m2Questions: Item[];
   m2Difficulty: 'hard' | 'low';
   percentage: number;
 }> {

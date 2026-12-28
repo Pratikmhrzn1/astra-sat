@@ -139,6 +139,8 @@ export const settings = {
     models: aiModels,
     /** Per-user AI call budget, enforced in-process (see the rate limiter). A safety cap beside the wallet. */
     rateLimit: { calls: 300, windowMs: 15 * 60 * 1000 },
+    /** The tutor chat on its own: messages per student per day, and how long one reply may be. */
+    chat: { perDay: 50, maxReplyTokens: 500 },
   },
 } as const;
 

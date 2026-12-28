@@ -62,12 +62,19 @@ function decodeTokenExp(token: string): number | null {
   }
 }
 
+/**
+ * Anything but a clear "no" is tried once more after a moment: a 409 means another tab renewed
+ * the cookie just now, and an error from the server may pass.
+ */
 async function doRefresh(): Promise<string> {
-  const response = await axios.post(
-    `${API_BASE}/api/auth/refresh`,
-    {},
-    { withCredentials: true, headers: { 'X-Requested-With': 'fetch' } },
-  );
+  const attempt = () =>
+    axios.post(`${API_BASE}/api/auth/refresh`, {}, { withCredentials: true, headers: { 'X-Requested-With': 'fetch' } });
+  const response = await attempt().catch(async (error: unknown) => {
+    const status = axios.isAxiosError(error) ? error.response?.status : undefined;
+    if (status === 401 || status === 403) throw error;
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    return attempt();
+  });
   return response.data.accessToken as string;
 }
 

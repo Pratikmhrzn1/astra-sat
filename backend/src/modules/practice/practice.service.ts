@@ -15,18 +15,17 @@ import {
   type FeedbackInput,
   type FeedbackKind,
 } from '../ai';
-import { examRepository as repo, markAnswer, isAnswered } from '../exams';
+import { examRepository as repo, isAnswered } from '../exams';
 import type { ConfirmAnswerPayload } from './practice.schemas';
 
 /**
- * Practice mode's per-question "confirm" step.
+ * Per-question guidance on a submitted exam, practice or mock module (the "confirm" step).
  *
  * This is where the student states their confidence and reasoning and gets
  * feedback back. The ordering below is deliberate and load-bearing:
  *
- *   grade -> decide applicable types -> read cache -> charge only the calls
- *   that will actually fire -> fan out -> persist -> respond -> trigger
- *   remediation in the background
+ *   decide applicable types -> read cache -> charge only the calls
+ *   that will actually fire -> fan out -> persist -> respond
  *
  * Getting that order wrong makes confirms either slow (AI on the critical path)
  * or expensive (re-running cached calls, charging budget for cache hits).
@@ -50,9 +49,6 @@ export async function acknowledgeAnswer(
 ): Promise<ConfirmOutcome> {
   const exam = await repo.loadOwnedAssessment(examId, studentId);
   if (!exam) throw missing('Exam not found');
-  // Mock and live attempts are assessments — feedback there would amount to
-  // telling a student mid-test which answers are wrong.
-  if (exam.type !== 'individual') throw invalidRequest('Confirm is only available in practice mode');
 
   const [question] = await database
     .select({
@@ -90,37 +86,12 @@ export async function acknowledgeAnswer(
     .limit(1);
   if (!answerRow) throw missing('Answer record not found');
 
-  // Reviewing a finished exam must not rewrite what was submitted, so a
-  // completed exam is read-only here and reuses its stored verdict.
-  let isCorrect: boolean;
-  let selectedAnswer: string | null;
-  let selectedAnswerText: string | null;
-
-  if (exam.status === 'completed') {
-    isCorrect = answerRow.isCorrect ?? false;
-    selectedAnswer = answerRow.selectedAnswer;
-    selectedAnswerText = answerRow.selectedAnswerText;
-  } else {
-    selectedAnswer = input.selectedAnswer ?? null;
-    selectedAnswerText = input.selectedAnswerText ?? null;
-    isCorrect = markAnswer({
-      questionType: question.questionType,
-      selectedAnswer,
-      selectedAnswerText,
-      correctAnswer: question.correctAnswer,
-      correctAnswerText: question.correctAnswerText,
-    });
-
-    await database
-      .update(assessmentAnswersTable)
-      .set({
-        selectedAnswer: input.selectedAnswer ?? null,
-        selectedAnswerText: input.selectedAnswerText ?? null,
-        isCorrect,
-        answeredAt: isAnswered(selectedAnswer, selectedAnswerText) ? new Date() : null,
-      })
-      .where(eq(assessmentAnswersTable.id, answerRow.id));
-  }
+  // The verdict and the guidance give the answer away, so neither is offered until the exam is handed in,
+  // and never for a question the student left blank.
+  if (exam.status !== 'completed') throw invalidRequest('Submit the exam first to get guidance');
+  const { selectedAnswer, selectedAnswerText } = answerRow;
+  if (!isAnswered(selectedAnswer, selectedAnswerText)) throw invalidRequest('You did not answer this question');
+  const isCorrect = answerRow.isCorrect ?? false;
 
   const context: FeedbackInput = {
     questionText: question.questionText,

@@ -68,10 +68,7 @@ sittingsStudentRoutes.get(
 sittingsStudentRoutes.get(
   '/exams/:examId',
   wrapAsync(async (req, res) => {
-    // `?open=1` is the player sitting down to the exam, which starts a mock
-    // module's clock. A plain read — the player pre-fetching the next section —
-    // must not.
-    res.json(await exams.fetchAssessment(req.params.examId, sessionUserId(req), { open: req.query.open === '1' }));
+    res.json(await exams.fetchAssessment(req.params.examId, sessionUserId(req)));
   }),
 );
 

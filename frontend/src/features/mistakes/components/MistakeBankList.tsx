@@ -173,7 +173,7 @@ export function MisstepBankList() {
                               );
                             })}
                           </div>
-                        ) : (
+                        ) : mistake.correctAnswerText && (
                           <p className="mt-0 mb-2.5 text-green-dark font-semibold">Answer: {mistake.correctAnswerText}</p>
                         )}
                         {mistake.explanation && (

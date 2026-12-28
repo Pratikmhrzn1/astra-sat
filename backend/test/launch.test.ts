@@ -122,6 +122,8 @@ describe('renewing a session', () => {
     vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('offline'));
     const res = await api().post('/api/auth/refresh').set(FETCH).set('Cookie', s.cookie);
     expect(res.status).toBe(503);
+    // a passing fault must not throw the login cookie away
+    expect(res.headers['set-cookie']).toBeUndefined();
   });
 
   it('a rotated token used again after the grace window ends the whole login', async () => {
@@ -132,7 +134,9 @@ describe('renewing a session', () => {
     const newest = refreshCookie(first.headers['set-cookie']);
 
     // within seconds: a benign race (two tabs), refused but the login survives
-    expect((await api().post('/api/auth/refresh').set(FETCH).set('Cookie', s.cookie)).status).toBe(401);
+    const second = await api().post('/api/auth/refresh').set(FETCH).set('Cookie', s.cookie);
+    expect(second.status).toBe(409);
+    expect(second.headers['set-cookie']).toBeUndefined();
     expect((await api().post('/api/auth/refresh').set(FETCH).set('Cookie', newest)).status).toBe(200);
 
     // long after: someone copied it, so every token of this login is revoked

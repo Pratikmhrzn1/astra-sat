@@ -33,7 +33,7 @@ const toggleBtn = (active: boolean, tone: 'ember' | 'teal') => classes(
 export function AppraisalItem({
   r, number, open, onToggle, aiEnabled,
   aiOpen, onToggleAi, aiResult, aiPending, onPending, aiLoading, onGetGuidance,
-  chatActive, onToggleChat,
+  canAsk, chatActive, onToggleChat,
 }: {
   r: ItemWithAnswer;
   number: number;
@@ -47,6 +47,7 @@ export function AppraisalItem({
   onPending: (next: TutorPending) => void;
   aiLoading: boolean;
   onGetGuidance: () => void;
+  canAsk: boolean;
   chatActive: boolean;
   onToggleChat: () => void;
 }) {
@@ -94,18 +95,19 @@ export function AppraisalItem({
 
           {aiEnabled && (
             <div className="flex gap-2 mt-1.5 flex-wrap">
-              <button onClick={onToggleAi} className={toggleBtn(aiOpen, 'ember')}>
+              {/* No guidance on a blank question: it would give the answer away */}
+              {r.isCorrect !== null && <button onClick={onToggleAi} className={toggleBtn(aiOpen, 'ember')}>
                 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                   <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>
                 </svg>
                 AI Guidance
-              </button>
-              <button onClick={onToggleChat} className={toggleBtn(chatActive, 'teal')}>
+              </button>}
+              {canAsk && <button onClick={onToggleChat} className={toggleBtn(chatActive, 'teal')}>
                 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
                 </svg>
                 Ask a question
-              </button>
+              </button>}
             </div>
           )}
 
